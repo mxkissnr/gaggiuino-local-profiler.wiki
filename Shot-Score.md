@@ -1,3 +1,5 @@
+> **Language:** **English** | [Deutsch](Shot-Score-de)
+
 # Shot Score
 
 Each shot automatically receives a score from 0–100, shown in the top right of the profile view and as a colored pill in the sidebar.

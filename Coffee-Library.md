@@ -1,3 +1,5 @@
+> **Language:** **English** | [Deutsch](Coffee-Library-de)
+
 # Coffee Library
 
 The **Bibliothek** tab in the top navigation opens the library. The **☕ Bibliothek** shortcut button in the annotation panel jumps there directly.

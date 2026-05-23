@@ -1,3 +1,5 @@
+> **Language:** **English** | [Deutsch](Home-de)
+
 # Gaggiuino Local Profiler — Documentation
 
 Local shot profiling dashboard for [Gaggiuino](https://gaggiuino.github.io/)-based espresso machines. Syncs shots automatically, visualizes extraction profiles, and provides a real-time live view — all from Home Assistant.

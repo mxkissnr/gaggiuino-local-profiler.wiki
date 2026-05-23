@@ -1,3 +1,5 @@
+> **Language:** **English** | [Deutsch](Configuration-de)
+
 # Installation & Configuration
 
 ## Prerequisites

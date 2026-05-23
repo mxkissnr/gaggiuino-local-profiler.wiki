@@ -1,3 +1,5 @@
+> **Language:** **English** | [Deutsch](Data-and-Security-de)
+
 # Data & Security
 
 ## Data storage

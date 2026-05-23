@@ -1,3 +1,5 @@
+> **Language:** **English** | [Deutsch](Features-de)
+
 # Features
 
 ## Shot Archive

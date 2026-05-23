@@ -1,3 +1,5 @@
+> **Language:** **English** | [Deutsch](Analytics-de)
+
 # Analytics
 
 The **Analytics** tab provides four overview sections based on all stored shots.

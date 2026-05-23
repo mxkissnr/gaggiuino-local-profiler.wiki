@@ -1,3 +1,5 @@
+> **Language:** **English** | [Deutsch](Compatibility-de)
+
 # Compatibility
 
 ## Software (Gaggiuino firmware)

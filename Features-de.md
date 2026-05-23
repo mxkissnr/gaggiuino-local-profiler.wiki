@@ -1,0 +1,73 @@
+> **Sprache:** **Deutsch** | [English](Features)
+
+# Features
+
+## Shot-Archiv
+Alle vom Gaggiuino-Controller synchronisierten Shots in einer Seitenleiste mit Druck-, Fluss-, Gewichts- und Temperaturkurven. Jeder Shot zeigt Profilname, Zeitstempel, Bohne, Mühle und eine farbige Score-Pill.
+
+## Live-Modus
+Echtzeit-Anzeige mit direktem Polling des Controllers via `/api/system/status` im Sekundentakt. Brew-Start-Erkennung ist sofort. Der Shot-Timer tickt smooth alle 100ms.
+
+## Auto-Sync
+Neue Shots werden automatisch geladen wenn `sensor.gaggiuino_latest_shot_id` steigt (erfordert die [Gaggiuino HA-Integration](https://github.com/mxkissnr/gaggiuino-profiler-integration)). Manueller Sync ebenfalls möglich.
+
+## Vergleichsmodus
+Zwei Shots überlagert im Chart. **⇄**-Button klicken, dann Shot B aus der Sidebar wählen.
+
+## Notizen & Bewertung
+Shot-spezifische Notizen: Kaffee/Bohne, Mühle, Mahlgrad, Dosis (g), Röstdatum, TDS %, Freitext. Sternebewertung 1–5.
+
+## Kaffee-Bibliothek
+Persistente Bohnen- und Mühlendatenbank mit Autocomplete. Röstdatum wird automatisch befüllt. Siehe [Kaffee-Bibliothek](Coffee-Library-de).
+
+## Shot-Score
+Automatischer 0–100 Score aus Extraktionsdruck, Temperaturstabilität, Dauer, Ratio und Channeling. Siehe [Shot-Score](Shot-Score-de).
+
+## Analytics
+Score-Trend, Shot-Kalender-Heatmap, Bohnen-Auswertung, Profil-Performance. Siehe [Analytics](Analytics-de).
+
+## Sidebar-Sortierung
+Shots sortieren nach: **Neueste / Score / Bewertung / Dauer**. Aktiven Button nochmals klicken zum Umkehren (↑/↓).
+
+## Analyse-Metriken
+- Dose → Yield → Ratio (z.B. 18 g → 36 g · 1:2,0)
+- Extraction Yield % (EY) aus TDS und Dosis
+- Temperaturstabilität (±σ)
+- Phasen-Erkennung: Preinfusion und Extraktion mit Zeitangaben
+- Channeling-Warnung (Druckabfall > 1,5 bar)
+
+## P·Q Diagramm
+Alternativer Chart-Tab: Druck (Y) vs. Pumpenfluss (X). Zeigt die Extraktionssignatur des Pucks.
+
+## Mahlgrad-Empfehlung
+
+| Bezugsdauer | Empfehlung |
+|---|---|
+| < 18 s | Feiner mahlen |
+| 18–22 s | Leicht feiner mahlen |
+| 23–42 s | Mahlgrad passt |
+| 43–50 s | Leicht gröber mahlen |
+| > 50 s | Gröber mahlen |
+| Channeling erkannt | Puck-Vorbereitung prüfen |
+
+## Röstdatum & Frische
+Tage seit Röstung als farbiger Badge. Grün = 7–21 Tage (optimales Fenster).
+
+## Shot-Suche
+Sidebar-Filter nach Profilname, Kaffee/Bohne oder Mühle — live beim Tippen.
+
+## Vollbild-Chart
+**⤢**-Button erweitert den Chart auf Vollbild, dreht automatisch auf Querformat auf Mobile.
+
+## Mehrsprachige Oberfläche
+DE / EN / IT / FR / ES wählbar per Dropdown in der Sidebar-Fußzeile. Automatisch aus Browsersprache erkannt, in `localStorage` gespeichert.
+
+## Steckdosen-Steuerung
+Optional: Maschine per HA-Switch ein-/ausschalten. Siehe [Konfiguration](Configuration-de).
+
+## Exporte
+- **.shot-Export** — Decent Espresso Format, kompatibel mit Visualizer.coffee
+- **CSV-Export** — aktueller Shot mit allen Annotationsfeldern
+
+## Löschen / Papierkorb
+Trash-Button verschiebt Shots in den Papierkorb (30 Tage TTL). Wiederherstellen oder endgültig löschen jederzeit möglich. Gelöschte Shots werden nie erneut synchronisiert.
