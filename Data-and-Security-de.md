@@ -28,7 +28,19 @@ Alle persistenten Daten liegen in `/data/` im Add-on-Container — auf HA-Persis
 
 ## Sicherheit
 
-- Das Add-on läuft hinter dem **Home Assistant Ingress-Proxy**, der die Authentifizierung übernimmt. Alle API-Endpunkte sind nur über das HA-Dashboard erreichbar — nicht direkt im lokalen Netzwerk.
+### API-Token
+
+Port 8099 ist durch einen automatisch generierten API-Token geschützt:
+
+- Beim ersten Start generiert das Add-on einen zufälligen 64-stelligen Token mit `crypto.randomBytes(32)` (Betriebssystem-CSPRNG) und speichert ihn in `/data/api_token.txt`.
+- `/api/status` ist der einzige öffentliche Endpunkt — er gibt den Token zurück, damit Clients sich selbst konfigurieren können.
+- Alle anderen `/api/*`- und `/shots.json`-Anfragen müssen den Header `X-GLP-Token: <token>` enthalten.
+- Anfragen über **HA Ingress** umgehen die Token-Prüfung — sie werden bereits durch HA authentifiziert.
+- Browser-UI und HA-Integration lesen den Token automatisch. Keine manuelle Einrichtung nötig.
+- Token erneuern: `/data/api_token.txt` löschen und Add-on neu starten.
+
+### Sonstiges
+
 - Der HA-API-Zugriff ist **ausschließlich lesend** via Supervisor-Token (`SUPERVISOR_TOKEN`). Die einzige Schreib-Operation ist das Schalten der konfigurierten `switch_entity` bei der Steckdosen-Steuerung.
 - Alle Benutzereingaben (Annotationen, Bibliothekseinträge) werden serverseitig mit Feldlängenlimits validiert.
 - Shot-IDs werden als ganze Zahlen im bekannten Bereich validiert bevor Datei-Operationen ausgeführt werden.

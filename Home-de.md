@@ -8,6 +8,7 @@ Lokales Shot-Profiling-Dashboard für [Gaggiuino](https://gaggiuino.github.io/)-
 
 | | |
 |---|---|
+| [Architektur](Architecture-de) | Wie Add-on, Integration und Lovelace-Karte zusammenspielen |
 | [Features](Features-de) | Vollständige Feature-Übersicht |
 | [Installation & Konfiguration](Configuration-de) | Einrichtung, Optionen, Steckdosen-Steuerung |
 | [Verwendung](Usage-de) | Shot-Archiv, Live-Modus, Vergleich, Vollbild |
@@ -17,6 +18,18 @@ Lokales Shot-Profiling-Dashboard für [Gaggiuino](https://gaggiuino.github.io/)-
 | [Exporte](Exports-de) | .shot-Export, CSV-Export |
 | [Kompatibilität](Compatibility-de) | Unterstützte Firmware und Hardware |
 | [Daten & Sicherheit](Data-and-Security-de) | Speicherstruktur, API-Endpunkte, Sicherheitsmodell |
+
+## GLP-Ökosystem
+
+GLP besteht aus drei Komponenten — alle drei installieren für das vollständige Erlebnis:
+
+| Komponente | Beschreibung | Installation |
+|---|---|---|
+| **GLP Add-on** | Kern — Shot-Speicher, Web-UI, REST-API | Dieses Add-on |
+| **GLP HA-Integration** | HA-Sensoren, Events, Automationen | [HACS](https://github.com/mxkissnr/gaggiuino-profiler-integration) |
+| **GLP Lovelace-Karte** | Maschinenstatus-Karte fürs Dashboard | [HACS](https://github.com/mxkissnr/glp-lovelace-card) |
+
+→ Siehe [Architektur](Architecture-de) für das vollständige Diagramm und die Erklärung.
 
 ## Schnellstart
 
@@ -32,7 +45,9 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Links
 
-- [GitHub Repository](https://github.com/mxkissnr/gaggiuino-local-profiler)
+- [GitHub — GLP Add-on](https://github.com/mxkissnr/gaggiuino-local-profiler)
+- [GitHub — GLP HA-Integration](https://github.com/mxkissnr/gaggiuino-profiler-integration)
+- [GitHub — GLP Lovelace-Karte](https://github.com/mxkissnr/glp-lovelace-card)
 - [Releases & Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases)
 - [Issues & Feedback](https://github.com/mxkissnr/gaggiuino-local-profiler/issues)
 - [Gaggiuino Projekt](https://gaggiuino.github.io/)

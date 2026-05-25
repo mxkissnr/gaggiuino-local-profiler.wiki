@@ -28,7 +28,19 @@ All persistent data lives in `/data/` inside the add-on container — mapped to 
 
 ## Security
 
-- The add-on runs behind the **Home Assistant Ingress proxy**, which handles authentication. All API endpoints are only accessible through the HA dashboard — not exposed to the local network directly.
+### API token
+
+Port 8099 is protected by an automatically generated API token:
+
+- On first start the add-on generates a random 64-character token using `crypto.randomBytes(32)` (OS-level CSPRNG) and stores it in `/data/api_token.txt`.
+- `/api/status` is the only public endpoint — it returns the token so clients can self-configure.
+- All other `/api/*` and `/shots.json` requests must include the `X-GLP-Token: <token>` header.
+- Requests via **HA Ingress** bypass the token check — they are already authenticated by HA.
+- The browser UI and HA integration pick up the token automatically. No manual setup required.
+- To rotate the token: delete `/data/api_token.txt` and restart the add-on.
+
+### Other
+
 - HA API access is **read-only** via the Supervisor token (`SUPERVISOR_TOKEN`). The only write operation is toggling the configured `switch_entity` when using the smart plug feature.
 - All user-supplied inputs (annotations, library entries) are validated server-side with field length limits.
 - Shot IDs are validated as integers within the known range before any file operation.
