@@ -61,7 +61,7 @@ Filter the sidebar by profile name, coffee/bean or grinder — live as you type.
 **⤢** button expands the chart to fullscreen overlay. Auto-rotates to landscape on mobile.
 
 ## Multi-Language UI
-DE / EN / IT / FR / ES selectable via dropdown in the sidebar footer. Auto-detected from browser, persisted in `localStorage` across sessions and add-on updates.
+DE / EN / IT / FR / ES / NL selectable via dropdown in the sidebar footer. Auto-detected from browser, persisted in `localStorage` across sessions and add-on updates.
 
 ## Smart Plug
 Optional: power the machine on/off via a HA switch entity. Live tab is automatically disabled when the machine is off. See [Configuration](Configuration).

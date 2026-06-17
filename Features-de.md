@@ -60,7 +60,7 @@ Sidebar-Filter nach Profilname, Kaffee/Bohne oder Mühle — live beim Tippen.
 **⤢**-Button erweitert den Chart auf Vollbild, dreht automatisch auf Querformat auf Mobile.
 
 ## Mehrsprachige Oberfläche
-DE / EN / IT / FR / ES wählbar per Dropdown in der Sidebar-Fußzeile. Automatisch aus Browsersprache erkannt, in `localStorage` gespeichert.
+DE / EN / IT / FR / ES / NL wählbar per Dropdown in der Sidebar-Fußzeile. Automatisch aus Browsersprache erkannt, in `localStorage` gespeichert.
 
 ## Steckdosen-Steuerung
 Optional: Maschine per HA-Switch ein-/ausschalten. Siehe [Konfiguration](Configuration-de).

@@ -2,7 +2,7 @@
 
 # Shot Score
 
-Each shot automatically receives a score from 0–100, shown in the top right of the profile view and as a colored pill in the sidebar.
+Each shot automatically receives a score from 0–100, shown in the top right of the profile view, as a colored pill in the sidebar, and on the GLP Lovelace card. The score is computed once by the app backend (`lib/score.js`) and served with each shot, so the web UI, the cards and the HA integration all show the same value.
 
 ## Color scale
 
@@ -19,16 +19,19 @@ Each shot automatically receives a score from 0–100, shown in the top right of
 | Factor | Weight | Optimum | Scoring |
 |---|---|---|---|
 | **Extraction pressure** | 25 % | 7–9.5 bar (avg of values ≥ 5 bar) | 100 at optimum, linear penalty outside |
-| **Temperature stability (σ)** | 20 % | σ ≤ 0.3 °C | 100 / 90 / 72 / 50 / <50 depending on σ |
+| **Temperature** | 20 % | stable **and** on target | stability (σ) combined with accuracy vs the shot's target temperature (fallback band 90–96 °C when no target curve) |
 | **Shot duration** | 20 % | 25–35 s | 100 at optimum, 82 at 20–25 s or 35–42 s |
 | **Dose → yield ratio** | 20 % | 1:1.8 – 1:2.5 | Only when dose is entered in annotations |
+| **Extraction Yield (EY)** | 20 % | 18–22 % (SCA "Golden Cup") | Only when TDS **and** dose are entered |
 | **Channeling** | 15 % | no channeling | 100 (none) or 20 (detected) |
 
 ## Notes
 
 **Pressure:** The average is calculated only over values ≥ 5 bar to avoid penalizing the pre-infusion phase.
 
-**Ratio:** This factor is only included when a dose is entered under Annotations. Without dose, the remaining weights are scaled proportionally.
+**Ratio & EY:** These factors are only included when the relevant annotations are present (dose for ratio; dose **and** TDS for Extraction Yield). Missing factors are dropped and the remaining weights are scaled proportionally.
+
+**Temperature:** Combines stability (low σ) with how close the average temperature is to the shot's target. A perfectly stable but off-target shot (e.g. a boiler-off profile) no longer scores full on this factor.
 
 **Test shots:** The score is not shown for shots without active extraction pressure (≥ 5 bar). Idle or aborted shots show no score pill.
 
