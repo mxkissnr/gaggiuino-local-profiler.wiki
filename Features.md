@@ -66,6 +66,27 @@ DE / EN / IT / FR / ES / NL selectable via dropdown in the sidebar footer. Auto-
 ## Smart Plug
 Optional: power the machine on/off via a HA switch entity. Live tab is automatically disabled when the machine is off. See [Configuration](Configuration).
 
+## Preheat Timer
+After the machine switches on, a progress bar + countdown shows the configured warm-up time; a "ready to brew" badge appears when done. Smart reset ignores brief off/on cycles while still warm. When a barista notify device is set, a localized "machine ready" notification is sent once per warm-up cycle.
+
+## Maintenance Tracker
+Track machine maintenance — descaling, backflush, group head, gaskets, water filter — and per-grinder cleaning, each with a configurable shot/day threshold and status (ok / soon / due / never). A maintenance log records each completion. Status is also exposed as HA sensors and can be marked done from the GLP Lovelace card.
+
+## Order Management
+Barista backend to take espresso orders: a configurable menu (emoji + drink, variants, bean-sourced variants, "new"/"trending" badges), a queue with accept-and-ETA / complete / decline, per-customer push notifications and milk-stock deduction. Customers order via the companion [GLP Order Card](https://github.com/mxkissnr/glp-order-card); the barista can also manage the queue from the GLP Lovelace card.
+
+## Dial-in Assistant
+Compares a target shot with recent attempts of the same coffee + grinder + profile and suggests whether to grind finer/coarser based on which grind setting historically scored best.
+
+## Barcode / QR Scanner
+Scan coffee-bag barcodes (EAN/UPC) via the camera — name and roaster are looked up on Open Food Facts. Each bean card generates a shareable GLP QR code for full bean import between installations.
+
+## kaffeebraun.com Import
+Paste a product URL from kaffeebraun.com — name, roaster, aromas, origin, roast level and processing are imported automatically.
+
+## Themes
+Five accent color schemes (Amber, Ocean, Aurora, Ember, Forest) plus a light/dark theme toggle; both persisted in `localStorage`. A matching `glp-ha-theme.yaml` themes the wider HA interface.
+
 ## Exports
 - **.shot export** — Decent Espresso format, compatible with Visualizer.coffee
 - **CSV export** — current shot with all annotation fields

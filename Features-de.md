@@ -65,6 +65,27 @@ DE / EN / IT / FR / ES / NL wählbar per Dropdown in der Sidebar-Fußzeile. Auto
 ## Steckdosen-Steuerung
 Optional: Maschine per HA-Switch ein-/ausschalten. Siehe [Konfiguration](Configuration-de).
 
+## Aufheiz-Timer
+Nach dem Einschalten zeigen Fortschrittsbalken + Countdown die konfigurierte Aufheizzeit; ein „brühbereit"-Badge erscheint, wenn fertig. Smart-Reset ignoriert kurze Aus/Ein-Zyklen, solange die Maschine noch warm ist. Bei gesetztem Barista-Notify-Gerät wird einmal pro Aufheizzyklus eine lokalisierte „Maschine bereit"-Benachrichtigung gesendet.
+
+## Wartungs-Tracker
+Maschinen-Wartung — Entkalken, Backflush, Gruppenkopf, Dichtungen, Wasserfilter — und Mühlen-Reinigung, je mit konfigurierbarer Shot-/Tages-Schwelle und Status (ok / bald / fällig / nie). Ein Wartungs-Log protokolliert jede Erledigung. Status ist auch als HA-Sensoren verfügbar und kann direkt aus der GLP Lovelace-Karte als erledigt markiert werden.
+
+## Bestellverwaltung
+Barista-Backend für Espresso-Bestellungen: konfigurierbares Menü (Emoji + Getränk, Varianten, Bohnen-basierte Varianten, „neu"/„trending"-Badges), Warteschlange mit Annehmen-und-ETA / Fertig / Ablehnen, Push-Benachrichtigungen pro Kunde und Milch-Bestandsabzug. Kunden bestellen über die [GLP Order Card](https://github.com/mxkissnr/glp-order-card); der Barista kann die Warteschlange auch aus der GLP Lovelace-Karte verwalten.
+
+## Dial-in-Assistent
+Vergleicht einen Ziel-Shot mit jüngsten Versuchen derselben Bohne + Mühle + Profil und empfiehlt feiner/gröber je nachdem, welche Mahlgrad-Einstellung historisch am besten bewertet wurde.
+
+## Barcode-/QR-Scanner
+Kaffeebeutel-Barcodes (EAN/UPC) per Kamera scannen — Name und Rösterei werden bei Open Food Facts nachgeschlagen. Jede Bohnen-Karte erzeugt einen teilbaren GLP-QR-Code für den Bohnen-Import zwischen Installationen.
+
+## kaffeebraun.com-Import
+Produkt-URL von kaffeebraun.com einfügen — Name, Rösterei, Aromen, Herkunft, Röstgrad und Aufbereitung werden automatisch importiert.
+
+## Themes
+Fünf Akzentfarben (Amber, Ocean, Aurora, Ember, Forest) plus Hell/Dunkel-Umschalter; beides in `localStorage` gespeichert. Eine passende `glp-ha-theme.yaml` stylt die übrige HA-Oberfläche.
+
 ## Exporte
 - **.shot-Export** — Decent Espresso Format, kompatibel mit Visualizer.coffee
 - **CSV-Export** — aktueller Shot mit allen Annotationsfeldern
