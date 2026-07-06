@@ -21,13 +21,14 @@ Local shot profiling dashboard for [Gaggiuino](https://gaggiuino.github.io/)-bas
 
 ## GLP Ecosystem
 
-GLP consists of three components — install all three for the full experience:
+GLP consists of four components — install all of them for the full experience:
 
 | Component | Description | Install |
 |---|---|---|
-| **GLP Add-on** | Core — shot storage, web UI, REST API | This add-on |
-| **GLP HA Integration** | HA sensors, events, automations | [HACS](https://github.com/mxkissnr/gaggiuino-profiler-integration) |
-| **GLP Lovelace Card** | Machine status card for your dashboard | [HACS](https://github.com/mxkissnr/glp-lovelace-card) |
+| **GLP Add-on** | Core — shot storage, coffee library, web UI, REST API | This add-on |
+| **GLP HA Integration** | HA sensors, events, automations, REST proxy for the cards | [HACS](https://github.com/mxkissnr/glp-integration) |
+| **GLP Lovelace Card** | Machine status and shot card for your dashboard | [HACS](https://github.com/mxkissnr/glp-lovelace-card) |
+| **GLP Order Card** | Customer-facing ordering card for your dashboard | [HACS](https://github.com/mxkissnr/glp-order-card) |
 
 → See [Architecture](Architecture) for a full diagram and explanation.
 
@@ -43,11 +44,16 @@ GLP consists of three components — install all three for the full experience:
 curl http://<gaggiuino-ip>/api/shots/latest
 ```
 
+## What's new?
+
+Version 1.97.0 is a big library/analytics round: structured tasting notes with a **coffee flavor wheel** (SCA/WCR structure), an **interactive world map** of bean origins (zoom/pan, geocoded growing regions), **elbgold.com** as a third roaster import source, roast profile (espresso/filter/omni), product images, a computed bean rating, and altitude/importer/harvest/price/producer/certification fields. See the [changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases) for details.
+
 ## Links
 
 - [GitHub — GLP Add-on](https://github.com/mxkissnr/gaggiuino-local-profiler)
-- [GitHub — GLP HA Integration](https://github.com/mxkissnr/gaggiuino-profiler-integration)
+- [GitHub — GLP HA Integration](https://github.com/mxkissnr/glp-integration)
 - [GitHub — GLP Lovelace Card](https://github.com/mxkissnr/glp-lovelace-card)
+- [GitHub — GLP Order Card](https://github.com/mxkissnr/glp-order-card)
 - [Releases & Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases)
 - [Issue Tracker](https://github.com/mxkissnr/gaggiuino-local-profiler/issues)
 - [Gaggiuino Project](https://gaggiuino.github.io/)

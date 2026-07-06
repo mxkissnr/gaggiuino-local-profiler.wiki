@@ -2,11 +2,15 @@
 
 # Analytics
 
-The **Analytics** tab provides four overview sections based on all stored shots.
+The **Analytics** tab provides an aggregated view across all stored shots.
+
+## Summary KPIs
+
+Total shots, average score, total coffee consumed, shots this week, and longest daily streak.
 
 ## Score Trend
 
-Line chart of shot scores over time with a 5-shot moving average overlay.
+Line chart of shot scores over time with a moving-average overlay.
 
 - Filter buttons: **30 Shots / 90 Shots / All**
 - The moving average smooths out outliers and shows the trend direction
@@ -19,15 +23,36 @@ GitHub-style activity heatmap for the past 52 weeks. Cell size is calculated dyn
 - Darker red = more shots that day
 - Hover a cell to see: date, shot count, average score
 
+## Personal Bests
+
+Best shot (linked directly), longest streak, favourite bean/profile, and busiest day.
+
 ## Bean Stats
 
-Cards grouped by coffee bean (from annotations). Each card shows:
-- Total shot count
-- Average score
-- Best score
-- Average duration
+Cards grouped by coffee bean (from annotations). Each card shows total shot count, average score, best score, and average duration. Only shots with a coffee name in the annotation are included.
 
-Only shots with a coffee name in the annotation are included.
+## Coffee World Map
+
+Interactive map of your bean origins, rendered with [Apache ECharts](https://echarts.apache.org/):
+
+- **Scroll/pinch to zoom, drag to pan** (`roam: true`, zoom limited between 1× and 12×)
+- A **choropleth** layer colors each country by how many shots were brewed from beans with that origin
+- A pulsing **point per bean** — placed at the bean's geocoded growing region if one was resolved (see [Coffee Library](Coffee-Library) → growing region), otherwise a jittered fallback point at the country's centroid
+- Hover a country for its flag, localized name, shot count and bean names; hover a point for the bean name and region
+
+The world outline is bundled with the app (`countries-110m.json`, converted client-side via `topojson-client`) so no external map-tile service is used. Beans need an **origin country** set in the library to appear at all; the map shows a hint instead of a chart until at least one bean has one.
+
+## Grinder Stats
+
+Cards grouped by grinder (from annotations), mirroring the Bean Stats layout.
+
+## Dose & Ratio Distribution
+
+Two histograms: dose distribution (g) and brew-ratio distribution, built from annotated shots.
+
+## Time of Day
+
+Bar chart of shots by hour of day, colored by average score.
 
 ## Profile Performance
 
@@ -35,4 +60,4 @@ Horizontal bar chart showing the average score per extraction profile, sorted fr
 
 ---
 
-> **Tip:** The more annotations you fill in (especially coffee/bean names), the more useful the Bean Stats section becomes.
+> **Tip:** The more annotations you fill in (especially coffee/bean names and bean origin countries), the more useful Bean Stats and the World Map become.

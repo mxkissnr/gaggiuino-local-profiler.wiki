@@ -9,7 +9,7 @@ All shots synced from the Gaggiuino controller, displayed in a sidebar with pres
 Real-time display polling the controller directly via `/api/system/status` every second. Brew-start detection is immediate — no delay from the HA polling interval. Timer ticks smoothly every 100ms.
 
 ## Auto-Sync
-New shots load automatically when `sensor.gaggiuino_latest_shot_id` rises (requires the [Gaggiuino HA integration](https://github.com/mxkissnr/gaggiuino-profiler-integration)). Manual sync also available.
+New shots load automatically when `sensor.gaggiuino_latest_shot_id` rises (requires the [Gaggiuino HA integration](https://github.com/mxkissnr/glp-integration)). Manual sync also available.
 
 ## Compare Mode
 Overlay two shots side by side in the chart. Click **⇄** to enter compare mode, then select Shot B from the sidebar.
@@ -18,7 +18,13 @@ Overlay two shots side by side in the chart. Click **⇄** to enter compare mode
 Per-shot notes: coffee/bean, grinder, grind setting, dose (g), roast date, TDS %, free text. 1–5 star rating. All data persists in `/data/annotations.json`.
 
 ## Coffee Library
-Persistent bean and grinder database. Saved beans appear as autocomplete suggestions in annotation fields. Roast date auto-fills when a matching bean is selected. See [Coffee Library](Coffee-Library).
+Persistent bean and grinder database: origin country (flag + localized name), variety, processing, tasting-note tags, roast profile, growing region (geocoded for the world map), a product image, computed star rating, and optional altitude/importer/harvest/price/producer/certification fields. Saved beans appear as autocomplete suggestions in annotation fields; roast date auto-fills when a matching bean is selected. Import beans directly from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com. See [Coffee Library](Coffee-Library).
+
+## Coffee Flavor Wheel
+Sunburst chart of the coffee flavor hierarchy (structure after the SCA/WCR *Coffee Taster's Flavor Wheel*, 2016) that highlights a bean's own tasting notes and their parent categories. See [Coffee Library](Coffee-Library#coffee-flavor-wheel).
+
+## Interactive World Map
+Zoomable/pannable choropleth of your bean origin countries with a point per bean at its geocoded growing region. See [Analytics](Analytics#coffee-world-map).
 
 ## Shot Score
 Automatic 0–100 score based on extraction pressure, temperature stability, duration, dose-to-yield ratio and channeling. Shown as a colored pill in the sidebar and top-right of the shot view. See [Shot Score](Shot-Score).
@@ -70,7 +76,7 @@ Optional: power the machine on/off via a HA switch entity. Live tab is automatic
 After the machine switches on, a progress bar + countdown shows the configured warm-up time; a "ready to brew" badge appears when done. Smart reset ignores brief off/on cycles while still warm. When a barista notify device is set, a localized "machine ready" notification is sent once per warm-up cycle.
 
 ## Maintenance Tracker
-Track machine maintenance — descaling, backflush, group head, gaskets, water filter — and per-grinder cleaning, each with a configurable shot/day threshold and status (ok / soon / due / never). A maintenance log records each completion. Status is also exposed as HA sensors and can be marked done from the GLP Lovelace card.
+Track machine maintenance — descaling, backflush, group head, gaskets, water filter — and per-grinder cleaning, each with a configurable shot/day threshold and status (ok / soon / due / never). Backflush and descaling offer a **guided walkthrough**: a step-by-step checklist that unlocks the done button once every step is ticked. A maintenance log records each completion (with the grinder's actual name, not its internal ID). Status is also exposed as HA sensors and can be marked done from the GLP Lovelace card.
 
 ## Order Management
 Barista backend to take espresso orders: a configurable menu (emoji + drink, variants, bean-sourced variants, "new"/"trending" badges), a queue with accept-and-ETA / complete / decline, per-customer push notifications and milk-stock deduction. Customers order via the companion [GLP Order Card](https://github.com/mxkissnr/glp-order-card); the barista can also manage the queue from the GLP Lovelace card.
@@ -81,8 +87,8 @@ Compares a target shot with recent attempts of the same coffee + grinder + profi
 ## Barcode / QR Scanner
 Scan coffee-bag barcodes (EAN/UPC) via the camera — name and roaster are looked up on Open Food Facts. Each bean card generates a shareable GLP QR code for full bean import between installations.
 
-## kaffeebraun.com Import
-Paste a product URL from kaffeebraun.com — name, roaster, aromas, origin, roast level and processing are imported automatically.
+## Roaster URL Import
+Paste a product URL from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com — name, roaster, tasting notes, origin, variety, processing, roast profile, growing region, image and (where available) importer/harvest/altitude/price are imported automatically.
 
 ## Themes
 Five accent color schemes (Amber, Ocean, Aurora, Ember, Forest) plus a light/dark theme toggle; both persisted in `localStorage`. A matching `glp-ha-theme.yaml` themes the wider HA interface.

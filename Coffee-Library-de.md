@@ -1,23 +1,65 @@
-> **Sprache:** **Deutsch** | [English](Coffee-Library)
+> **Sprache:** [English](Coffee-Library) | **Deutsch**
 
 # Kaffee-Bibliothek
 
-**Bibliothek**-Tab in der Navigation oder **☕ Bibliothek**-Button im Notizen-Panel.
+Der **Bibliothek**-Tab in der oberen Navigation öffnet die Bibliothek. Der **☕ Bibliothek**-Shortcut im Annotationspanel springt direkt dorthin.
 
 ## Bohnen
 
-Name, Röster, Röstdatum und Notizen speichern. Gespeicherte Bohnen erscheinen als Autocomplete-Vorschläge im Feld **Kaffee / Bohne**. Röstdatum wird automatisch befüllt wenn eine passende Bohne ausgewählt wird.
+Kaffeebohnen werden gespeichert mit:
+- **Name** — für die Autovervollständigung im Annotationsfeld
+- **Rösterei** — optional
+- **Röstdatum** — befüllt das Annotationsfeld automatisch, wenn eine passende Bohne gewählt ist und das Feld leer ist; steuert außerdem das **Röstfrische-Badge** (Tage seit Röstung, eingefärbt nach Degassing-/Peak-/Fading-Fenster) auf der Bohnenkarte
+- **Herkunftsland** — Auswahl aus einer Liste von Kaffeeanbauländern, angezeigt mit Flagge + lokalisiertem Namen (intern ISO 3166-1 alpha-2 — der Schlüssel für die Weltkarte)
+- **Varietät** — Freitext mit Vorschlägen (Arabica, Robusta, Geisha, Bourbon, …)
+- **Aufbereitung** — Freitext mit Vorschlägen (Washed, Natural, Honey, Anaerobic, …)
+- **Geschmacksnoten** — eine Chips-Eingabe (Enter/Komma fügt ein Tag hinzu, ✕ entfernt es); Importe befüllen sie automatisch, sie speist auch das [Aroma-Rad](#kaffee-aroma-rad)
+- **Notizen** — Freitext, bleibt für persönliche Anmerkungen
+- **Röstung** — Espresso / Filter / Omni, als kleines Badge angezeigt; wird aus Shop-Tags importiert, wo verfügbar
+- **Anbau-Region** — Freitext (z.B. „Sidama, Bensa"); wird serverseitig via Nominatim zu Kartenkoordinaten aufgelöst (siehe [Analytics](Analytics-de) → Kaffee-Weltkarte)
+- **Produktbild** — beim Import einmalig aus dem Shop heruntergeladen, als Thumbnail auf der Karte und groß im Aroma-Rad angezeigt
+- **Höhenlage (m)**, **Importeur**, **Ernte**, **Preis (€)**, **Produzent**, **Zertifizierung** — optionale Felder, nur angezeigt wenn gesetzt
+- **Entkoffeiniert**-Flag
+- **Chargen-Tracking** — Röstdatum + Anfangsgewicht pro Packung; Verbrauch wird pro aktiver Packung erfasst und über alle Packungen summiert
+
+Gespeicherte Bohnen erscheinen als Autovervollständigungs-Vorschläge im **Kaffee / Bohne**-Annotationsfeld. Die Auswahl eines passenden Eintrags befüllt das Röstdatum automatisch, wenn das Feld leer ist.
+
+Bohnen mit mindestens einem bewerteten Shot zeigen eine **Sterne-Bewertung** auf der Karte — rein berechnet als Mittelwert der Shot-Bewertungen dieser Bohne (per Namen, case-insensitive); es gibt kein manuelles Bewertungsfeld.
+
+## Kaffee-Aroma-Rad
+
+Jede Bohne mit Geschmacks-Tags zeigt einen 🎡-Button. Er öffnet ein Sunburst-Diagramm der Kaffee-Aroma-Hierarchie — die Kategorienstruktur folgt dem SCA/WCR *Coffee Taster's Flavor Wheel* (2016); dies sind GLPs eigens abgeleitete Daten (Englisch + Deutsch), nicht die Original-Grafik. Die Geschmacks-Tags der Bohne werden gegen das Rad gematcht (exakter Label-Treffer → deutsche Alias-Tabelle für zusammengesetzte/umgangssprachliche Begriffe → Wortgrenzen-Textcontainment, diakritika-unempfindlich) und zusammen mit ihren übergeordneten Kategorien hervorgehoben; der Rest bleibt gedimmt. Nicht zugeordnete Aromen werden als einfache Chips unter dem Diagramm gelistet, damit nichts stillschweigend verloren geht.
+
+## URL-Import
+
+Auf **🔗 URL** neben „Bohne hinzufügen" klicken und eine Produkt-URL einfügen. Drei Shops werden unterstützt:
+
+| Shop | Datenquelle | Hinweise |
+|---|---|---|
+| [kaffeebraun.com](https://kaffeebraun.com) | Serverseitiger HTML-Scrape | Name, Rösterei („Kaffee Braun"), Geschmacks-Tags, Herkunft (gemappt wenn eindeutig), Aufbereitung, Röstgrad. |
+| [hoppenworth-ploch.de](https://hoppenworth-ploch.de) | Shopify-Produkt-JSON | Strukturierter „Auf einen Blick"-Block — Geschmack, Herkunft (aus dem Titel), Region, Varietät, Aufbereitung, Röstung (aus Espresso/Filter-Tags), Decaf, Importeur, Ernte, Höhenlage, Preis, Bild. Vollständigste Import-Quelle. |
+| [elbgold.com](https://elbgold.com) | Shopify-Produkt-JSON | Keine Spec-Tabelle — freier deutscher Fließtext, daher **Best-Effort**: Geschmack aus einem „Noten von …"-Satz, Region aus einer „Herkunft – …"-Überschrift, Herkunftsland per Einzeltreffer-Textscan der gesamten Beschreibung (Blends bleiben ungemappt), Röstung aus Tags, Decaf aus dem Titel, Höhenlage aus Fließtext, Preis aus dem Shop-Preisfeld. Das vorbefüllte Formular vor dem Speichern immer prüfen. |
+
+Importierte Bohnen zeigen eine kleine Zeile **„Importiert von \<Shop\> · Datum"** auf der Karte, damit man immer weiß woher die Daten stammen und wann.
 
 ## Mühlen
 
-Mühlennamen für schnelle Auswahl im Feld **Mühle** speichern.
+Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld.
 
 ## Speicherung
 
-Gespeichert unter `/data/coffee_library.json`, bleibt bei Updates und Neustarts erhalten.
+Die Bibliothek wird in der SQLite-Datenbank gespeichert (`/data/glp.db`, Tabelle `library`) und bleibt über Add-on-Updates und Neustarts hinweg erhalten. Bohnenbilder liegen unter `/data/bean-images/<bean-id>.<ext>`.
 
-| Feld | Max. Länge |
+## Feldgrenzen (serverseitig)
+
+| Feld | Max. Länge / Bereich |
 |---|---|
-| Name | 200 Zeichen |
+| Name, Rösterei, Importeur, Produzent, Zertifizierung | 200 Zeichen |
 | Röstdatum | 10 Zeichen |
 | Notizen | 1000 Zeichen |
+| Region, Varietät, Aufbereitung | 200 Zeichen |
+| Geschmacks-Tags | 20 Tags × 50 Zeichen, dedupliziert |
+| Ernte | 50 Zeichen |
+| Höhenlage | 0–3000 m |
+| Preis | 0–500 € |
+| Bohnenbild | 1,5 MB, nur JPEG/PNG/WebP/GIF, von einem erlaubten Shop-Host |

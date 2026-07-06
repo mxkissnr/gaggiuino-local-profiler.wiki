@@ -9,10 +9,38 @@ The **Bibliothek** tab in the top navigation opens the library. The **☕ Biblio
 Store coffee beans with:
 - **Name** — used for autocomplete in the annotation field
 - **Roaster** — optional
-- **Roast date** — auto-fills the annotation field when a matching bean is selected and the field is empty
-- **Notes** — free text
+- **Roast date** — auto-fills the annotation field when a matching bean is selected and the field is empty; also drives the **roast freshness badge** (days since roast, colored by degassing/peak/fading window) on the bean card
+- **Origin country** — picked from a list of coffee-growing countries, shown with flag + localized name (ISO 3166-1 alpha-2 under the hood — the join key for the world map)
+- **Variety** — free text with suggestions (Arabica, Robusta, Geisha, Bourbon, …)
+- **Processing** — free text with suggestions (Washed, Natural, Honey, Anaerobic, …)
+- **Tasting notes** — a chips input (Enter/comma adds a tag, ✕ removes one); imports fill it automatically, and it feeds the [flavor wheel](#coffee-flavor-wheel)
+- **Notes** — free text, stays for your own personal remarks
+- **Roast profile** — espresso / filter / omni, shown as a small badge; imported from shop tags where available
+- **Growing region** — free text (e.g. "Sidama, Bensa"); resolved server-side to map coordinates via Nominatim (see [Analytics](Analytics) → Coffee World Map)
+- **Product image** — downloaded once from the shop on import, shown as a thumbnail on the card and large in the flavor wheel
+- **Altitude (m)**, **importer**, **harvest**, **price (€)**, **producer**, **certification** — optional fields, only shown on the card when set
+- **Decaf** flag
+- **Bag/batch tracking** — roast date + initial weight per bag; consumption is tracked per active bag and totalled across all bags
 
 Saved beans appear as autocomplete suggestions in the **Coffee / Bean** annotation field. Selecting a matching entry auto-fills the roast date if the field is empty.
+
+Beans with at least one rated shot show a **star rating** on the card — purely computed as the average of that bean's shot ratings (joined by name, case-insensitive); there is no manual rating field.
+
+## Coffee flavor wheel
+
+Any bean with tasting-note tags shows a 🎡 button. It opens a sunburst chart of the coffee flavor hierarchy — the category structure follows the SCA/WCR *Coffee Taster's Flavor Wheel* (2016); this is GLP's own derived data (English + German labels), not the original artwork. The bean's flavor tags are matched against the wheel (exact label → a German alias table for compound/colloquial terms → word-boundary text containment, diacritics-insensitive) and highlighted together with their parent categories; everything else is dimmed. Unmatched flavors are listed as plain chips below the chart so nothing is silently dropped.
+
+## URL import
+
+Click **🔗 URL** next to "Add Bean" and paste a product URL. Three shops are supported:
+
+| Shop | Data source | Notes |
+|---|---|---|
+| [kaffeebraun.com](https://kaffeebraun.com) | Server-side HTML scrape | Name, roaster ("Kaffee Braun"), flavor tags, origin (mapped when unambiguous), processing, roast level. |
+| [hoppenworth-ploch.de](https://hoppenworth-ploch.de) | Shopify product JSON | Structured "Auf einen Blick" block — flavors, origin (from the title), region, variety, processing, roast profile (from Espresso/Filter tags), decaf, importer, harvest, altitude, price, image. Most complete import source. |
+| [elbgold.com](https://elbgold.com) | Shopify product JSON | No spec table — free German prose, so extraction is **best-effort**: flavors from a "Noten von …" sentence, region from a "Herkunft – …" heading, origin from a single-match country scan of the whole description (blends stay unmapped), roast profile from tags, decaf from the title, altitude from prose, price from the shop's price field. Always review the pre-filled form before saving. |
+
+Imported beans show a small **"Imported from \<shop\> · date"** line on the card so you always know where the data came from and when.
 
 ## Grinders
 
@@ -20,12 +48,18 @@ Store grinder names for quick selection in the **Grinder** annotation field.
 
 ## Storage
 
-The library is saved to `/data/coffee_library.json` and persists across add-on updates and restarts.
+The library is stored in the SQLite database (`/data/glp.db`, `library` table) and persists across add-on updates and restarts. Bean images live at `/data/bean-images/<bean-id>.<ext>`.
 
 ## Field limits (server-side)
 
-| Field | Max length |
+| Field | Max length / range |
 |---|---|
-| Name | 200 characters |
+| Name, roaster, importer, producer, certification | 200 characters |
 | Roast date | 10 characters |
 | Notes | 1000 characters |
+| Region, variety, process | 200 characters |
+| Flavor tags | 20 tags × 50 characters, deduped |
+| Harvest | 50 characters |
+| Altitude | 0–3000 m |
+| Price | 0–500 € |
+| Bean image | 1.5 MB, JPEG/PNG/WebP/GIF only, from an allowlisted shop host |

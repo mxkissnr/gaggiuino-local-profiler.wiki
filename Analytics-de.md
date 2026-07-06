@@ -1,10 +1,16 @@
-> **Sprache:** **Deutsch** | [English](Analytics)
+> **Sprache:** [English](Analytics) | **Deutsch**
 
 # Analytics
 
+Der **Analytics**-Tab bietet eine aggregierte Sicht über alle gespeicherten Shots.
+
+## Übersicht-KPIs
+
+Shots gesamt, Ø Score, Kaffee gesamt, Shots diese Woche und längste tägliche Serie.
+
 ## Score-Trend
 
-Linienchart der Shot-Scores über die Zeit mit gleitendem 5-Shot-Durchschnitt. Filter: **30 Shots / 90 Shots / Alle**.
+Linienchart der Shot-Scores über die Zeit mit gleitendem Durchschnitt. Filter: **30 Shots / 90 Shots / Alle**.
 
 ## Shot-Kalender
 
@@ -13,12 +19,41 @@ GitHub-artiger Heatmap für die letzten 52 Wochen. Zellgröße passt sich automa
 - Dunkleres Rot = mehr Shots an diesem Tag
 - Hover zeigt Datum, Anzahl Shots und Durchschnittsscore
 
+## Persönliche Bestleistungen
+
+Bester Shot (direkt verlinkt), längste Serie, Lieblingsbohne/-profil und aktivster Tag.
+
 ## Bohnen-Auswertung
 
 Kacheln gruppiert nach Kaffee-Bohne. Jede Kachel zeigt Shots, Durchschnittsscore, besten Score und Durchschnittsdauer. Nur Shots mit eingetragenem Kaffee-Namen.
 
+## Kaffee-Weltkarte
+
+Interaktive Karte deiner Bohnen-Herkünfte, gerendert mit [Apache ECharts](https://echarts.apache.org/):
+
+- **Scrollen/Pinchen zum Zoomen, Ziehen zum Verschieben** (`roam: true`, Zoom zwischen 1× und 12× begrenzt)
+- Eine **Choropleth**-Ebene färbt jedes Land nach der Anzahl der Shots von Bohnen mit dieser Herkunft
+- Ein pulsierender **Punkt pro Bohne** — an der geocodeten Anbau-Region der Bohne, falls vorhanden (siehe [Kaffee-Bibliothek](Coffee-Library-de) → Anbau-Region), sonst ein leicht versetzter Ersatzpunkt am Länder-Mittelpunkt
+- Hover über ein Land zeigt Flagge, lokalisierten Namen, Shot-Anzahl und Bohnennamen; Hover über einen Punkt zeigt Bohnenname und Region
+
+Der Weltumriss ist mit der App gebündelt (`countries-110m.json`, clientseitig via `topojson-client` konvertiert) — es wird kein externer Kartendienst genutzt. Bohnen brauchen ein gesetztes **Herkunftsland** in der Bibliothek, um überhaupt zu erscheinen; ohne mindestens eine Bohne mit Herkunftsland zeigt die Karte einen Hinweis statt eines Diagramms.
+
+## Mühlen-Auswertung
+
+Kacheln gruppiert nach Mühle (aus den Annotationen), analog zur Bohnen-Auswertung.
+
+## Dosis & Ratio-Verteilung
+
+Zwei Histogramme: Dosis-Verteilung (g) und Brew-Ratio-Verteilung, aus annotierten Shots gebaut.
+
+## Tageszeit
+
+Balkendiagramm der Shots nach Tagesstunde, eingefärbt nach Durchschnittsscore.
+
 ## Profil-Performance
 
-Horizontales Balkendiagramm mit Durchschnittsscore je Profil, sortiert von bestem zu schlechtestem. Farbe folgt der Score-Skala.
+Horizontales Balkendiagramm mit Durchschnittsscore je Profil, sortiert von bestem zu schlechtestem. Farbe folgt der Score-Skala. Hover über einen Balken zeigt die Gesamt-Shot-Anzahl für dieses Profil.
 
-> **Tipp:** Je mehr Annotationen ausgefüllt sind, desto nützlicher wird die Bohnen-Auswertung.
+---
+
+> **Tipp:** Je mehr Annotationen ausgefüllt sind (besonders Kaffee/Bohnen-Namen und Herkunftsländer), desto nützlicher werden Bohnen-Auswertung und Weltkarte.

@@ -9,7 +9,7 @@ Alle vom Gaggiuino-Controller synchronisierten Shots in einer Seitenleiste mit D
 Echtzeit-Anzeige mit direktem Polling des Controllers via `/api/system/status` im Sekundentakt. Brew-Start-Erkennung ist sofort. Der Shot-Timer tickt smooth alle 100ms.
 
 ## Auto-Sync
-Neue Shots werden automatisch geladen wenn `sensor.gaggiuino_latest_shot_id` steigt (erfordert die [Gaggiuino HA-Integration](https://github.com/mxkissnr/gaggiuino-profiler-integration)). Manueller Sync ebenfalls möglich.
+Neue Shots werden automatisch geladen wenn `sensor.gaggiuino_latest_shot_id` steigt (erfordert die [Gaggiuino HA-Integration](https://github.com/mxkissnr/glp-integration)). Manueller Sync ebenfalls möglich.
 
 ## Vergleichsmodus
 Zwei Shots überlagert im Chart. **⇄**-Button klicken, dann Shot B aus der Sidebar wählen.
@@ -18,7 +18,13 @@ Zwei Shots überlagert im Chart. **⇄**-Button klicken, dann Shot B aus der Sid
 Shot-spezifische Notizen: Kaffee/Bohne, Mühle, Mahlgrad, Dosis (g), Röstdatum, TDS %, Freitext. Sternebewertung 1–5.
 
 ## Kaffee-Bibliothek
-Persistente Bohnen- und Mühlendatenbank mit Autocomplete. Röstdatum wird automatisch befüllt. Siehe [Kaffee-Bibliothek](Coffee-Library-de).
+Persistente Bohnen- und Mühlendatenbank: Herkunftsland (Flagge + lokalisierter Name), Varietät, Aufbereitung, Geschmacks-Tags, Röstung, Anbau-Region (für die Weltkarte geocodet), ein Produktbild, berechnete Sterne-Bewertung sowie optionale Felder für Höhenlage/Importeur/Ernte/Preis/Produzent/Zertifizierung. Gespeicherte Bohnen erscheinen als Autocomplete-Vorschläge; Röstdatum wird automatisch befüllt. Bohnen direkt von kaffeebraun.com, hoppenworth-ploch.de oder elbgold.com importieren. Siehe [Kaffee-Bibliothek](Coffee-Library-de).
+
+## Kaffee-Aroma-Rad
+Sunburst-Diagramm der Kaffee-Aroma-Hierarchie (Struktur nach dem SCA/WCR *Coffee Taster's Flavor Wheel*, 2016), das die Geschmacksnoten einer Bohne und ihre übergeordneten Kategorien hervorhebt. Siehe [Kaffee-Bibliothek](Coffee-Library-de#kaffee-aroma-rad).
+
+## Interaktive Weltkarte
+Zoombare/verschiebbare Choropleth-Karte deiner Bohnen-Herkunftsländer mit einem Punkt pro Bohne an der geocodeten Anbau-Region. Siehe [Analytics](Analytics-de#kaffee-weltkarte).
 
 ## Shot-Score
 Automatischer 0–100 Score aus Extraktionsdruck, Temperaturstabilität, Dauer, Ratio und Channeling. Siehe [Shot-Score](Shot-Score-de).
@@ -69,7 +75,7 @@ Optional: Maschine per HA-Switch ein-/ausschalten. Siehe [Konfiguration](Configu
 Nach dem Einschalten zeigen Fortschrittsbalken + Countdown die konfigurierte Aufheizzeit; ein „brühbereit"-Badge erscheint, wenn fertig. Smart-Reset ignoriert kurze Aus/Ein-Zyklen, solange die Maschine noch warm ist. Bei gesetztem Barista-Notify-Gerät wird einmal pro Aufheizzyklus eine lokalisierte „Maschine bereit"-Benachrichtigung gesendet.
 
 ## Wartungs-Tracker
-Maschinen-Wartung — Entkalken, Backflush, Gruppenkopf, Dichtungen, Wasserfilter — und Mühlen-Reinigung, je mit konfigurierbarer Shot-/Tages-Schwelle und Status (ok / bald / fällig / nie). Ein Wartungs-Log protokolliert jede Erledigung. Status ist auch als HA-Sensoren verfügbar und kann direkt aus der GLP Lovelace-Karte als erledigt markiert werden.
+Maschinen-Wartung — Entkalken, Backflush, Gruppenkopf, Dichtungen, Wasserfilter — und Mühlen-Reinigung, je mit konfigurierbarer Shot-/Tages-Schwelle und Status (ok / bald / fällig / nie). Backflush und Entkalken bieten eine **geführte Anleitung**: eine Schritt-für-Schritt-Checkliste, die den Erledigt-Button erst freischaltet, wenn alle Schritte abgehakt sind. Ein Wartungs-Log protokolliert jede Erledigung (mit dem tatsächlichen Mühlennamen, nicht der internen ID). Status ist auch als HA-Sensoren verfügbar und kann direkt aus der GLP Lovelace-Karte als erledigt markiert werden.
 
 ## Bestellverwaltung
 Barista-Backend für Espresso-Bestellungen: konfigurierbares Menü (Emoji + Getränk, Varianten, Bohnen-basierte Varianten, „neu"/„trending"-Badges), Warteschlange mit Annehmen-und-ETA / Fertig / Ablehnen, Push-Benachrichtigungen pro Kunde und Milch-Bestandsabzug. Kunden bestellen über die [GLP Order Card](https://github.com/mxkissnr/glp-order-card); der Barista kann die Warteschlange auch aus der GLP Lovelace-Karte verwalten.
@@ -80,8 +86,8 @@ Vergleicht einen Ziel-Shot mit jüngsten Versuchen derselben Bohne + Mühle + Pr
 ## Barcode-/QR-Scanner
 Kaffeebeutel-Barcodes (EAN/UPC) per Kamera scannen — Name und Rösterei werden bei Open Food Facts nachgeschlagen. Jede Bohnen-Karte erzeugt einen teilbaren GLP-QR-Code für den Bohnen-Import zwischen Installationen.
 
-## kaffeebraun.com-Import
-Produkt-URL von kaffeebraun.com einfügen — Name, Rösterei, Aromen, Herkunft, Röstgrad und Aufbereitung werden automatisch importiert.
+## Rösterei-URL-Import
+Produkt-URL von kaffeebraun.com, hoppenworth-ploch.de oder elbgold.com einfügen — Name, Rösterei, Geschmacksnoten, Herkunft, Varietät, Aufbereitung, Röstung, Anbau-Region, Bild sowie (wo verfügbar) Importeur/Ernte/Höhenlage/Preis werden automatisch importiert.
 
 ## Themes
 Fünf Akzentfarben (Amber, Ocean, Aurora, Ember, Forest) plus Hell/Dunkel-Umschalter; beides in `localStorage` gespeichert. Eine passende `glp-ha-theme.yaml` stylt die übrige HA-Oberfläche.
