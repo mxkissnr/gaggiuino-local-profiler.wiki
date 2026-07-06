@@ -46,7 +46,9 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
-Version 1.97.0 bringt eine große Bibliotheks-/Statistik-Runde: strukturierte Geschmacksnoten mit einem **Kaffee-Aroma-Rad** (SCA/WCR-Struktur), eine **interaktive Weltkarte** der Bohnen-Herkünfte (Zoom/Pan, geocodete Anbau-Regionen), Import von **elbgold.com** als dritter Rösterei-Quelle, Röstung (Espresso/Filter/Omni), Produktbilder, eine berechnete Bohnen-Bewertung sowie Höhenlage/Importeur/Ernte/Preis/Produzent/Zertifizierung-Felder. Details im [Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases).
+Version 1.98.0 ist eine Wartungs-/Politur-Runde: ein behobener Gruppierungs-Bug bei Kunden-Statistiken, mobilfreundliche CSV-/.shot-/Backup-Exporte (nativer Share-Sheet), ein reparierter Milch-Bestandsabzug bei Bestellabschluss mit einem 🥛-Toggle für milch-basierte Varianten, eine aufklappbare Monatsgruppierung in der Shots-Sidebar, Mühlen mit Mahlwerk-Typ/Kaufdatum/Foto, ein manuelles Zubereitungsempfehlung-Feld bei Bohnen (Temperatur/Verhältnis/Zeit — kein Shop liefert das als strukturierte Daten) sowie ein `scripts/dev-stats.mjs`-Aktivitäts-/Kosten-Snapshot. Details im [Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases).
+
+Version 1.97.0 war eine große Bibliotheks-/Statistik-Runde: strukturierte Geschmacksnoten mit einem **Kaffee-Aroma-Rad** (SCA/WCR-Struktur), eine **interaktive Weltkarte** der Bohnen-Herkünfte (Zoom/Pan, geocodete Anbau-Regionen), Import von **elbgold.com** als dritter Rösterei-Quelle, Röstung (Espresso/Filter/Omni), Produktbilder, eine berechnete Bohnen-Bewertung sowie Höhenlage/Importeur/Ernte/Preis/Produzent/Zertifizierung-Felder.
 
 ## Links
 

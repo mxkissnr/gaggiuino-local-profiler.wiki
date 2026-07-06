@@ -4,6 +4,8 @@
 
 The **Bibliothek** tab in the top navigation opens the library. The **☕ Bibliothek** shortcut button in the annotation panel jumps there directly.
 
+![Coffee library with bean cards](images/library.png)
+
 ## Beans
 
 Store coffee beans with:
@@ -19,6 +21,7 @@ Store coffee beans with:
 - **Growing region** — free text (e.g. "Sidama, Bensa"); resolved server-side to map coordinates via Nominatim (see [Analytics](Analytics) → Coffee World Map)
 - **Product image** — downloaded once from the shop on import, shown as a thumbnail on the card and large in the flavor wheel
 - **Altitude (m)**, **importer**, **harvest**, **price (€)**, **producer**, **certification** — optional fields, only shown on the card when set
+- **Brew recommendation** — temperature (°C), ratio (free text, e.g. "1:2.2"), time (s) and a short note; manual-only, shown only when at least one is set. No import source provides this as structured data — checked kaffeebraun.com, hoppenworth-ploch.de and elbgold.com, and elbgold only links to a generic (not per-bean) brew guide page
 - **Decaf** flag
 - **Bag/batch tracking** — roast date + initial weight per bag; consumption is tracked per active bag and totalled across all bags
 
@@ -29,6 +32,8 @@ Beans with at least one rated shot show a **star rating** on the card — purely
 ## Coffee flavor wheel
 
 Any bean with tasting-note tags shows a 🎡 button. It opens a sunburst chart of the coffee flavor hierarchy — the category structure follows the SCA/WCR *Coffee Taster's Flavor Wheel* (2016); this is GLP's own derived data (English + German labels), not the original artwork. The bean's flavor tags are matched against the wheel (exact label → a German alias table for compound/colloquial terms → word-boundary text containment, diacritics-insensitive) and highlighted together with their parent categories; everything else is dimmed. Unmatched flavors are listed as plain chips below the chart so nothing is silently dropped.
+
+![Interactive flavor wheel for a bean](images/flavor-wheel.png)
 
 ## URL import
 
@@ -44,7 +49,10 @@ Imported beans show a small **"Imported from \<shop\> · date"** line on the car
 
 ## Grinders
 
-Store grinder names for quick selection in the **Grinder** annotation field.
+Store grinder names for quick selection in the **Grinder** annotation field, plus:
+- **Burr type** — free text with suggestions (Conical steel/ceramic, Flat steel/ceramic)
+- **Purchase date** — free text, same convention as the bean roast date
+- **Photo** — direct upload from your device (there's no URL import for grinders like beans have); validated against the same content-type whitelist and size cap as bean images
 
 ## Storage
 
@@ -63,3 +71,10 @@ The library is stored in the SQLite database (`/data/glp.db`, `library` table) a
 | Altitude | 0–3000 m |
 | Price | 0–500 € |
 | Bean image | 1.5 MB, JPEG/PNG/WebP/GIF only, from an allowlisted shop host |
+| Brew temperature | 80–100 °C |
+| Brew ratio | 20 characters |
+| Brew time | 5–300 s |
+| Brew note | 300 characters |
+| Grinder burr type | 200 characters |
+| Grinder purchase date | 10 characters |
+| Grinder image | 1.5 MB, JPEG/PNG/WebP/GIF only, direct upload from your device |

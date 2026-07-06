@@ -4,6 +4,8 @@
 
 ## Shot-Archiv
 
+![Shots-Ansicht mit Druck-/Fluss-/Gewichts-/Temperaturchart](images/shots.png)
+
 1. Add-on starten und Dashboard über **Web-Oberfläche öffnen** aufrufen
 2. Shots erscheinen nach dem ersten Sync in der Seitenleiste
 3. Shot anklicken → Profil-Ansicht mit Chart und allen Messwerten
@@ -11,6 +13,8 @@
 5. Notizen-Panel unterhalb des Charts → Daten eingeben und **Speichern** klicken
 6. **⤢**-Button → Vollbild-Chart (dreht automatisch auf Querformat auf Mobile)
 7. **‹**-Button → Sidebar einklappen für mehr Chart-Platz (Desktop)
+
+Bei Sortierung nach "Neueste" werden Shots älter als der aktuelle Monat in der Sidebar zu einem aufklappbaren „Monat JJJJ"-Abschnitt zusammengefasst — der aktuelle Monat bleibt immer eine flache Liste. Andere Sortiermodi (Score/Bewertung/Dauer) behalten die flache Liste, da eine chronologische Gruppierung dort keinen Sinn ergäbe.
 
 ## Live-Modus
 

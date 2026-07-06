@@ -4,6 +4,8 @@
 
 Der **Bibliothek**-Tab in der oberen Navigation öffnet die Bibliothek. Der **☕ Bibliothek**-Shortcut im Annotationspanel springt direkt dorthin.
 
+![Kaffee-Bibliothek mit Bohnenkarten](images/library.png)
+
 ## Bohnen
 
 Kaffeebohnen werden gespeichert mit:
@@ -19,6 +21,7 @@ Kaffeebohnen werden gespeichert mit:
 - **Anbau-Region** — Freitext (z.B. „Sidama, Bensa"); wird serverseitig via Nominatim zu Kartenkoordinaten aufgelöst (siehe [Analytics](Analytics-de) → Kaffee-Weltkarte)
 - **Produktbild** — beim Import einmalig aus dem Shop heruntergeladen, als Thumbnail auf der Karte und groß im Aroma-Rad angezeigt
 - **Höhenlage (m)**, **Importeur**, **Ernte**, **Preis (€)**, **Produzent**, **Zertifizierung** — optionale Felder, nur angezeigt wenn gesetzt
+- **Zubereitungsempfehlung** — Temperatur (°C), Verhältnis (Freitext, z.B. „1:2.2"), Zeit (s) und ein kurzer Hinweis; rein manuell, nur angezeigt wenn mindestens ein Feld gesetzt ist. Keine Import-Quelle liefert das als strukturierte Daten — kaffeebraun.com, hoppenworth-ploch.de und elbgold.com geprüft, elbgold verlinkt nur auf eine generische (nicht bohnenspezifische) Brewguide-Seite
 - **Entkoffeiniert**-Flag
 - **Chargen-Tracking** — Röstdatum + Anfangsgewicht pro Packung; Verbrauch wird pro aktiver Packung erfasst und über alle Packungen summiert
 
@@ -29,6 +32,8 @@ Bohnen mit mindestens einem bewerteten Shot zeigen eine **Sterne-Bewertung** auf
 ## Kaffee-Aroma-Rad
 
 Jede Bohne mit Geschmacks-Tags zeigt einen 🎡-Button. Er öffnet ein Sunburst-Diagramm der Kaffee-Aroma-Hierarchie — die Kategorienstruktur folgt dem SCA/WCR *Coffee Taster's Flavor Wheel* (2016); dies sind GLPs eigens abgeleitete Daten (Englisch + Deutsch), nicht die Original-Grafik. Die Geschmacks-Tags der Bohne werden gegen das Rad gematcht (exakter Label-Treffer → deutsche Alias-Tabelle für zusammengesetzte/umgangssprachliche Begriffe → Wortgrenzen-Textcontainment, diakritika-unempfindlich) und zusammen mit ihren übergeordneten Kategorien hervorgehoben; der Rest bleibt gedimmt. Nicht zugeordnete Aromen werden als einfache Chips unter dem Diagramm gelistet, damit nichts stillschweigend verloren geht.
+
+![Interaktives Aroma-Rad für eine Bohne](images/flavor-wheel.png)
 
 ## URL-Import
 
@@ -44,7 +49,10 @@ Importierte Bohnen zeigen eine kleine Zeile **„Importiert von \<Shop\> · Datu
 
 ## Mühlen
 
-Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld.
+Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld, plus:
+- **Mahlwerk-Typ** — Freitext mit Vorschlägen (Konisch Stahl/Keramik, Flach Stahl/Keramik)
+- **Kaufdatum** — Freitext, gleiche Konvention wie das Röstdatum der Bohne
+- **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder
 
 ## Speicherung
 
@@ -63,3 +71,10 @@ Die Bibliothek wird in der SQLite-Datenbank gespeichert (`/data/glp.db`, Tabelle
 | Höhenlage | 0–3000 m |
 | Preis | 0–500 € |
 | Bohnenbild | 1,5 MB, nur JPEG/PNG/WebP/GIF, von einem erlaubten Shop-Host |
+| Brühtemperatur | 80–100 °C |
+| Brühverhältnis | 20 Zeichen |
+| Brühzeit | 5–300 s |
+| Zubereitungshinweis | 300 Zeichen |
+| Mühlen-Mahlwerk-Typ | 200 Zeichen |
+| Mühlen-Kaufdatum | 10 Zeichen |
+| Mühlenbild | 1,5 MB, nur JPEG/PNG/WebP/GIF, direkter Upload vom eigenen Gerät |

@@ -52,7 +52,7 @@ The add-on also polls the machine's live status every second during a brew, accu
 
 ## GLP HA Integration
 
-**Repo:** [mxkissnr/gaggiuino-profiler-integration](https://github.com/mxkissnr/gaggiuino-profiler-integration) · Install via HACS
+**Repo:** [mxkissnr/glp-integration](https://github.com/mxkissnr/glp-integration) · Install via HACS
 
 Polls the add-on every 60 s (configurable) and exposes all GLP data as native HA sensors:
 

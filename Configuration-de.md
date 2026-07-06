@@ -48,4 +48,4 @@ Der **Live-Tab** wird automatisch deaktiviert wenn die Maschine ausgeschaltet is
 
 ## Auto-Sync
 
-Das Add-on prüft `sensor.gaggiuino_latest_shot_id` alle 30 Sekunden im Hintergrund. Wenn der Sensorwert steigt, wird automatisch ein Sync ausgelöst. Erfordert die [Gaggiuino HA-Integration](https://github.com/mxkissnr/gaggiuino-profiler-integration).
+Das Add-on prüft `sensor.gaggiuino_latest_shot_id` alle 30 Sekunden im Hintergrund. Wenn der Sensorwert steigt, wird automatisch ein Sync ausgelöst. Erfordert die [Gaggiuino HA-Integration](https://github.com/mxkissnr/glp-integration).

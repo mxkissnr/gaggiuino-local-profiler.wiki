@@ -52,7 +52,7 @@ Das Add-on fragt außerdem den Live-Status der Maschine während eines Bezugs se
 
 ## GLP HA-Integration
 
-**Repo:** [mxkissnr/gaggiuino-profiler-integration](https://github.com/mxkissnr/gaggiuino-profiler-integration) · Installation via HACS
+**Repo:** [mxkissnr/glp-integration](https://github.com/mxkissnr/glp-integration) · Installation via HACS
 
 Fragt das Add-on alle 60 Sekunden ab (konfigurierbar) und stellt alle GLP-Daten als native HA-Sensoren bereit:
 

@@ -29,6 +29,8 @@ Kacheln gruppiert nach Kaffee-Bohne. Jede Kachel zeigt Shots, Durchschnittsscore
 
 ## Kaffee-Weltkarte
 
+![Statistiken-Ansicht mit interaktiver Kaffee-Weltkarte](images/analytics.png)
+
 Interaktive Karte deiner Bohnen-Herkünfte, gerendert mit [Apache ECharts](https://echarts.apache.org/):
 
 - **Scrollen/Pinchen zum Zoomen, Ziehen zum Verschieben** (`roam: true`, Zoom zwischen 1× und 12× begrenzt)

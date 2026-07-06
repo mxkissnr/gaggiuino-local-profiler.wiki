@@ -46,7 +46,9 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
-Version 1.97.0 is a big library/analytics round: structured tasting notes with a **coffee flavor wheel** (SCA/WCR structure), an **interactive world map** of bean origins (zoom/pan, geocoded growing regions), **elbgold.com** as a third roaster import source, roast profile (espresso/filter/omni), product images, a computed bean rating, and altitude/importer/harvest/price/producer/certification fields. See the [changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases) for details.
+Version 1.98.0 is a maintenance/polish round: a fixed customer-stats grouping bug, mobile-friendly CSV/.shot/backup exports (native share sheet), a repaired milk-stock deduction on order completion with a 🥛 milk-sourced-variants toggle, a collapsible month grouping in the shots sidebar, grinders gaining a burr type/purchase date/photo, a manual brew recommendation field on beans (temperature/ratio/time — no shop provides this as structured data), and a `scripts/dev-stats.mjs` activity/cost snapshot. See the [changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases) for details.
+
+Version 1.97.0 was a big library/analytics round: structured tasting notes with a **coffee flavor wheel** (SCA/WCR structure), an **interactive world map** of bean origins (zoom/pan, geocoded growing regions), **elbgold.com** as a third roaster import source, roast profile (espresso/filter/omni), product images, a computed bean rating, and altitude/importer/harvest/price/producer/certification fields.
 
 ## Links
 

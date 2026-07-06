@@ -48,6 +48,6 @@ The **Live tab** is automatically disabled when the machine is off — no pointl
 
 ## Auto-Sync
 
-The add-on checks `sensor.gaggiuino_latest_shot_id` every 30 seconds in the background. When the sensor value rises, a sync is triggered automatically. This requires the [Gaggiuino HA integration](https://github.com/mxkissnr/gaggiuino-profiler-integration).
+The add-on checks `sensor.gaggiuino_latest_shot_id` every 30 seconds in the background. When the sensor value rises, a sync is triggered automatically. This requires the [Gaggiuino HA integration](https://github.com/mxkissnr/glp-integration).
 
 Without the integration, shots can still be synced manually via the **↻ Sync** button or on the configured interval.

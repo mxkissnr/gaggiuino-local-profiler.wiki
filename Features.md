@@ -79,7 +79,7 @@ After the machine switches on, a progress bar + countdown shows the configured w
 Track machine maintenance — descaling, backflush, group head, gaskets, water filter — and per-grinder cleaning, each with a configurable shot/day threshold and status (ok / soon / due / never). Backflush and descaling offer a **guided walkthrough**: a step-by-step checklist that unlocks the done button once every step is ticked. A maintenance log records each completion (with the grinder's actual name, not its internal ID). Status is also exposed as HA sensors and can be marked done from the GLP Lovelace card.
 
 ## Order Management
-Barista backend to take espresso orders: a configurable menu (emoji + drink, variants, bean-sourced variants, "new"/"trending" badges), a queue with accept-and-ETA / complete / decline, per-customer push notifications and milk-stock deduction. Customers order via the companion [GLP Order Card](https://github.com/mxkissnr/glp-order-card); the barista can also manage the queue from the GLP Lovelace card.
+Barista backend to take espresso orders: a configurable menu (emoji + drink, variants, bean-sourced or milk-sourced variants, "new"/"trending" badges), a queue with accept-and-ETA / complete / decline, per-customer push notifications and milk-stock deduction on order completion (milks with no stock left drop out of the active list, same as beans). Customers order via the companion [GLP Order Card](https://github.com/mxkissnr/glp-order-card); the barista can also manage the queue from the GLP Lovelace card.
 
 ## Dial-in Assistant
 Compares a target shot with recent attempts of the same coffee + grinder + profile and suggests whether to grind finer/coarser based on which grind setting historically scored best.

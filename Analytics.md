@@ -33,6 +33,8 @@ Cards grouped by coffee bean (from annotations). Each card shows total shot coun
 
 ## Coffee World Map
 
+![Analytics view with interactive coffee world map](images/analytics.png)
+
 Interactive map of your bean origins, rendered with [Apache ECharts](https://echarts.apache.org/):
 
 - **Scroll/pinch to zoom, drag to pan** (`roam: true`, zoom limited between 1× and 12×)

@@ -4,6 +4,8 @@
 
 ## Shot Archive
 
+![Shots view with pressure/flow/weight/temperature chart](images/shots.png)
+
 1. Start the add-on and open the dashboard via **Open Web UI**
 2. Shots appear in the sidebar after the first sync
 3. Click a shot → profile view with chart and all measurements
@@ -11,6 +13,8 @@
 5. Annotation panel below the chart → enter data and click **Save**
 6. **⤢** button → fullscreen chart (auto-rotates to landscape on mobile)
 7. **‹** button → collapse sidebar for more chart space (desktop)
+
+When sorted by "Newest", shots older than the current calendar month collapse into a collapsible "Month YYYY" section in the sidebar — the current month always stays a flat list. Other sort modes (Score/Rating/Duration) keep the flat list, since chronological grouping wouldn't make sense there.
 
 ## Live Mode
 
