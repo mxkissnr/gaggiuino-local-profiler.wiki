@@ -31,7 +31,9 @@ Beans with at least one rated shot show a **star rating** on the card — purely
 
 ## Coffee flavor wheel
 
-Any bean with tasting-note tags shows a 🎡 button. It opens a sunburst chart of the coffee flavor hierarchy — the category structure follows the SCA/WCR *Coffee Taster's Flavor Wheel* (2016); this is GLP's own derived data (English + German labels), not the original artwork. The bean's flavor tags are matched against the wheel (exact label → a German alias table for compound/colloquial terms → word-boundary text containment, diacritics-insensitive) and highlighted together with their parent categories; everything else is dimmed. Unmatched flavors are listed as plain chips below the chart so nothing is silently dropped.
+Any bean with tasting-note tags shows a 🎡 button. It opens a sunburst chart of the coffee flavor hierarchy — the category structure follows the SCA/WCR *Coffee Taster's Flavor Wheel* (2016); this is GLP's own derived data, translated into all 6 UI languages (DE, EN, IT, FR, ES, NL), not the original artwork. The bean's flavor tags are matched against the wheel (exact label in any of the 6 languages → a German alias table for compound/colloquial terms → word-boundary text containment, diacritics-insensitive) and highlighted together with their parent categories; everything else is dimmed. Unmatched flavors are listed as plain chips below the chart so nothing is silently dropped.
+
+Tap or click any wedge with sub-flavors to zoom into it — the whole circle fills with that branch, giving matched labels real room to read — and use the breadcrumb bar above the chart to jump back to any ancestor. Both work identically on touch and with a mouse. If a bean's matched flavors all fall under a single branch (the common case), the wheel opens already zoomed there instead of the full 9-category overview.
 
 ![Interactive flavor wheel for a bean](images/flavor-wheel.png)
 
