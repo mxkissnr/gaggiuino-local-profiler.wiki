@@ -2,6 +2,9 @@
 
 # Features
 
+## First-Run Onboarding & Demo Mode
+When the configured `machine_host` isn't reachable, a dismissible banner names the host so setup issues are obvious at a glance. If the database has no shots yet, an onboarding panel in the Shots view offers a **"Load demo data"** button that seeds a static sample dataset (~12 shots, 3 beans including a blend, 1 recipe) so Shots, Analytics and the flavor wheel can be evaluated before connecting real hardware. A "Demo mode" badge with "End demo" removes exactly the seeded rows.
+
 ## Shot Archive
 All shots synced from the Gaggiuino controller, displayed in a sidebar with pressure, flow, weight and temperature curves. Each shot shows profile name, timestamp, bean, grinder and a colored score pill.
 
@@ -18,7 +21,7 @@ Overlay two shots side by side in the chart. Click **⇄** to enter compare mode
 Per-shot notes: coffee/bean, grinder, grind setting, dose (g), roast date, TDS %, free text. 1–5 star rating. All data persists in `/data/annotations.json`.
 
 ## Coffee Library
-Persistent bean and grinder database: origin country (flag + localized name), variety, processing, tasting-note tags, roast profile, growing region (geocoded for the world map), a product image, computed star rating, and optional altitude/importer/harvest/price/producer/certification fields. Saved beans appear as autocomplete suggestions in annotation fields; roast date auto-fills when a matching bean is selected. Import beans directly from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com. See [Coffee Library](Coffee-Library).
+Persistent bean and grinder database: origin country (flag + localized name), variety, processing, tasting-note tags, roast profile, growing region (geocoded for the world map), a product image, computed star rating, and optional altitude/importer/harvest/price/producer/certification fields. Saved beans appear as autocomplete suggestions in annotation fields; roast date auto-fills when a matching bean is selected. Import beans directly from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com, or from any other Shopify shop / page with structured product data via a generic fallback importer. See [Coffee Library](Coffee-Library).
 
 ## Coffee Flavor Wheel
 Sunburst chart of the coffee flavor hierarchy (structure after the SCA/WCR *Coffee Taster's Flavor Wheel*, 2016) that highlights a bean's own tasting notes and their parent categories. See [Coffee Library](Coffee-Library#coffee-flavor-wheel).
@@ -88,7 +91,7 @@ Compares a target shot with recent attempts of the same coffee + grinder + profi
 Scan coffee-bag barcodes (EAN/UPC) via the camera — name and roaster are looked up on Open Food Facts. Each bean card generates a shareable GLP QR code for full bean import between installations.
 
 ## Roaster URL Import
-Paste a product URL from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com — name, roaster, tasting notes, origin, variety, processing, roast profile, growing region, image and (where available) importer/harvest/altitude/price are imported automatically.
+Paste a product URL from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com — name, roaster, tasting notes, origin, variety, processing, roast profile, growing region, image and (where available) importer/harvest/altitude/price are imported automatically. Any other shop is handled by a generic fallback chain (Shopify product JSON → JSON-LD `Product` markup → OpenGraph tags), so importing works from essentially any roaster's product page, not just the 3 built-ins. A settings panel (gear icon next to 🔗 URL) lets you disable individual built-in parsers or register your own Shopify shop domains.
 
 ## Themes
 Five accent color schemes (Amber, Ocean, Aurora, Ember, Forest) plus a light/dark theme toggle; both persisted in `localStorage`. A matching `glp-ha-theme.yaml` themes the wider HA interface.

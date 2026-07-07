@@ -39,13 +39,17 @@ Tap or click any wedge with sub-flavors to zoom into it — the whole circle fil
 
 ## URL import
 
-Click **🔗 URL** next to "Add Bean" and paste a product URL. Three shops are supported:
+Click **🔗 URL** next to "Add Bean" and paste a product URL. Three shops have dedicated, most-complete parsers built in:
 
 | Shop | Data source | Notes |
 |---|---|---|
 | [kaffeebraun.com](https://kaffeebraun.com) | Server-side HTML scrape | Name, roaster ("Kaffee Braun"), flavor tags, origin (mapped when unambiguous), processing, roast level. |
 | [hoppenworth-ploch.de](https://hoppenworth-ploch.de) | Shopify product JSON | Structured "Auf einen Blick" block — flavors, origin (from the title), region, variety, processing, roast profile (from Espresso/Filter tags), decaf, importer, harvest, altitude, price, image. Most complete import source. |
 | [elbgold.com](https://elbgold.com) | Shopify product JSON | No spec table — free German prose, so extraction is **best-effort**: flavors from a "Noten von …" sentence, region from a "Herkunft – …" heading, origin from a single-match country scan of the whole description (blends stay unmapped), roast profile from tags, decaf from the title, altitude from prose, price from the shop's price field. Always review the pre-filled form before saving. |
+
+**Any other shop now works too.** Paste a URL from any roaster and a generic fallback chain runs automatically: (1) the Shopify product-JSON endpoint (`<url>/products/<handle>.js`), which every Shopify storefront exposes — reuses the same variant/price extraction as the built-ins; (2) `application/ld+json` `Product` markup, if the page ships it; (3) `og:title` / `og:image` / `og:description` meta tags as a last resort, with the same flavor-keyword and origin-country extraction run on whatever text is found. The import result shows which method produced the data — treat anything other than a dedicated built-in parser as a starting point to double-check before saving, since generic extraction is inherently best-effort.
+
+Click the gear icon next to **🔗 URL** to open **import settings**: disable any of the 3 built-in parsers individually, or add your own known-good Shopify shop domains so they get the structured Shopify-JSON path instead of falling all the way through to the generic chain.
 
 Imported beans show a small **"Imported from \<shop\> · date"** line on the card so you always know where the data came from and when.
 

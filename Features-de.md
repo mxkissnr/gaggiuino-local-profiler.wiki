@@ -2,6 +2,9 @@
 
 # Features
 
+## Erststart-Onboarding & Demo-Modus
+Ist der konfigurierte `machine_host` nicht erreichbar, zeigt ein dismissbares Banner den konfigurierten Host, damit Einrichtungsprobleme sofort auffallen. Enthält die Datenbank noch keine Shots, bietet ein Onboarding-Panel in der Shots-Ansicht einen **„Demo-Daten laden"**-Button, der einen statischen Beispieldatensatz einspielt (~12 Shots, 3 Bohnen inkl. Blend, 1 Rezept), damit Shots, Analytics und das Aroma-Rad vor dem Anschluss echter Hardware ausprobiert werden können. Ein „Demo-Modus"-Badge mit „Demo beenden" entfernt genau die eingespielten Zeilen wieder.
+
 ## Shot-Archiv
 Alle vom Gaggiuino-Controller synchronisierten Shots in einer Seitenleiste mit Druck-, Fluss-, Gewichts- und Temperaturkurven. Jeder Shot zeigt Profilname, Zeitstempel, Bohne, Mühle und eine farbige Score-Pill.
 
@@ -18,7 +21,7 @@ Zwei Shots überlagert im Chart. **⇄**-Button klicken, dann Shot B aus der Sid
 Shot-spezifische Notizen: Kaffee/Bohne, Mühle, Mahlgrad, Dosis (g), Röstdatum, TDS %, Freitext. Sternebewertung 1–5.
 
 ## Kaffee-Bibliothek
-Persistente Bohnen- und Mühlendatenbank: Herkunftsland (Flagge + lokalisierter Name), Varietät, Aufbereitung, Geschmacks-Tags, Röstung, Anbau-Region (für die Weltkarte geocodet), ein Produktbild, berechnete Sterne-Bewertung sowie optionale Felder für Höhenlage/Importeur/Ernte/Preis/Produzent/Zertifizierung. Gespeicherte Bohnen erscheinen als Autocomplete-Vorschläge; Röstdatum wird automatisch befüllt. Bohnen direkt von kaffeebraun.com, hoppenworth-ploch.de oder elbgold.com importieren. Siehe [Kaffee-Bibliothek](Coffee-Library-de).
+Persistente Bohnen- und Mühlendatenbank: Herkunftsland (Flagge + lokalisierter Name), Varietät, Aufbereitung, Geschmacks-Tags, Röstung, Anbau-Region (für die Weltkarte geocodet), ein Produktbild, berechnete Sterne-Bewertung sowie optionale Felder für Höhenlage/Importeur/Ernte/Preis/Produzent/Zertifizierung. Gespeicherte Bohnen erscheinen als Autocomplete-Vorschläge; Röstdatum wird automatisch befüllt. Bohnen direkt von kaffeebraun.com, hoppenworth-ploch.de oder elbgold.com importieren, oder von jedem anderen Shopify-Shop / jeder Seite mit strukturierten Produktdaten über einen generischen Fallback-Importer. Siehe [Kaffee-Bibliothek](Coffee-Library-de).
 
 ## Kaffee-Aroma-Rad
 Sunburst-Diagramm der Kaffee-Aroma-Hierarchie (Struktur nach dem SCA/WCR *Coffee Taster's Flavor Wheel*, 2016), das die Geschmacksnoten einer Bohne und ihre übergeordneten Kategorien hervorhebt. Siehe [Kaffee-Bibliothek](Coffee-Library-de#kaffee-aroma-rad).
@@ -87,7 +90,7 @@ Vergleicht einen Ziel-Shot mit jüngsten Versuchen derselben Bohne + Mühle + Pr
 Kaffeebeutel-Barcodes (EAN/UPC) per Kamera scannen — Name und Rösterei werden bei Open Food Facts nachgeschlagen. Jede Bohnen-Karte erzeugt einen teilbaren GLP-QR-Code für den Bohnen-Import zwischen Installationen.
 
 ## Rösterei-URL-Import
-Produkt-URL von kaffeebraun.com, hoppenworth-ploch.de oder elbgold.com einfügen — Name, Rösterei, Geschmacksnoten, Herkunft, Varietät, Aufbereitung, Röstung, Anbau-Region, Bild sowie (wo verfügbar) Importeur/Ernte/Höhenlage/Preis werden automatisch importiert.
+Produkt-URL von kaffeebraun.com, hoppenworth-ploch.de oder elbgold.com einfügen — Name, Rösterei, Geschmacksnoten, Herkunft, Varietät, Aufbereitung, Röstung, Anbau-Region, Bild sowie (wo verfügbar) Importeur/Ernte/Höhenlage/Preis werden automatisch importiert. Jeder andere Shop läuft über eine generische Fallback-Kette (Shopify-Produkt-JSON → JSON-LD `Product`-Markup → OpenGraph-Tags), sodass der Import praktisch von jeder Rösterei-Produktseite funktioniert, nicht nur den 3 eingebauten. Ein Einstellungs-Panel (Zahnrad neben 🔗 URL) erlaubt, einzelne eingebaute Parser zu deaktivieren oder eigene Shopify-Shop-Domains zu registrieren.
 
 ## Themes
 Fünf Akzentfarben (Amber, Ocean, Aurora, Ember, Forest) plus Hell/Dunkel-Umschalter; beides in `localStorage` gespeichert. Eine passende `glp-ha-theme.yaml` stylt die übrige HA-Oberfläche.

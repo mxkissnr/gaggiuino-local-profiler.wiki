@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 1.105.0 brachte Erststart-Onboarding mit Demo-Modus (Beispieldatensatz, mit dem sich Shots/Analytics/Aroma-Rad vor dem Anschluss echter Hardware ausprobieren lassen), machte den Bohnen-URL-Import zu einem Provider-Registry mit generischer Fallback-Kette — jeder Shopify-Shop, JSON-LD- oder OpenGraph-Seite lässt sich jetzt importieren, nicht nur die 3 eingebauten deutschen Röstereien — und schränkte `/api/token` so ein, dass der API-Token nicht mehr an jedes Gerät im LAN herausgegeben wird.
+
 Version 1.104.0 hat das mehrrundige Aroma-Rad-Redesign abgeschlossen: nur die tatsächlichen Aromen einer Bohne plus ihre übergeordneten Kategorien werden groß und beschriftet gezeigt, der Rest bleibt ein gedämpfter, unbeschrifteter Streifen — deutlich lesbarer als frühere, komplett beschriftete Versionen. Das Rad-Modal scrollt auf Mobile nicht mehr und ein redundanter Schließen-Button wurde entfernt. 1.104.1/1.104.2 waren Backend-Sicherheitshärtung (keine UI-Änderungen).
 
 Version 1.99.0–1.100.0 haben die Kaffee-Bibliothek abgerundet: Blend-Bohnen (mehrere Herkünfte mit Gewichtung), ein Preis-/Gewichts-Varianten-Picker beim Import, das Aroma-Rad in allen 6 UI-Sprachen sowie Klick-Zoom-Navigation mit Breadcrumb-Pfad. Die vollständige Liste aller Releases steht im [Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases).

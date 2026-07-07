@@ -39,13 +39,17 @@ Tippen oder Klicken auf ein Segment mit Unterkategorien zoomt hinein — der gan
 
 ## URL-Import
 
-Auf **🔗 URL** neben „Bohne hinzufügen" klicken und eine Produkt-URL einfügen. Drei Shops werden unterstützt:
+Auf **🔗 URL** neben „Bohne hinzufügen" klicken und eine Produkt-URL einfügen. Drei Shops haben eigene, besonders vollständige Parser:
 
 | Shop | Datenquelle | Hinweise |
 |---|---|---|
 | [kaffeebraun.com](https://kaffeebraun.com) | Serverseitiger HTML-Scrape | Name, Rösterei („Kaffee Braun"), Geschmacks-Tags, Herkunft (gemappt wenn eindeutig), Aufbereitung, Röstgrad. |
 | [hoppenworth-ploch.de](https://hoppenworth-ploch.de) | Shopify-Produkt-JSON | Strukturierter „Auf einen Blick"-Block — Geschmack, Herkunft (aus dem Titel), Region, Varietät, Aufbereitung, Röstung (aus Espresso/Filter-Tags), Decaf, Importeur, Ernte, Höhenlage, Preis, Bild. Vollständigste Import-Quelle. |
 | [elbgold.com](https://elbgold.com) | Shopify-Produkt-JSON | Keine Spec-Tabelle — freier deutscher Fließtext, daher **Best-Effort**: Geschmack aus einem „Noten von …"-Satz, Region aus einer „Herkunft – …"-Überschrift, Herkunftsland per Einzeltreffer-Textscan der gesamten Beschreibung (Blends bleiben ungemappt), Röstung aus Tags, Decaf aus dem Titel, Höhenlage aus Fließtext, Preis aus dem Shop-Preisfeld. Das vorbefüllte Formular vor dem Speichern immer prüfen. |
+
+**Jeder andere Shop funktioniert jetzt auch.** Eine URL von einer beliebigen Rösterei einfügen — eine generische Fallback-Kette läuft automatisch: (1) der Shopify-Produkt-JSON-Endpunkt (`<url>/products/<handle>.js`), den jeder Shopify-Shop bereitstellt — nutzt dieselbe Varianten-/Preis-Extraktion wie die eingebauten Parser; (2) `application/ld+json`-Markup vom Typ `Product`, falls die Seite es liefert; (3) `og:title` / `og:image` / `og:description`-Meta-Tags als letzte Stufe, mit derselben Geschmacks-Keyword- und Herkunftsland-Extraktion auf dem gefundenen Text. Das Import-Ergebnis zeigt, welche Methode die Daten geliefert hat — alles außer einem eingebauten Parser sollte vor dem Speichern als Ausgangspunkt betrachtet und geprüft werden, da generische Extraktion grundsätzlich Best-Effort ist.
+
+Über das Zahnrad-Symbol neben **🔗 URL** öffnen sich die **Import-Einstellungen**: einzelne der 3 eingebauten Parser lassen sich deaktivieren, oder eigene bekannte Shopify-Shop-Domains hinzufügen, damit diese den strukturierten Shopify-JSON-Weg statt der generischen Fallback-Kette nutzen.
 
 Importierte Bohnen zeigen eine kleine Zeile **„Importiert von \<Shop\> · Datum"** auf der Karte, damit man immer weiß woher die Daten stammen und wann.
 

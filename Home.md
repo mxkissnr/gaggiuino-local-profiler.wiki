@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 1.105.0 added first-run onboarding with a demo mode (sample dataset so Shots/Analytics/flavor-wheel can be tried before connecting real hardware), turned bean URL import into a provider registry with a generic fallback chain — any Shopify shop, JSON-LD or OpenGraph page now imports, not just the 3 built-in German roasters — and tightened `/api/token` to stop handing the API token to any device on the LAN.
+
 Version 1.104.0 finished a multi-round flavor wheel redesign: only a bean's matched flavors and their parent categories are shown large/labeled now, everything else stays a muted, unlabeled sliver — much easier to read than earlier fully-labeled versions. The wheel modal also no longer scrolls on mobile and dropped a redundant close button. 1.104.1/1.104.2 were backend security hardening (no UI changes).
 
 Version 1.99.0–1.100.0 rounded out the coffee library: blend beans (multiple origins with weighting), a price/weight variant picker on import, the flavor wheel translated into all 6 UI languages, and click-to-zoom navigation with a breadcrumb trail. See the [changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases) for the full list of releases.
