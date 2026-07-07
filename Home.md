@@ -4,6 +4,8 @@
 
 Local shot profiling dashboard for [Gaggiuino](https://gaggiuino.github.io/)-based espresso machines. Syncs shots automatically, visualizes extraction profiles, and provides a real-time live view — all from Home Assistant.
 
+> **Heads-up — this requires a Gaggiuino-modified machine.** GLP does not work with stock espresso machines. [Gaggiuino](https://gaggiuino.github.io/) is an open-source hardware mod for Gaggia Classic and similar machines. If your machine doesn't run Gaggiuino firmware yet, start there first.
+
 ## Pages
 
 | | |
@@ -34,7 +36,7 @@ GLP consists of four components — install all of them for the full experience:
 
 ## Quick start
 
-1. Add the repository to Home Assistant: **Settings → Add-ons → Add-on Store → ⋮ → Repositories**
+1. Add the repository to Home Assistant: **Settings → Apps → App Store → ⋮ → Repositories**
 2. Install **Gaggiuino Local Profiler**
 3. Set `machine_url` to your controller's API URL (e.g. `http://192.168.1.42/api/shots`)
 4. Start the add-on and open the dashboard via **Open Web UI**
@@ -46,9 +48,9 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
-Version 1.98.0 is a maintenance/polish round: a fixed customer-stats grouping bug, mobile-friendly CSV/.shot/backup exports (native share sheet), a repaired milk-stock deduction on order completion with a 🥛 milk-sourced-variants toggle, a collapsible month grouping in the shots sidebar, grinders gaining a burr type/purchase date/photo, a manual brew recommendation field on beans (temperature/ratio/time — no shop provides this as structured data), and a `scripts/dev-stats.mjs` activity/cost snapshot. See the [changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases) for details.
+Version 1.104.0 finished a multi-round flavor wheel redesign: only a bean's matched flavors and their parent categories are shown large/labeled now, everything else stays a muted, unlabeled sliver — much easier to read than earlier fully-labeled versions. The wheel modal also no longer scrolls on mobile and dropped a redundant close button. 1.104.1/1.104.2 were backend security hardening (no UI changes).
 
-Version 1.97.0 was a big library/analytics round: structured tasting notes with a **coffee flavor wheel** (SCA/WCR structure), an **interactive world map** of bean origins (zoom/pan, geocoded growing regions), **elbgold.com** as a third roaster import source, roast profile (espresso/filter/omni), product images, a computed bean rating, and altitude/importer/harvest/price/producer/certification fields.
+Version 1.99.0–1.100.0 rounded out the coffee library: blend beans (multiple origins with weighting), a price/weight variant picker on import, the flavor wheel translated into all 6 UI languages, and click-to-zoom navigation with a breadcrumb trail. See the [changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases) for the full list of releases.
 
 ## Links
 

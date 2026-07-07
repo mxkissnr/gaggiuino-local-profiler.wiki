@@ -4,6 +4,8 @@
 
 Lokales Shot-Profiling-Dashboard für [Gaggiuino](https://gaggiuino.github.io/)-basierte Espressomaschinen. Synchronisiert Shots automatisch, visualisiert Extraktionsprofile und bietet einen Echtzeit-Live-Modus — direkt aus Home Assistant.
 
+> **Wichtig — setzt eine mit Gaggiuino modifizierte Maschine voraus.** GLP funktioniert nicht mit unveränderten Espressomaschinen. [Gaggiuino](https://gaggiuino.github.io/) ist ein Open-Source-Hardware-Mod für Gaggia Classic und ähnliche Maschinen. Falls deine Maschine noch keine Gaggiuino-Firmware hat, fang dort an.
+
 ## Seiten
 
 | | |
@@ -34,7 +36,7 @@ GLP besteht aus vier Komponenten — alle installieren für das vollständige Er
 
 ## Schnellstart
 
-1. Repository zu Home Assistant hinzufügen: **Einstellungen → Add-ons → Add-on Store → ⋮ → Repositories**
+1. Repository zu Home Assistant hinzufügen: **Einstellungen → Apps → App Store → ⋮ → Repositories**
 2. **Gaggiuino Local Profiler** installieren
 3. `machine_url` auf die API-URL des Controllers setzen (z.B. `http://192.168.1.42/api/shots`)
 4. Add-on starten und Dashboard über **Web-Oberfläche öffnen** aufrufen
@@ -46,9 +48,9 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
-Version 1.98.0 ist eine Wartungs-/Politur-Runde: ein behobener Gruppierungs-Bug bei Kunden-Statistiken, mobilfreundliche CSV-/.shot-/Backup-Exporte (nativer Share-Sheet), ein reparierter Milch-Bestandsabzug bei Bestellabschluss mit einem 🥛-Toggle für milch-basierte Varianten, eine aufklappbare Monatsgruppierung in der Shots-Sidebar, Mühlen mit Mahlwerk-Typ/Kaufdatum/Foto, ein manuelles Zubereitungsempfehlung-Feld bei Bohnen (Temperatur/Verhältnis/Zeit — kein Shop liefert das als strukturierte Daten) sowie ein `scripts/dev-stats.mjs`-Aktivitäts-/Kosten-Snapshot. Details im [Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases).
+Version 1.104.0 hat das mehrrundige Aroma-Rad-Redesign abgeschlossen: nur die tatsächlichen Aromen einer Bohne plus ihre übergeordneten Kategorien werden groß und beschriftet gezeigt, der Rest bleibt ein gedämpfter, unbeschrifteter Streifen — deutlich lesbarer als frühere, komplett beschriftete Versionen. Das Rad-Modal scrollt auf Mobile nicht mehr und ein redundanter Schließen-Button wurde entfernt. 1.104.1/1.104.2 waren Backend-Sicherheitshärtung (keine UI-Änderungen).
 
-Version 1.97.0 war eine große Bibliotheks-/Statistik-Runde: strukturierte Geschmacksnoten mit einem **Kaffee-Aroma-Rad** (SCA/WCR-Struktur), eine **interaktive Weltkarte** der Bohnen-Herkünfte (Zoom/Pan, geocodete Anbau-Regionen), Import von **elbgold.com** als dritter Rösterei-Quelle, Röstung (Espresso/Filter/Omni), Produktbilder, eine berechnete Bohnen-Bewertung sowie Höhenlage/Importeur/Ernte/Preis/Produzent/Zertifizierung-Felder.
+Version 1.99.0–1.100.0 haben die Kaffee-Bibliothek abgerundet: Blend-Bohnen (mehrere Herkünfte mit Gewichtung), ein Preis-/Gewichts-Varianten-Picker beim Import, das Aroma-Rad in allen 6 UI-Sprachen sowie Klick-Zoom-Navigation mit Breadcrumb-Pfad. Die vollständige Liste aller Releases steht im [Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases).
 
 ## Links
 
