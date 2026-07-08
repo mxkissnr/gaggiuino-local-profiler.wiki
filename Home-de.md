@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 1.109.0 brachte eine **Vollbild-Lightbox** für Shot-Fotos (per Klick öffnen) und zeigt das Shot-Foto jetzt auch als kleinen Avatar auf der **Share-Karte**, verbesserte den generischen Bohnen-Import-Fallback (Rösterei/Preis aus OpenGraph-Tags, Volltext-Scan bei dünnen Produktseiten, Warnung bei möglichen Duplikaten beim Import), und behob einen Bug, bei dem das Maschine-nicht-erreichbar-Banner trotz vollständiger Shot-Historie hängen bleiben konnte.
+
 Version 1.107.0 brachte ein **Chargennummer**-Feld pro Kaffeepackung (Röstereien vergeben eine pro Röstdurchgang, deshalb liegt sie auf der Packung statt auf der Bohne), behob das Problem, dass das Maschine-nicht-erreichbar-Banner bei erfahrenen Nutzern angezeigt wurde, nur weil die Espressomaschine ausgeschaltet war (jetzt zusätzlich an eine leere Shot-Historie geknüpft), und vereinfachte die Länderfärbung der **Kaffee-Weltkarte** von einem Farbverlauf nach Shot-Anzahl zu einer flächigen Präsenzfarbe, mit automatisch ausgeblendeten sich überlappenden Bohnen-Labels.
 
 Version 1.106.0 brachte eine **Beste-Mühle-plus-Mahlgrad-Kombination**-Anzeige pro Bohne in der Kaffee-Bibliothek, ließ **Fotos an Shots anhängen** (Thumbnail in Sidebar und Notizen-Panel), gestaltete die **Kaffee-Weltkarte** neu mit der App-eigenen Amber-Akzentfarbe, automatisch gerahmter Startansicht und sichtbarer Shot-Anzahl-Legende, und gestaltete die **Share-Karte** neu im App-eigenen dunklen Amber-Theme mit eigener Achsenskalierung für Gewicht und Temperatur statt einer gemeinsamen 0–100-Achse.

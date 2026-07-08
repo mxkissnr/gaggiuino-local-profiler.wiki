@@ -18,11 +18,11 @@ Bei Sortierung nach "Neueste" werden Shots älter als der aktuelle Monat in der 
 
 ### Shot-Foto
 
-Jeder Shot kann ein Foto haben (z.B. von Tasse/Crema) — Upload über das Notizen-Panel unterhalb des Charts. Nach der Dateiauswahl öffnet sich zuerst ein Zuschneide-Editor: Zoomen (Schieberegler, Mausrad oder Pinch-Geste) und per Ziehen verschieben, mit einer runden Live-Vorschau passend zur Thumbnail-Form, bestätigt mit **Übernehmen**. Das zugeschnittene Foto wird danach als Thumbnail mit Entfernen-Button gezeigt, sowie als kleines rundes Thumbnail neben dem Shot in der Sidebar-Liste.
+Jeder Shot kann ein Foto haben (z.B. von Tasse/Crema) — Upload über das Notizen-Panel unterhalb des Charts. Nach der Dateiauswahl öffnet sich zuerst ein Zuschneide-Editor: Zoomen (Schieberegler, Mausrad oder Pinch-Geste) und per Ziehen verschieben, mit einer runden Live-Vorschau passend zur Thumbnail-Form, bestätigt mit **Übernehmen**. Das zugeschnittene Foto wird danach als Thumbnail mit Entfernen-Button gezeigt, sowie als kleines rundes Thumbnail neben dem Shot in der Sidebar-Liste. Klick auf das Thumbnail im Notizen-Panel öffnet es als Vollbild-Lightbox (schließbar per Klick auf den Hintergrund, den Schließen-Button oder Escape).
 
 ### Share-Karte
 
-Der **Teilen**-Button erzeugt eine Instagram-taugliche Share-Karte (Quadrat- oder Story-Format) mit Chart, Score und Bohnenname des Shots — im App-eigenen dunklen Amber-Theme gestaltet, mit eigener Achsenskalierung für Gewicht und Temperatur statt einer gemeinsamen 0–100-Achse.
+Der **Teilen**-Button erzeugt eine Instagram-taugliche Share-Karte (Quadrat- oder Story-Format) mit Chart, Score und Bohnenname des Shots — im App-eigenen dunklen Amber-Theme gestaltet, mit eigener Achsenskalierung für Gewicht und Temperatur statt einer gemeinsamen 0–100-Achse. Hat der Shot ein Foto, wird es als kleiner runder Avatar neben dem Bohnennamen auf der Karte gezeigt.
 
 ## Live-Modus
 

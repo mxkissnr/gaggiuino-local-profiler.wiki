@@ -18,11 +18,11 @@ When sorted by "Newest", shots older than the current calendar month collapse in
 
 ### Shot photo
 
-Each shot can have a photo attached (e.g. the cup/crema) — uploaded from the annotation panel below the chart. Picking a file opens a crop editor first: zoom (slider, scroll wheel, or pinch) and drag to pan, against a live circular guide matching the thumbnail shape, before confirming with **Apply**. The cropped photo is then shown as a thumbnail with a remove button, and as a small round thumbnail next to that shot in the sidebar list.
+Each shot can have a photo attached (e.g. the cup/crema) — uploaded from the annotation panel below the chart. Picking a file opens a crop editor first: zoom (slider, scroll wheel, or pinch) and drag to pan, against a live circular guide matching the thumbnail shape, before confirming with **Apply**. The cropped photo is then shown as a thumbnail with a remove button, and as a small round thumbnail next to that shot in the sidebar list. Click the thumbnail in the annotation panel to open it fullscreen in a lightbox (close via backdrop click, the close button, or Escape).
 
 ### Share card
 
-The **Teilen** (Share) button generates an Instagram-ready share card (Square or Story format) with the shot's chart, score and bean name — styled to match the app's own dark/amber theme, with weight and temperature each on their own axis scale so neither is squeezed onto a shared 0–100 axis.
+The **Teilen** (Share) button generates an Instagram-ready share card (Square or Story format) with the shot's chart, score and bean name — styled to match the app's own dark/amber theme, with weight and temperature each on their own axis scale so neither is squeezed onto a shared 0–100 axis. If the shot has a photo attached, it's shown as a small circular avatar next to the bean name on the card.
 
 ## Live Mode
 
