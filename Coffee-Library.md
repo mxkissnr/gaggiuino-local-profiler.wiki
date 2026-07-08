@@ -29,6 +29,8 @@ Saved beans appear as autocomplete suggestions in the **Coffee / Bean** annotati
 
 Beans with at least one rated shot show a **star rating** on the card — purely computed as the average of that bean's shot ratings (joined by name, case-insensitive); there is no manual rating field.
 
+When there's enough shot history, a bean's card also shows its **best grinder + grind-setting combo** (e.g. "Best combo: Niche Zero @ 18 · Ø score 92") — computed by grouping the bean's shots by grinder and grind setting (rounded to the nearest 0.5) and averaging the shot score per group. A group needs at least 3 shots before it's shown, to keep the average from being noisy; only the single best combo is surfaced per bean.
+
 ## Coffee flavor wheel
 
 Any bean with tasting-note tags shows a 🎡 button. It opens a sunburst chart of the coffee flavor hierarchy — the category structure follows the SCA/WCR *Coffee Taster's Flavor Wheel* (2016); this is GLP's own derived data, translated into all 6 UI languages (DE, EN, IT, FR, ES, NL), not the original artwork. The bean's flavor tags are matched against the wheel (exact label in any of the 6 languages → a German alias table for compound/colloquial terms → word-boundary text containment, diacritics-insensitive). Only the matched path — the bean's actual flavors plus their parent categories — is shown large, fully colored and labeled; everything else stays a narrow, desaturated, unlabeled sliver, keeping the full wheel visible for context without competing with the actual matches for attention. Unmatched flavors are listed as plain chips below the chart so nothing is silently dropped. The wheel modal never scrolls — it always fits the screen — and closes via the ✕ or by tapping outside it.

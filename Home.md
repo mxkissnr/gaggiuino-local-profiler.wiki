@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 1.106.0 added a **best grinder + grind-setting combo** display per bean in the Coffee Library, let you **attach a photo to a shot** (thumbnail in the sidebar and annotation panel), redesigned the **Coffee World Map** to use the app's own amber accent with an auto-framed initial view and a visible shot-count legend, and redesigned the **share card** to match the app's own dark/amber theme with proper per-axis scaling for weight and temperature instead of a shared 0–100 axis.
+
 Version 1.105.0 added first-run onboarding with a demo mode (sample dataset so Shots/Analytics/flavor-wheel can be tried before connecting real hardware), turned bean URL import into a provider registry with a generic fallback chain — any Shopify shop, JSON-LD or OpenGraph page now imports, not just the 3 built-in German roasters — and tightened `/api/token` to stop handing the API token to any device on the LAN.
 
 Version 1.104.0 finished a multi-round flavor wheel redesign: only a bean's matched flavors and their parent categories are shown large/labeled now, everything else stays a muted, unlabeled sliver — much easier to read than earlier fully-labeled versions. The wheel modal also no longer scrolls on mobile and dropped a redundant close button. 1.104.1/1.104.2 were backend security hardening (no UI changes).

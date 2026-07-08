@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 1.106.0 brachte eine **Beste-Mühle-plus-Mahlgrad-Kombination**-Anzeige pro Bohne in der Kaffee-Bibliothek, ließ **Fotos an Shots anhängen** (Thumbnail in Sidebar und Notizen-Panel), gestaltete die **Kaffee-Weltkarte** neu mit der App-eigenen Amber-Akzentfarbe, automatisch gerahmter Startansicht und sichtbarer Shot-Anzahl-Legende, und gestaltete die **Share-Karte** neu im App-eigenen dunklen Amber-Theme mit eigener Achsenskalierung für Gewicht und Temperatur statt einer gemeinsamen 0–100-Achse.
+
 Version 1.105.0 brachte Erststart-Onboarding mit Demo-Modus (Beispieldatensatz, mit dem sich Shots/Analytics/Aroma-Rad vor dem Anschluss echter Hardware ausprobieren lassen), machte den Bohnen-URL-Import zu einem Provider-Registry mit generischer Fallback-Kette — jeder Shopify-Shop, JSON-LD- oder OpenGraph-Seite lässt sich jetzt importieren, nicht nur die 3 eingebauten deutschen Röstereien — und schränkte `/api/token` so ein, dass der API-Token nicht mehr an jedes Gerät im LAN herausgegeben wird.
 
 Version 1.104.0 hat das mehrrundige Aroma-Rad-Redesign abgeschlossen: nur die tatsächlichen Aromen einer Bohne plus ihre übergeordneten Kategorien werden groß und beschriftet gezeigt, der Rest bleibt ein gedämpfter, unbeschrifteter Streifen — deutlich lesbarer als frühere, komplett beschriftete Versionen. Das Rad-Modal scrollt auf Mobile nicht mehr und ein redundanter Schließen-Button wurde entfernt. 1.104.1/1.104.2 waren Backend-Sicherheitshärtung (keine UI-Änderungen).

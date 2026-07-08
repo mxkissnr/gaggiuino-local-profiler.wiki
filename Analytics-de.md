@@ -34,8 +34,10 @@ Kacheln gruppiert nach Kaffee-Bohne. Jede Kachel zeigt Shots, Durchschnittsscore
 Interaktive Karte deiner Bohnen-Herkünfte, gerendert mit [Apache ECharts](https://echarts.apache.org/):
 
 - **Scrollen/Pinchen zum Zoomen, Ziehen zum Verschieben** (`roam: true`, Zoom zwischen 1× und 12× begrenzt)
-- Eine **Choropleth**-Ebene färbt jedes Land nach der Anzahl der Shots von Bohnen mit dieser Herkunft
-- Ein pulsierender **Punkt pro Bohne** — an der geocodeten Anbau-Region der Bohne, falls vorhanden (siehe [Kaffee-Bibliothek](Coffee-Library-de) → Anbau-Region), sonst ein leicht versetzter Ersatzpunkt am Länder-Mittelpunkt
+- Eine **Choropleth**-Ebene färbt jedes Land nach der Anzahl der Shots von Bohnen mit dieser Herkunft, in der App-eigenen Amber/Orange-Akzentfarbe (folgt dem aktiven Theme/Akzent) statt einer generischen Farbe
+- Ein pulsierender **Punkt pro Bohne** — an der geocodeten Anbau-Region der Bohne, falls vorhanden (siehe [Kaffee-Bibliothek](Coffee-Library-de) → Anbau-Region), sonst ein leicht versetzter Ersatzpunkt am Länder-Mittelpunkt; Punkte mit mindestens einem erfassten Shot sind immer beschriftet
+- Eine sichtbare **Shot-Anzahl-Farblegende** in der Ecke erklärt die Choropleth-Farbstufen
+- Die Startansicht **rahmt automatisch** die Länder/Punkte mit tatsächlichen Daten statt immer den ganzen Globus zu zeigen — danach lässt sich frei schwenken/zoomen
 - Hover über ein Land zeigt Flagge, lokalisierten Namen, Shot-Anzahl und Bohnennamen; Hover über einen Punkt zeigt Bohnenname und Region
 
 Der Weltumriss ist mit der App gebündelt (`countries-110m.json`, clientseitig via `topojson-client` konvertiert) — es wird kein externer Kartendienst genutzt. Bohnen brauchen ein gesetztes **Herkunftsland** in der Bibliothek, um überhaupt zu erscheinen; ohne mindestens eine Bohne mit Herkunftsland zeigt die Karte einen Hinweis statt eines Diagramms.

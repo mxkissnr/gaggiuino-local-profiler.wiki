@@ -16,6 +16,14 @@
 
 Bei Sortierung nach "Neueste" werden Shots älter als der aktuelle Monat in der Sidebar zu einem aufklappbaren „Monat JJJJ"-Abschnitt zusammengefasst — der aktuelle Monat bleibt immer eine flache Liste. Andere Sortiermodi (Score/Bewertung/Dauer) behalten die flache Liste, da eine chronologische Gruppierung dort keinen Sinn ergäbe.
 
+### Shot-Foto
+
+Jeder Shot kann ein Foto haben (z.B. von Tasse/Crema) — Upload über das Notizen-Panel unterhalb des Charts, dort als Thumbnail mit Entfernen-Button gezeigt, sowie als kleines rundes Thumbnail neben dem Shot in der Sidebar-Liste.
+
+### Share-Karte
+
+Der **Teilen**-Button erzeugt eine Instagram-taugliche Share-Karte (Quadrat- oder Story-Format) mit Chart, Score und Bohnenname des Shots — im App-eigenen dunklen Amber-Theme gestaltet, mit eigener Achsenskalierung für Gewicht und Temperatur statt einer gemeinsamen 0–100-Achse.
+
 ## Live-Modus
 
 1. Tab **Live** oben im Dashboard anklicken

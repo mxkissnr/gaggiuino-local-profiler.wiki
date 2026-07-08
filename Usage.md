@@ -16,6 +16,14 @@
 
 When sorted by "Newest", shots older than the current calendar month collapse into a collapsible "Month YYYY" section in the sidebar — the current month always stays a flat list. Other sort modes (Score/Rating/Duration) keep the flat list, since chronological grouping wouldn't make sense there.
 
+### Shot photo
+
+Each shot can have a photo attached (e.g. the cup/crema) — uploaded from the annotation panel below the chart, shown there as a thumbnail with a remove button, and as a small round thumbnail next to that shot in the sidebar list.
+
+### Share card
+
+The **Teilen** (Share) button generates an Instagram-ready share card (Square or Story format) with the shot's chart, score and bean name — styled to match the app's own dark/amber theme, with weight and temperature each on their own axis scale so neither is squeezed onto a shared 0–100 axis.
+
 ## Live Mode
 
 1. Click the **Live** tab at the top of the dashboard
