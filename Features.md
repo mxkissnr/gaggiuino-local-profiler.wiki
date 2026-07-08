@@ -3,7 +3,7 @@
 # Features
 
 ## First-Run Onboarding & Demo Mode
-When the configured `machine_host` isn't reachable, a dismissible banner names the host so setup issues are obvious at a glance. If the database has no shots yet, an onboarding panel in the Shots view offers a **"Load demo data"** button that seeds a static sample dataset (~12 shots, 3 beans including a blend, 1 recipe) so Shots, Analytics and the flavor wheel can be evaluated before connecting real hardware. A "Demo mode" badge with "End demo" removes exactly the seeded rows.
+When the configured `machine_host` isn't reachable **and** the database has no shots yet, a dismissible banner names the host so setup issues are obvious at a glance — requiring both conditions keeps the banner from reappearing for established users just because the espresso machine is powered off between brews. The same empty-history condition also gates an onboarding panel in the Shots view offering a **"Load demo data"** button that seeds a static sample dataset (~12 shots, 3 beans including a blend, 1 recipe) so Shots, Analytics and the flavor wheel can be evaluated before connecting real hardware. A "Demo mode" badge with "End demo" removes exactly the seeded rows.
 
 ## Shot Archive
 All shots synced from the Gaggiuino controller, displayed in a sidebar with pressure, flow, weight and temperature curves. Each shot shows profile name, timestamp, bean, grinder and a colored score pill.

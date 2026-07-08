@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 1.107.0 added a **batch/lot number** field per coffee bag (roasters assign one per production run, so it lives on the bag rather than the bean), fixed the machine-unreachable banner so it no longer shows for established users just because the espresso machine is powered off (it now also requires an empty shot history), and simplified the **Coffee World Map**'s country coloring from a shot-count gradient to a flat presence fill, with overlapping bean labels now auto-hidden.
+
 Version 1.106.0 added a **best grinder + grind-setting combo** display per bean in the Coffee Library, let you **attach a photo to a shot** (thumbnail in the sidebar and annotation panel), redesigned the **Coffee World Map** to use the app's own amber accent with an auto-framed initial view and a visible shot-count legend, and redesigned the **share card** to match the app's own dark/amber theme with proper per-axis scaling for weight and temperature instead of a shared 0–100 axis.
 
 Version 1.105.0 added first-run onboarding with a demo mode (sample dataset so Shots/Analytics/flavor-wheel can be tried before connecting real hardware), turned bean URL import into a provider registry with a generic fallback chain — any Shopify shop, JSON-LD or OpenGraph page now imports, not just the 3 built-in German roasters — and tightened `/api/token` to stop handing the API token to any device on the LAN.

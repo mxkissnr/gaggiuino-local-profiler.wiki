@@ -3,7 +3,7 @@
 # Features
 
 ## Erststart-Onboarding & Demo-Modus
-Ist der konfigurierte `machine_host` nicht erreichbar, zeigt ein dismissbares Banner den konfigurierten Host, damit Einrichtungsprobleme sofort auffallen. Enthält die Datenbank noch keine Shots, bietet ein Onboarding-Panel in der Shots-Ansicht einen **„Demo-Daten laden"**-Button, der einen statischen Beispieldatensatz einspielt (~12 Shots, 3 Bohnen inkl. Blend, 1 Rezept), damit Shots, Analytics und das Aroma-Rad vor dem Anschluss echter Hardware ausprobiert werden können. Ein „Demo-Modus"-Badge mit „Demo beenden" entfernt genau die eingespielten Zeilen wieder.
+Ist der konfigurierte `machine_host` nicht erreichbar **und** enthält die Datenbank noch keine Shots, zeigt ein dismissbares Banner den konfigurierten Host, damit Einrichtungsprobleme sofort auffallen — erst beide Bedingungen zusammen verhindern, dass das Banner bei erfahrenen Nutzern wieder auftaucht, nur weil die Espressomaschine zwischen Bezügen ausgeschaltet ist. Dieselbe Bedingung „keine Shots vorhanden" steuert auch ein Onboarding-Panel in der Shots-Ansicht mit einem **„Demo-Daten laden"**-Button, der einen statischen Beispieldatensatz einspielt (~12 Shots, 3 Bohnen inkl. Blend, 1 Rezept), damit Shots, Analytics und das Aroma-Rad vor dem Anschluss echter Hardware ausprobiert werden können. Ein „Demo-Modus"-Badge mit „Demo beenden" entfernt genau die eingespielten Zeilen wieder.
 
 ## Shot-Archiv
 Alle vom Gaggiuino-Controller synchronisierten Shots in einer Seitenleiste mit Druck-, Fluss-, Gewichts- und Temperaturkurven. Jeder Shot zeigt Profilname, Zeitstempel, Bohne, Mühle und eine farbige Score-Pill.

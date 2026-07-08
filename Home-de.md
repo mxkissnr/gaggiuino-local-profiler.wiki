@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 1.107.0 brachte ein **Chargennummer**-Feld pro Kaffeepackung (Röstereien vergeben eine pro Röstdurchgang, deshalb liegt sie auf der Packung statt auf der Bohne), behob das Problem, dass das Maschine-nicht-erreichbar-Banner bei erfahrenen Nutzern angezeigt wurde, nur weil die Espressomaschine ausgeschaltet war (jetzt zusätzlich an eine leere Shot-Historie geknüpft), und vereinfachte die Länderfärbung der **Kaffee-Weltkarte** von einem Farbverlauf nach Shot-Anzahl zu einer flächigen Präsenzfarbe, mit automatisch ausgeblendeten sich überlappenden Bohnen-Labels.
+
 Version 1.106.0 brachte eine **Beste-Mühle-plus-Mahlgrad-Kombination**-Anzeige pro Bohne in der Kaffee-Bibliothek, ließ **Fotos an Shots anhängen** (Thumbnail in Sidebar und Notizen-Panel), gestaltete die **Kaffee-Weltkarte** neu mit der App-eigenen Amber-Akzentfarbe, automatisch gerahmter Startansicht und sichtbarer Shot-Anzahl-Legende, und gestaltete die **Share-Karte** neu im App-eigenen dunklen Amber-Theme mit eigener Achsenskalierung für Gewicht und Temperatur statt einer gemeinsamen 0–100-Achse.
 
 Version 1.105.0 brachte Erststart-Onboarding mit Demo-Modus (Beispieldatensatz, mit dem sich Shots/Analytics/Aroma-Rad vor dem Anschluss echter Hardware ausprobieren lassen), machte den Bohnen-URL-Import zu einem Provider-Registry mit generischer Fallback-Kette — jeder Shopify-Shop, JSON-LD- oder OpenGraph-Seite lässt sich jetzt importieren, nicht nur die 3 eingebauten deutschen Röstereien — und schränkte `/api/token` so ein, dass der API-Token nicht mehr an jedes Gerät im LAN herausgegeben wird.

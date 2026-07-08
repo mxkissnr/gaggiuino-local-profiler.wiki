@@ -23,7 +23,7 @@ Kaffeebohnen werden gespeichert mit:
 - **Höhenlage (m)**, **Importeur**, **Ernte**, **Preis (€)**, **Produzent**, **Zertifizierung** — optionale Felder, nur angezeigt wenn gesetzt
 - **Zubereitungsempfehlung** — Temperatur (°C), Verhältnis (Freitext, z.B. „1:2.2"), Zeit (s) und ein kurzer Hinweis; rein manuell, nur angezeigt wenn mindestens ein Feld gesetzt ist. Keine Import-Quelle liefert das als strukturierte Daten — kaffeebraun.com, hoppenworth-ploch.de und elbgold.com geprüft, elbgold verlinkt nur auf eine generische (nicht bohnenspezifische) Brewguide-Seite
 - **Entkoffeiniert**-Flag
-- **Chargen-Tracking** — Röstdatum + Anfangsgewicht pro Packung; Verbrauch wird pro aktiver Packung erfasst und über alle Packungen summiert
+- **Chargen-Tracking** — Röstdatum + Anfangsgewicht pro Packung; Verbrauch wird pro aktiver Packung erfasst und über alle Packungen summiert. Jede Packung kann außerdem eine optionale **Chargennummer** tragen — Röstereien vergeben pro Röstdurchgang eine, die sich zwischen Packungen derselben Bohne aus unterschiedlichen Käufen unterscheiden kann, deshalb liegt sie auf der Packung statt auf der Bohne. Editierbar im Bohnenformular (synchronisiert mit der aktiven Packung, wie Röstdatum/Bestand) und im „+ Neue Packung"-Formular; angezeigt in der Packungshistorie. Nur manuelle Eingabe — kein Import liefert dieses Feld.
 
 Gespeicherte Bohnen erscheinen als Autovervollständigungs-Vorschläge im **Kaffee / Bohne**-Annotationsfeld. Die Auswahl eines passenden Eintrags befüllt das Röstdatum automatisch, wenn das Feld leer ist.
 

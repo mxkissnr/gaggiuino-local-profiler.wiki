@@ -38,9 +38,8 @@ Cards grouped by coffee bean (from annotations). Each card shows total shot coun
 Interactive map of your bean origins, rendered with [Apache ECharts](https://echarts.apache.org/):
 
 - **Scroll/pinch to zoom, drag to pan** (`roam: true`, zoom limited between 1× and 12×)
-- A **choropleth** layer colors each country by how many shots were brewed from beans with that origin, using the app's own amber/orange accent (follows whichever theme/accent color is active) instead of a generic color
-- A pulsing **point per bean** — placed at the bean's geocoded growing region if one was resolved (see [Coffee Library](Coffee-Library) → growing region), otherwise a jittered fallback point at the country's centroid; points with at least one logged shot are always labeled
-- A visible **shot-count color legend** in the corner shows what the choropleth shades mean
+- A **choropleth** layer gives any country with at least one origin bean a flat fill in the app's own amber/orange accent (follows whichever theme/accent color is active) — a simple "coffee comes from here" indicator rather than a shot-count intensity gradient
+- A pulsing **point per bean** — placed at the bean's geocoded growing region if one was resolved (see [Coffee Library](Coffee-Library) → growing region), otherwise a jittered fallback point at the country's centroid; points with at least one logged shot are always labeled, with overlapping labels for closely clustered origins automatically hidden to stay readable
 - The initial view **auto-frames** on whichever countries/points actually have data, instead of always showing the whole globe — you can still pan/zoom freely afterward
 - Hover a country for its flag, localized name, shot count and bean names; hover a point for the bean name and region
 
