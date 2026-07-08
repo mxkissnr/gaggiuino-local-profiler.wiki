@@ -18,7 +18,7 @@ When sorted by "Newest", shots older than the current calendar month collapse in
 
 ### Shot photo
 
-Each shot can have a photo attached (e.g. the cup/crema) — uploaded from the annotation panel below the chart, shown there as a thumbnail with a remove button, and as a small round thumbnail next to that shot in the sidebar list.
+Each shot can have a photo attached (e.g. the cup/crema) — uploaded from the annotation panel below the chart. Picking a file opens a crop editor first: zoom (slider, scroll wheel, or pinch) and drag to pan, against a live circular guide matching the thumbnail shape, before confirming with **Apply**. The cropped photo is then shown as a thumbnail with a remove button, and as a small round thumbnail next to that shot in the sidebar list.
 
 ### Share card
 

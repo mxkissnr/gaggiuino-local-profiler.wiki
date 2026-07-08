@@ -60,7 +60,7 @@ Importierte Bohnen zeigen eine kleine Zeile **„Importiert von \<Shop\> · Datu
 Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld, plus:
 - **Mahlwerk-Typ** — Freitext mit Vorschlägen (Konisch Stahl/Keramik, Flach Stahl/Keramik)
 - **Kaufdatum** — Freitext, gleiche Konvention wie das Röstdatum der Bohne
-- **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder
+- **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen), mit Zoom/Pan-Zuschnitt vor dem Speichern (derselbe Zuschneide-Editor wie bei Shot-/Bohnenfotos); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder
 
 ## Speicherung
 
