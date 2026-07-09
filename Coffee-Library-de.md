@@ -13,7 +13,8 @@ Kaffeebohnen werden gespeichert mit:
 - **Rösterei** — optional
 - **Röstdatum** — befüllt das Annotationsfeld automatisch, wenn eine passende Bohne gewählt ist und das Feld leer ist; steuert außerdem das **Röstfrische-Badge** (Tage seit Röstung, eingefärbt nach Degassing-/Peak-/Fading-Fenster) auf der Bohnenkarte
 - **Herkunftsland** — Auswahl aus einer Liste von Kaffeeanbauländern, angezeigt mit Flagge + lokalisiertem Namen (intern ISO 3166-1 alpha-2 — der Schlüssel für die Weltkarte)
-- **Varietät** — Freitext mit Vorschlägen (Arabica, Robusta, Geisha, Bourbon, …)
+- **Spezies** — ein begrenztes Dropdown (nicht gesetzt / Arabica / Robusta / Liberica / Blend), getrennt von der Varietät. Bestehende Bohnen, deren Varietät-Feld bisher „Arabica"/„Robusta"/„Blend" enthielt, wurden beim ersten Start nach dem Update automatisch in dieses Feld migriert
+- **Varietät** — Freitext mit Vorschlägen (jetzt nur noch Sorten — Geisha, Bourbon, Typica, Caturra, SL28, …; Spezies wie Arabica/Robusta/Blend liegen jetzt im neuen Spezies-Feld)
 - **Aufbereitung** — Freitext mit Vorschlägen (Washed, Natural, Honey, Anaerobic, …)
 - **Geschmacksnoten** — eine Chips-Eingabe (Enter/Komma fügt ein Tag hinzu, ✕ entfernt es); Importe befüllen sie automatisch, sie speist auch das [Aroma-Rad](#kaffee-aroma-rad)
 - **Notizen** — Freitext, bleibt für persönliche Anmerkungen
@@ -30,6 +31,10 @@ Gespeicherte Bohnen erscheinen als Autovervollständigungs-Vorschläge im **Kaff
 Bohnen mit mindestens einem bewerteten Shot zeigen eine **Sterne-Bewertung** auf der Karte — rein berechnet als Mittelwert der Shot-Bewertungen dieser Bohne (per Namen, case-insensitive); es gibt kein manuelles Bewertungsfeld.
 
 Bei ausreichend Shot-Historie zeigt die Bohnenkarte zusätzlich die **beste Mühle-plus-Mahlgrad-Kombination** (z.B. „Beste Kombo: Niche Zero @ 18 · Ø Score 92") — berechnet durch Gruppierung der Shots der Bohne nach Mühle und Mahlgrad (auf 0,5 gerundet) und Mittelung des Shot-Scores je Gruppe. Eine Gruppe braucht mindestens 3 Shots, bevor sie angezeigt wird, damit der Durchschnitt nicht verrauscht ist; pro Bohne wird nur die eine beste Kombination angezeigt.
+
+## Bohne aktivieren/deaktivieren
+
+Jede Bohnenkarte hat einen Augen-Toggle neben Bearbeiten und Löschen. Deaktivieren unterscheidet sich vom Löschen: Eine deaktivierte Bohne bleibt vollständig auf der Karte sichtbar, behält ihren Bestand, ihre Shot-Historie und alle Felder bleiben editierbar — sie wird nur aus der Bohnenauswahl entfernt, die die Order-Karte und andere „Bohne zum Bestellen/Erfassen wählen"-Listen nutzen. Nützlich, um eine Bohne, die gerade nicht auf Lager ist, ausgelistet wurde oder derzeit nicht angeboten wird, vorübergehend auszublenden, ohne ihre Daten zu verlieren oder vergangene Shots zu beeinträchtigen, die sie referenzieren (die Shot-Historie zeigt immer die tatsächlich gebrühte Bohne, unabhängig vom Aktivierungsstatus). Löschen einer Bohne entfernt sie dagegen vollständig. Bohnen sind standardmäßig aktiviert — für bestehende Bohnen ändert sich nichts, bis man eine manuell deaktiviert.
 
 ## Kaffee-Aroma-Rad
 

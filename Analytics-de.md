@@ -41,6 +41,8 @@ Interaktive Karte deiner Bohnen-Herkünfte, gerendert mit [Apache ECharts](https
 
 Der Weltumriss ist mit der App gebündelt (`countries-110m.json`, clientseitig via `topojson-client` konvertiert) — es wird kein externer Kartendienst genutzt. Bohnen brauchen ein gesetztes **Herkunftsland** in der Bibliothek, um überhaupt zu erscheinen; ohne mindestens eine Bohne mit Herkunftsland zeigt die Karte einen Hinweis statt eines Diagramms.
 
+Länder, deren Umriss den Antimeridian kreuzt (Russlands arktische Inseln, Fidschi), zeigten früher eine störende gerade Linie über die gesamte Kartenbreite, da die rohe Konvertierung diese Ringe nicht an der Datumsgrenze durchtrennt. Ihre Ringe werden jetzt vor dem Zeichnen korrekt aufgeteilt und geschlossen, sodass die Karte unabhängig davon sauber bleibt, welche Länder Herkunftsdaten haben.
+
 ## Mühlen-Auswertung
 
 Kacheln gruppiert nach Mühle (aus den Annotationen), analog zur Bohnen-Auswertung.

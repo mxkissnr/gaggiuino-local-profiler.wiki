@@ -13,7 +13,8 @@ Store coffee beans with:
 - **Roaster** — optional
 - **Roast date** — auto-fills the annotation field when a matching bean is selected and the field is empty; also drives the **roast freshness badge** (days since roast, colored by degassing/peak/fading window) on the bean card
 - **Origin country** — picked from a list of coffee-growing countries, shown with flag + localized name (ISO 3166-1 alpha-2 under the hood — the join key for the world map)
-- **Variety** — free text with suggestions (Arabica, Robusta, Geisha, Bourbon, …)
+- **Species** — a constrained dropdown (unset / Arabica / Robusta / Liberica / Blend), separate from Variety. Existing beans whose Variety field used to hold "Arabica"/"Robusta"/"Blend" were migrated into this field automatically on first boot after the update
+- **Variety** — free text with suggestions (now cultivars only — Geisha, Bourbon, Typica, Caturra, SL28, …; species like Arabica/Robusta/Blend live in the new Species field instead)
 - **Processing** — free text with suggestions (Washed, Natural, Honey, Anaerobic, …)
 - **Tasting notes** — a chips input (Enter/comma adds a tag, ✕ removes one); imports fill it automatically, and it feeds the [flavor wheel](#coffee-flavor-wheel)
 - **Notes** — free text, stays for your own personal remarks
@@ -30,6 +31,10 @@ Saved beans appear as autocomplete suggestions in the **Coffee / Bean** annotati
 Beans with at least one rated shot show a **star rating** on the card — purely computed as the average of that bean's shot ratings (joined by name, case-insensitive); there is no manual rating field.
 
 When there's enough shot history, a bean's card also shows its **best grinder + grind-setting combo** (e.g. "Best combo: Niche Zero @ 18 · Ø score 92") — computed by grouping the bean's shots by grinder and grind setting (rounded to the nearest 0.5) and averaging the shot score per group. A group needs at least 3 shots before it's shown, to keep the average from being noisy; only the single best combo is surfaced per bean.
+
+## Enable/disable a bean
+
+Each bean card has an eye/eye-off toggle next to edit and delete. Disabling a bean is different from deleting it: a disabled bean stays fully visible on the card, keeps its stock, shot history and all fields editable — it's just removed from the bean picker used by the order card and any other "pick a bean to order/log" list. Use it to temporarily hide a bean you're out of stock on, discontinued, or not currently offering, without losing its data or breaking past shots that reference it (shot history always keeps showing the bean it was brewed with, regardless of enabled state). Deleting a bean, by contrast, removes it entirely. Beans default to enabled — nothing changes for existing beans until you toggle one off.
 
 ## Coffee flavor wheel
 

@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 1.110.0 added a manual **enable/disable toggle** for beans in the Coffee Library (independent of stock — hides a bean from the order picker without deleting it), split the botanical **species** field (Arabica/Robusta/Liberica/Blend) out of the free-text Variety field so the two no longer mix, and fixed a bug where countries whose outline crosses the antimeridian (Russia's Arctic islands, Fiji) drew a stray horizontal line across the whole **Coffee World Map**.
+
 Version 1.109.0 added a **click-to-enlarge lightbox** for shot photos and now shows the shot photo as a small avatar on the **share card**, improved the generic bean-import fallback (roaster/price from OpenGraph tags, body-text scanning for thin product pages, and a duplicate-bean warning on import), and fixed a bug where the machine-unreachable banner could stay stuck visible even with a full shot history.
 
 Version 1.107.0 added a **batch/lot number** field per coffee bag (roasters assign one per production run, so it lives on the bag rather than the bean), fixed the machine-unreachable banner so it no longer shows for established users just because the espresso machine is powered off (it now also requires an empty shot history), and simplified the **Coffee World Map**'s country coloring from a shot-count gradient to a flat presence fill, with overlapping bean labels now auto-hidden.

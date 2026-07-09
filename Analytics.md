@@ -45,6 +45,8 @@ Interactive map of your bean origins, rendered with [Apache ECharts](https://ech
 
 The world outline is bundled with the app (`countries-110m.json`, converted client-side via `topojson-client`) so no external map-tile service is used. Beans need an **origin country** set in the library to appear at all; the map shows a hint instead of a chart until at least one bean has one.
 
+Countries whose outline crosses the antimeridian (Russia's Arctic islands, Fiji) used to render a stray straight line spanning the full width of the map, since the raw conversion doesn't cut those rings at the date line. Their rings are now split and closed properly before drawing, so the map is clean regardless of which countries have origin data.
+
 ## Grinder Stats
 
 Cards grouped by grinder (from annotations), mirroring the Bean Stats layout.
