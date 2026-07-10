@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 1.111.0 hat dem **Aroma-Rad** die echten offiziellen SCA/WCR-Posterfarben verpasst — getroffene Segmente zeigen jetzt ihre echten, handverlesenen Hex-Farben statt prozedural generierter Pastelltöne, und die Labels des äußersten Rings sind passend zu ihrem Segment eingefärbt, ganz wie beim originalen Papp-Poster.
+
 Version 1.110.0 brachte einen manuellen **Aktivieren/Deaktivieren-Toggle** für Bohnen in der Kaffee-Bibliothek (unabhängig vom Bestand — blendet eine Bohne aus der Bestellauswahl aus, ohne sie zu löschen), trennte das botanische **Spezies**-Feld (Arabica/Robusta/Liberica/Blend) vom Freitext-Varietät-Feld, sodass sich beide nicht mehr vermischen, und behob einen Bug, bei dem Länder, deren Umriss den Antimeridian kreuzt (Russlands arktische Inseln, Fidschi), eine störende horizontale Linie über die gesamte **Kaffee-Weltkarte** zogen.
 
 Version 1.109.0 brachte eine **Vollbild-Lightbox** für Shot-Fotos (per Klick öffnen) und zeigt das Shot-Foto jetzt auch als kleinen Avatar auf der **Share-Karte**, verbesserte den generischen Bohnen-Import-Fallback (Rösterei/Preis aus OpenGraph-Tags, Volltext-Scan bei dünnen Produktseiten, Warnung bei möglichen Duplikaten beim Import), und behob einen Bug, bei dem das Maschine-nicht-erreichbar-Banner trotz vollständiger Shot-Historie hängen bleiben konnte.

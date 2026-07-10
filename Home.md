@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 1.111.0 gave the coffee **flavor wheel** the real official SCA/WCR poster colors — matched segments now render their true hand-picked hex colors instead of procedurally-generated pastel hues, and the outermost ring's labels are colored to match their segment, mirroring the original paper poster.
+
 Version 1.110.0 added a manual **enable/disable toggle** for beans in the Coffee Library (independent of stock — hides a bean from the order picker without deleting it), split the botanical **species** field (Arabica/Robusta/Liberica/Blend) out of the free-text Variety field so the two no longer mix, and fixed a bug where countries whose outline crosses the antimeridian (Russia's Arctic islands, Fiji) drew a stray horizontal line across the whole **Coffee World Map**.
 
 Version 1.109.0 added a **click-to-enlarge lightbox** for shot photos and now shows the shot photo as a small avatar on the **share card**, improved the generic bean-import fallback (roaster/price from OpenGraph tags, body-text scanning for thin product pages, and a duplicate-bean warning on import), and fixed a bug where the machine-unreachable banner could stay stuck visible even with a full shot history.
