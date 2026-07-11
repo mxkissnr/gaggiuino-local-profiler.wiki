@@ -80,11 +80,20 @@ Nach dem Einschalten zeigen Fortschrittsbalken + Countdown die konfigurierte Auf
 ## Wartungs-Tracker
 Maschinen-Wartung — Entkalken, Backflush, Gruppenkopf, Dichtungen, Wasserfilter — und Mühlen-Reinigung, je mit konfigurierbarer Shot-/Tages-Schwelle und Status (ok / bald / fällig / nie). Backflush und Entkalken bieten eine **geführte Anleitung**: eine Schritt-für-Schritt-Checkliste, die den Erledigt-Button erst freischaltet, wenn alle Schritte abgehakt sind. Ein Wartungs-Log protokolliert jede Erledigung (mit dem tatsächlichen Mühlennamen, nicht der internen ID). Status ist auch als HA-Sensoren verfügbar und kann direkt aus der GLP Lovelace-Karte als erledigt markiert werden.
 
+## Mühlen-Grat-Verschleiß
+Eine Mühlenkarte zeigt Shots und gemahlene Gramm seit dem letzten Grat-Wechsel — getrennt vom kalender-/shot-basierten Reinigungsplan oben erfasst, da Grate durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Grate erneuert"-Button setzt den Zähler zurück.
+
 ## Bestellverwaltung
 Barista-Backend für Espresso-Bestellungen: konfigurierbares Menü (Emoji + Getränk, Varianten, Bohnen- oder Milch-basierte Varianten, „neu"/„trending"-Badges), Warteschlange mit Annehmen-und-ETA / Fertig / Ablehnen, Push-Benachrichtigungen pro Kunde und Milch-Bestandsabzug bei Bestellabschluss (Milchsorten ohne Restbestand verschwinden aus der aktiven Liste, genau wie bei Bohnen). Kunden bestellen über die [GLP Order Card](https://github.com/mxkissnr/glp-order-card); der Barista kann die Warteschlange auch aus der GLP Lovelace-Karte verwalten.
 
 ## Dial-in-Assistent
 Vergleicht einen Ziel-Shot mit jüngsten Versuchen derselben Bohne + Mühle + Profil und empfiehlt feiner/gröber je nachdem, welche Mahlgrad-Einstellung historisch am besten bewertet wurde.
+
+## Geführtes Einwählen (Wizard)
+Ein Schritt-für-Schritt-Ablauf „Mahlgrad einstellen → Shot ziehen → Auswerten → nächster Mahlgrad", geöffnet über den Einwählen-Tab oder einen 🎯-Button auf einer Bohnenkarte. Schlägt einen Start-Mahlgrad aus deiner besten historischen (Mühle, Mahlgrad)-Kombi für diese Bohne vor und nähert sich dann binäre-Suche-artig dem Ziel-Extraktionsfenster (25–32s) — jedes Überschießen halbiert die Schrittgröße — bis zwei Shots hintereinander im Fenster landen, oder zwei Scores ≥80 innerhalb eines halben Mahlgrad-Schritts übereinstimmen. Ein neuer Shot wird nie automatisch der Session zugeordnet — du bestätigst ihn explizit, damit ein Shot für einen Gast mitten in der Session den Ablauf nicht durcheinanderbringt. Einmal eingewählt, kannst du den gefundenen Mahlgrad als bekannte Einstellung für die Bohne speichern.
+
+## Maschinenprofil-Editor
+Ein „Profile"-Tab in der Kaffee-Bibliothek listet die Brühprofile auf der Maschine mit Bearbeiten/Löschen, und ein voller visueller Phasen-Editor lässt dich Name, Wassertemperatur, Rezept und Phasen (Typ, Ziel-Kurve, Restriktion, Stop-Bedingungen) eines Profils mit Live-Vorschau-Chart bearbeiten und direkt über die WebSocket-API an die Maschine senden. Ein „🎛 Profil erstellen"-Button auf einer Bohnenkarte befüllt einen Vorschlag anhand der Decaf-/Verarbeitungs-/Röst-Eigenschaften dieser Bohne vor — dabei wird eine bewährte Phasen-Struktur (adaptive Preinfusion → Bloom → Druckrampe → abfallendes Flow-Finish) wiederverwendet statt für jede Bohne eine neue zu erfinden.
 
 ## Barcode-/QR-Scanner
 Kaffeebeutel-Barcodes (EAN/UPC) per Kamera scannen — Name und Rösterei werden bei Open Food Facts nachgeschlagen. Jede Bohnen-Karte erzeugt einen teilbaren GLP-QR-Code für den Bohnen-Import zwischen Installationen.

@@ -66,6 +66,15 @@ Store grinder names for quick selection in the **Grinder** annotation field, plu
 - **Burr type** — free text with suggestions (Conical steel/ceramic, Flat steel/ceramic)
 - **Purchase date** — free text, same convention as the bean roast date
 - **Photo** — direct upload from your device (there's no URL import for grinders like beans have), with a zoom/pan crop step before the photo is saved (same crop editor as shot/bean photos); validated against the same content-type whitelist and size cap as bean images
+- **Burr wear** — a "🔩 N shots · X g since last burr swap" line, tracked independently from the calendar/shot-count-based cleaning schedule in [Maintenance](Features#maintenance-tracker) since burrs dull with cumulative throughput, not time. A "Burrs replaced" button resets the counter.
+
+## Machine profile editor
+
+A **Profiles** tab lists the brew profiles stored on the machine, with edit/delete. A full visual phase editor lets you build a profile's name, water temperature, recipe (dose/yield/ratio) and phases — each with a type (Flow/Pressure/Manual), target curve, restriction and stop conditions — with a live preview chart, then send it directly to the machine over its WebSocket API (the machine has no REST endpoint for writing profiles). A "🎛 Create profile" button on a bean card pre-fills a suggestion derived from that bean's decaf/process/roast attributes, reusing one proven 4-phase structure (adaptive preinfusion → bloom → pressure ramp → declining-flow finish) rather than inventing a new one per bean.
+
+## Guided Dial-In wizard
+
+A 🎯 button on a bean card (or the Dial-in tab) opens a step-by-step wizard that walks through the dial-in loop — set grind, pull a shot, get a concrete next-grind suggestion, repeat — until the shot converges. See [Features](Features#guided-dial-in-wizard) for the full algorithm description.
 
 ## Storage
 

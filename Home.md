@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 1.117.0 shipped a big Coffee Library round: a **Guided Dial-In wizard** (step-by-step grind → shot → evaluate → next-grind loop with binary-search suggestions, from the Dial-in tab or a bean card), a full **Machine Profile Editor** (visual phase editor for the Gaggiuino's own brew profiles, sent directly over its WebSocket API, with bean-based suggestions built on a proven phase structure), **grinder burr wear tracking** (shots/grams ground since the last burr swap, separate from the calendar-based cleaning schedule), and a fix for milk stock silently never deducting when a drink was assigned to a shot.
+
 Version 1.111.0 gave the coffee **flavor wheel** the real official SCA/WCR poster colors — matched segments now render their true hand-picked hex colors instead of procedurally-generated pastel hues, and the outermost ring's labels are colored to match their segment, mirroring the original paper poster.
 
 Version 1.110.0 added a manual **enable/disable toggle** for beans in the Coffee Library (independent of stock — hides a bean from the order picker without deleting it), split the botanical **species** field (Arabica/Robusta/Liberica/Blend) out of the free-text Variety field so the two no longer mix, and fixed a bug where countries whose outline crosses the antimeridian (Russia's Arctic islands, Fiji) drew a stray horizontal line across the whole **Coffee World Map**.

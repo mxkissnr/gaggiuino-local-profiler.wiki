@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 1.117.0 brachte eine große Kaffee-Bibliothek-Runde: ein **Geführtes Einwählen** (Schritt-für-Schritt Mahlgrad → Shot → Auswertung → nächster Mahlgrad mit binäre-Suche-artigen Vorschlägen, über den Einwählen-Tab oder eine Bohnenkarte), einen vollen **Maschinenprofil-Editor** (visueller Phasen-Editor für die eigenen Brühprofile der Gaggiuino, direkt über deren WebSocket-API gesendet, mit Bohnen-basierten Vorschlägen auf Basis einer bewährten Phasen-Struktur), **Mühlen-Grat-Verschleiß-Tracking** (Shots/Gramm seit letztem Grat-Wechsel, getrennt vom kalenderbasierten Reinigungsplan), und einen Fix für Milchbestand, der beim Zuweisen eines Getränks zu einem Shot stillschweigend nie abgezogen wurde.
+
 Version 1.111.0 hat dem **Aroma-Rad** die echten offiziellen SCA/WCR-Posterfarben verpasst — getroffene Segmente zeigen jetzt ihre echten, handverlesenen Hex-Farben statt prozedural generierter Pastelltöne, und die Labels des äußersten Rings sind passend zu ihrem Segment eingefärbt, ganz wie beim originalen Papp-Poster.
 
 Version 1.110.0 brachte einen manuellen **Aktivieren/Deaktivieren-Toggle** für Bohnen in der Kaffee-Bibliothek (unabhängig vom Bestand — blendet eine Bohne aus der Bestellauswahl aus, ohne sie zu löschen), trennte das botanische **Spezies**-Feld (Arabica/Robusta/Liberica/Blend) vom Freitext-Varietät-Feld, sodass sich beide nicht mehr vermischen, und behob einen Bug, bei dem Länder, deren Umriss den Antimeridian kreuzt (Russlands arktische Inseln, Fidschi), eine störende horizontale Linie über die gesamte **Kaffee-Weltkarte** zogen.

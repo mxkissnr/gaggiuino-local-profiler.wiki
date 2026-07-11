@@ -66,6 +66,15 @@ Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld, 
 - **Mahlwerk-Typ** — Freitext mit Vorschlägen (Konisch Stahl/Keramik, Flach Stahl/Keramik)
 - **Kaufdatum** — Freitext, gleiche Konvention wie das Röstdatum der Bohne
 - **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen), mit Zoom/Pan-Zuschnitt vor dem Speichern (derselbe Zuschneide-Editor wie bei Shot-/Bohnenfotos); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder
+- **Grat-Verschleiß** — eine Zeile „🔩 N Shots · X g seit letztem Grat-Wechsel", getrennt vom kalender-/shot-basierten Reinigungsplan unter [Wartung](Features-de#wartungs-tracker) erfasst, da Grate durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Grate erneuert"-Button setzt den Zähler zurück.
+
+## Maschinenprofil-Editor
+
+Ein **Profile**-Tab listet die auf der Maschine gespeicherten Brühprofile mit Bearbeiten/Löschen. Ein voller visueller Phasen-Editor lässt dich Name, Wassertemperatur, Rezept (Dosis/Ausbeute/Ratio) und Phasen — jede mit Typ (Flow/Druck/Manuell), Ziel-Kurve, Restriktion und Stop-Bedingungen — mit Live-Vorschau-Chart bearbeiten und direkt über die WebSocket-API der Maschine senden (die Maschine hat keinen REST-Endpunkt zum Schreiben von Profilen). Ein „🎛 Profil erstellen"-Button auf einer Bohnenkarte befüllt einen Vorschlag anhand der Decaf-/Verarbeitungs-/Röst-Eigenschaften dieser Bohne vor — dabei wird eine bewährte 4-Phasen-Struktur (adaptive Preinfusion → Bloom → Druckrampe → abfallendes Flow-Finish) wiederverwendet statt für jede Bohne eine neue zu erfinden.
+
+## Geführtes Einwählen (Wizard)
+
+Ein 🎯-Button auf einer Bohnenkarte (oder der Einwählen-Tab) öffnet einen Schritt-für-Schritt-Wizard, der durch den Einwähl-Kreislauf führt — Mahlgrad einstellen, Shot ziehen, konkrete nächste Anpassung erhalten, wiederholen — bis der Shot konvergiert. Siehe [Features](Features-de#geführtes-einwählen-wizard) für die vollständige Algorithmus-Beschreibung.
 
 ## Speicherung
 

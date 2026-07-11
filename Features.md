@@ -81,11 +81,20 @@ After the machine switches on, a progress bar + countdown shows the configured w
 ## Maintenance Tracker
 Track machine maintenance — descaling, backflush, group head, gaskets, water filter — and per-grinder cleaning, each with a configurable shot/day threshold and status (ok / soon / due / never). Backflush and descaling offer a **guided walkthrough**: a step-by-step checklist that unlocks the done button once every step is ticked. A maintenance log records each completion (with the grinder's actual name, not its internal ID). Status is also exposed as HA sensors and can be marked done from the GLP Lovelace card.
 
+## Grinder Burr Wear
+A grinder card shows shots and grams ground since the last burr swap — tracked independently from the calendar/shot-count-based cleaning schedule above, since burrs dull with cumulative throughput, not time. A "Burrs replaced" button resets the counter.
+
 ## Order Management
 Barista backend to take espresso orders: a configurable menu (emoji + drink, variants, bean-sourced or milk-sourced variants, "new"/"trending" badges), a queue with accept-and-ETA / complete / decline, per-customer push notifications and milk-stock deduction on order completion (milks with no stock left drop out of the active list, same as beans). Customers order via the companion [GLP Order Card](https://github.com/mxkissnr/glp-order-card); the barista can also manage the queue from the GLP Lovelace card.
 
 ## Dial-in Assistant
 Compares a target shot with recent attempts of the same coffee + grinder + profile and suggests whether to grind finer/coarser based on which grind setting historically scored best.
+
+## Guided Dial-In Wizard
+A step-by-step "set grind → pull shot → evaluate → next grind" loop, opened from the Dial-in tab or a 🎯 button on a bean card. Suggests a starting grind from your best historical (grinder, grind setting) combo for that bean, then narrows in on the target extraction window (25–32s) binary-search style — each overshoot halves the step size — until two shots land in the band back-to-back, or two scores of 80+ agree within half a grind unit. A new shot is never auto-assigned to the session: you confirm it explicitly, so a shot you pulled for a guest mid-session doesn't derail the loop. Once dialed in, save the winning grind as a bean's known setting for next time.
+
+## Machine Profile Editor
+A "Profiles" tab in the Coffee Library lists the brew profiles on the machine with edit/delete, and a full visual phase editor lets you build a profile's name, water temperature, recipe and phases (type, target curve, restriction, stop conditions) with a live preview chart, then send it straight to the machine over its WebSocket API. A "🎛 Create profile" button on a bean card pre-fills a suggestion built from that bean's decaf/process/roast attributes, reusing one proven phase structure (adaptive preinfusion → bloom → pressure ramp → declining-flow finish) rather than inventing a new one per bean.
 
 ## Barcode / QR Scanner
 Scan coffee-bag barcodes (EAN/UPC) via the camera — name and roaster are looked up on Open Food Facts. Each bean card generates a shareable GLP QR code for full bean import between installations.
