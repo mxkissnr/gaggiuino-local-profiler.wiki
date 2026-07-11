@@ -80,8 +80,8 @@ Nach dem Einschalten zeigen Fortschrittsbalken + Countdown die konfigurierte Auf
 ## Wartungs-Tracker
 Maschinen-Wartung — Entkalken, Backflush, Gruppenkopf, Dichtungen, Wasserfilter — und Mühlen-Reinigung, je mit konfigurierbarer Shot-/Tages-Schwelle und Status (ok / bald / fällig / nie). Backflush und Entkalken bieten eine **geführte Anleitung**: eine Schritt-für-Schritt-Checkliste, die den Erledigt-Button erst freischaltet, wenn alle Schritte abgehakt sind. Ein Wartungs-Log protokolliert jede Erledigung (mit dem tatsächlichen Mühlennamen, nicht der internen ID). Status ist auch als HA-Sensoren verfügbar und kann direkt aus der GLP Lovelace-Karte als erledigt markiert werden.
 
-## Mühlen-Grat-Verschleiß
-Eine Mühlenkarte zeigt Shots und gemahlene Gramm seit dem letzten Grat-Wechsel — getrennt vom kalender-/shot-basierten Reinigungsplan oben erfasst, da Grate durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Grate erneuert"-Button setzt den Zähler zurück.
+## Mühlen-Mahlscheiben-Verschleiß
+Eine Mühlenkarte zeigt Shots und gemahlene Gramm seit dem letzten Mahlscheiben-Wechsel — getrennt vom kalender-/shot-basierten Reinigungsplan oben erfasst, da Mahlscheiben durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Mahlscheiben erneuert"-Button setzt den Zähler zurück.
 
 ## Bestellverwaltung
 Barista-Backend für Espresso-Bestellungen: konfigurierbares Menü (Emoji + Getränk, Varianten, Bohnen- oder Milch-basierte Varianten, „neu"/„trending"-Badges), Warteschlange mit Annehmen-und-ETA / Fertig / Ablehnen, Push-Benachrichtigungen pro Kunde und Milch-Bestandsabzug bei Bestellabschluss (Milchsorten ohne Restbestand verschwinden aus der aktiven Liste, genau wie bei Bohnen). Kunden bestellen über die [GLP Order Card](https://github.com/mxkissnr/glp-order-card); der Barista kann die Warteschlange auch aus der GLP Lovelace-Karte verwalten.

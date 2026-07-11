@@ -66,7 +66,7 @@ Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld, 
 - **Mahlwerk-Typ** — Freitext mit Vorschlägen (Konisch Stahl/Keramik, Flach Stahl/Keramik)
 - **Kaufdatum** — Freitext, gleiche Konvention wie das Röstdatum der Bohne
 - **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen), mit Zoom/Pan-Zuschnitt vor dem Speichern (derselbe Zuschneide-Editor wie bei Shot-/Bohnenfotos); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder
-- **Grat-Verschleiß** — eine Zeile „🔩 N Shots · X g seit letztem Grat-Wechsel", getrennt vom kalender-/shot-basierten Reinigungsplan unter [Wartung](Features-de#wartungs-tracker) erfasst, da Grate durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Grate erneuert"-Button setzt den Zähler zurück.
+- **Mahlscheiben-Verschleiß** — eine Zeile „🔩 N Shots · X g seit letztem Mahlscheiben-Wechsel", getrennt vom kalender-/shot-basierten Reinigungsplan unter [Wartung](Features-de#wartungs-tracker) erfasst, da Mahlscheiben durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Mahlscheiben erneuert"-Button setzt den Zähler zurück.
 
 ## Maschinenprofil-Editor
 
