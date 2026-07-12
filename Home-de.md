@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 1.118.0 hat das **Aroma-Rad** neu gestaltet, um dem echten SCA/WCR-Poster zu entsprechen: jedes Segment ist jetzt immer voll durchgefärbt und beschriftet (vorher waren nur die eigenen Aromen einer Bohne voll sichtbar, der Rest gedimmt und unbeschriftet), die Aromen der Bohne werden stattdessen per weißem Glow-Rand hervorgehoben. Die Beschriftung im äußeren Ring folgt jetzt radial dem jeweiligen Segment-Speichen (wie beim gedruckten Original), da ein gemeinsamer Ring nicht genug Platz für ~100 gleichzeitige Labels ohne Überlappung bot.
+
 Version 1.117.0 brachte eine große Kaffee-Bibliothek-Runde: ein **Geführtes Einwählen** (Schritt-für-Schritt Mahlgrad → Shot → Auswertung → nächster Mahlgrad mit binäre-Suche-artigen Vorschlägen, über den Einwählen-Tab oder eine Bohnenkarte), einen vollen **Maschinenprofil-Editor** (visueller Phasen-Editor für die eigenen Brühprofile der Gaggiuino, direkt über deren WebSocket-API gesendet, mit Bohnen-basierten Vorschlägen auf Basis einer bewährten Phasen-Struktur), **Mühlen-Mahlscheiben-Verschleiß-Tracking** (Shots/Gramm seit letztem Mahlscheiben-Wechsel, getrennt vom kalenderbasierten Reinigungsplan), und einen Fix für Milchbestand, der beim Zuweisen eines Getränks zu einem Shot stillschweigend nie abgezogen wurde.
 
 Version 1.111.0 hat dem **Aroma-Rad** die echten offiziellen SCA/WCR-Posterfarben verpasst — getroffene Segmente zeigen jetzt ihre echten, handverlesenen Hex-Farben statt prozedural generierter Pastelltöne, und die Labels des äußersten Rings sind passend zu ihrem Segment eingefärbt, ganz wie beim originalen Papp-Poster.

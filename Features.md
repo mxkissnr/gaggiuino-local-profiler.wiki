@@ -24,7 +24,7 @@ Per-shot notes: coffee/bean, grinder, grind setting, dose (g), roast date, TDS %
 Persistent bean and grinder database: origin country (flag + localized name), variety, processing, tasting-note tags, roast profile, growing region (geocoded for the world map), a product image, computed star rating, and optional altitude/importer/harvest/price/producer/certification fields. Saved beans appear as autocomplete suggestions in annotation fields; roast date auto-fills when a matching bean is selected. Import beans directly from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com, or from any other Shopify shop / page with structured product data via a generic fallback importer. See [Coffee Library](Coffee-Library).
 
 ## Coffee Flavor Wheel
-Sunburst chart of the coffee flavor hierarchy (structure after the SCA/WCR *Coffee Taster's Flavor Wheel*, 2016) that highlights a bean's own tasting notes and their parent categories. See [Coffee Library](Coffee-Library#coffee-flavor-wheel).
+Sunburst chart of the coffee flavor hierarchy (structure and colors after the real SCA/WCR *Coffee Taster's Flavor Wheel* poster, 2016). Every segment always renders full-color and labeled like the printed original; a bean's own tasting notes (plus their parent categories) are called out with a glowing white border instead of dimming the rest. See [Coffee Library](Coffee-Library#coffee-flavor-wheel).
 
 ## Interactive World Map
 Zoomable/pannable choropleth of your bean origin countries with a point per bean at its geocoded growing region. See [Analytics](Analytics#coffee-world-map).

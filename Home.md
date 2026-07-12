@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 1.118.0 redesigned the **flavor wheel** to match the real SCA/WCR poster: every segment now always renders full-color and labeled (previously only a bean's own matched flavors were shown at full color, everything else dimmed with no label), with the bean's own flavors called out via a glowing white border instead. Outer-ring labels switched to radial per-wedge placement (following each wedge's spoke, like the printed original) since a shared-circumference layout couldn't fit ~100 simultaneous labels without overlap.
+
 Version 1.117.0 shipped a big Coffee Library round: a **Guided Dial-In wizard** (step-by-step grind → shot → evaluate → next-grind loop with binary-search suggestions, from the Dial-in tab or a bean card), a full **Machine Profile Editor** (visual phase editor for the Gaggiuino's own brew profiles, sent directly over its WebSocket API, with bean-based suggestions built on a proven phase structure), **grinder burr wear tracking** (shots/grams ground since the last burr swap, separate from the calendar-based cleaning schedule), and a fix for milk stock silently never deducting when a drink was assigned to a shot.
 
 Version 1.111.0 gave the coffee **flavor wheel** the real official SCA/WCR poster colors — matched segments now render their true hand-picked hex colors instead of procedurally-generated pastel hues, and the outermost ring's labels are colored to match their segment, mirroring the original paper poster.
