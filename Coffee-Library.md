@@ -12,7 +12,7 @@ Store coffee beans with:
 - **Name** — used for autocomplete in the annotation field
 - **Roaster** — optional
 - **Roast date** — auto-fills the annotation field when a matching bean is selected and the field is empty; also drives the **roast freshness badge** (days since roast, colored by degassing/peak/fading window) on the bean card
-- **Origin country** — picked from a list of coffee-growing countries, shown with flag + localized name (ISO 3166-1 alpha-2 under the hood — the join key for the world map)
+- **Origin country** — picked from a list of coffee-growing countries, shown with flag + localized name (ISO 3166-1 alpha-2 under the hood — the join key for the world map). A bean can have more than one origin country (a blend), each with an optional weighting percent, used to split its shots proportionally on the Analytics world map. The full multi-origin data (`origins[]`) is also exposed on `GET /api/orders/active-beans`, so the [Order Card](Exports) can render a blend's countries individually rather than just one.
 - **Species** — a constrained dropdown (unset / Arabica / Robusta / Liberica / Blend), separate from Variety. Existing beans whose Variety field used to hold "Arabica"/"Robusta"/"Blend" were migrated into this field automatically on first boot after the update
 - **Variety** — free text with suggestions (now cultivars only — Geisha, Bourbon, Typica, Caturra, SL28, …; species like Arabica/Robusta/Blend live in the new Species field instead)
 - **Processing** — free text with suggestions (Washed, Natural, Honey, Anaerobic, …)

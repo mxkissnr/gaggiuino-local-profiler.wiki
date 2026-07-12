@@ -12,7 +12,7 @@ Kaffeebohnen werden gespeichert mit:
 - **Name** — für die Autovervollständigung im Annotationsfeld
 - **Rösterei** — optional
 - **Röstdatum** — befüllt das Annotationsfeld automatisch, wenn eine passende Bohne gewählt ist und das Feld leer ist; steuert außerdem das **Röstfrische-Badge** (Tage seit Röstung, eingefärbt nach Degassing-/Peak-/Fading-Fenster) auf der Bohnenkarte
-- **Herkunftsland** — Auswahl aus einer Liste von Kaffeeanbauländern, angezeigt mit Flagge + lokalisiertem Namen (intern ISO 3166-1 alpha-2 — der Schlüssel für die Weltkarte)
+- **Herkunftsland** — Auswahl aus einer Liste von Kaffeeanbauländern, angezeigt mit Flagge + lokalisiertem Namen (intern ISO 3166-1 alpha-2 — der Schlüssel für die Weltkarte). Eine Bohne kann mehr als ein Herkunftsland haben (ein Blend), jeweils mit optionalem Gewichtungs-Prozentsatz, der die Shots auf der Analytics-Weltkarte anteilig aufteilt. Die vollständigen Mehrfach-Herkunfts-Daten (`origins[]`) werden außerdem über `GET /api/orders/active-beans` bereitgestellt, sodass die [Order Card](Exports-de) die Länder eines Blends einzeln statt nur eines anzeigen kann.
 - **Spezies** — ein begrenztes Dropdown (nicht gesetzt / Arabica / Robusta / Liberica / Blend), getrennt von der Varietät. Bestehende Bohnen, deren Varietät-Feld bisher „Arabica"/„Robusta"/„Blend" enthielt, wurden beim ersten Start nach dem Update automatisch in dieses Feld migriert
 - **Varietät** — Freitext mit Vorschlägen (jetzt nur noch Sorten — Geisha, Bourbon, Typica, Caturra, SL28, …; Spezies wie Arabica/Robusta/Blend liegen jetzt im neuen Spezies-Feld)
 - **Aufbereitung** — Freitext mit Vorschlägen (Washed, Natural, Honey, Anaerobic, …)
