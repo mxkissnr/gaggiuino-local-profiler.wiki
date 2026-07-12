@@ -96,6 +96,9 @@ A step-by-step "set grind → pull shot → evaluate → next grind" loop, opene
 ## Machine Profile Editor
 A "Profiles" tab in the Coffee Library lists the brew profiles on the machine with edit/delete, and a full visual phase editor lets you build a profile's name, water temperature, recipe and phases (type, target curve, restriction, stop conditions) with a live preview chart, then send it straight to the machine over its WebSocket API. A "🎛 Create profile" button on a bean card pre-fills a suggestion built from that bean's decaf/process/roast attributes, reusing one proven phase structure (adaptive preinfusion → bloom → pressure ramp → declining-flow finish) rather than inventing a new one per bean.
 
+## Profile Dial-In Wizard
+Sibling to the Guided Dial-In wizard, opened via a 🧪 button on any profile in the Profiles tab's list — tunes a machine profile's phases against real trial shots instead of grind. Each round: confirm the trial shot (never auto-matched), see its score, and pick how it tasted (balanced/sour/bitter/watery/channeling). The pick maps to exactly one concrete phase adjustment (e.g. lengthen preinfusion, raise/lower ramp pressure, tighten the decline flow restriction), grounded in extraction science, with a binary-search step size that halves on direction reversal. Accepting a round sends the updated profile straight back to the machine before the next round starts waiting — live-verified against real hardware.
+
 ## Barcode / QR Scanner
 Scan coffee-bag barcodes (EAN/UPC) via the camera — name and roaster are looked up on Open Food Facts. Each bean card generates a shareable GLP QR code for full bean import between installations.
 

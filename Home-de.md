@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 1.119.0 brachte den **Profil-Dial-In-Assistenten** — Geschwister-Assistent zum Geführten Einwählen (Mahlgrad), stimmt aber ein Maschinenprofil anhand echter Test-Shots ab. Einordnen wie ein Shot geschmeckt hat (ausgewogen/sauer/bitter/wässrig/Channeling) ergibt eine konkrete, fachlich fundierte Phasen-Anpassung pro Runde, die direkt an die Maschine gesendet wird. Live gegen echte Hardware verifiziert.
+
 Version 1.118.2 hat das Aroma-Rad zurück auf "nur die eigenen Aromen der Bohne hervorheben, Rest dimmen" umgestellt — der Immer-volles-Poster-Look aus 1.118.0 war live gesehen doch nicht das Gewünschte. Die verbesserte radiale Beschriftung und der Glow-Rand blieben erhalten, gelten jetzt aber nur für die getroffenen Aromen. Außerdem: der falsche "Absturz" in der Profil-Editor-Vorschau bei einem Druck→Fluss-Phasenwechsel ist behoben (jetzt zwei getrennte Kurven mit Legende), die Bloom-Phase im Bohnen-Vorschlag ist jetzt wirklich adaptiv (stoppt bei Druckabfall, nicht nur nach Timer), und die Ramp-Phase hat jetzt eine Fluss-Obergrenze als Channeling-Schutz — beides anhand echter offizieller Gaggiuino-Community-Profile abgeleitet.
 
 Version 1.118.0 hat das **Aroma-Rad** neu gestaltet, um dem echten SCA/WCR-Poster zu entsprechen: jedes Segment ist jetzt immer voll durchgefärbt und beschriftet (vorher waren nur die eigenen Aromen einer Bohne voll sichtbar, der Rest gedimmt und unbeschriftet), die Aromen der Bohne werden stattdessen per weißem Glow-Rand hervorgehoben. Die Beschriftung im äußeren Ring folgt jetzt radial dem jeweiligen Segment-Speichen (wie beim gedruckten Original), da ein gemeinsamer Ring nicht genug Platz für ~100 gleichzeitige Labels ohne Überlappung bot.

@@ -95,6 +95,9 @@ Ein Schritt-für-Schritt-Ablauf „Mahlgrad einstellen → Shot ziehen → Auswe
 ## Maschinenprofil-Editor
 Ein „Profile"-Tab in der Kaffee-Bibliothek listet die Brühprofile auf der Maschine mit Bearbeiten/Löschen, und ein voller visueller Phasen-Editor lässt dich Name, Wassertemperatur, Rezept und Phasen (Typ, Ziel-Kurve, Restriktion, Stop-Bedingungen) eines Profils mit Live-Vorschau-Chart bearbeiten und direkt über die WebSocket-API an die Maschine senden. Ein „🎛 Profil erstellen"-Button auf einer Bohnenkarte befüllt einen Vorschlag anhand der Decaf-/Verarbeitungs-/Röst-Eigenschaften dieser Bohne vor — dabei wird eine bewährte Phasen-Struktur (adaptive Preinfusion → Bloom → Druckrampe → abfallendes Flow-Finish) wiederverwendet statt für jede Bohne eine neue zu erfinden.
 
+## Profil-Dial-In-Assistent
+Geschwister-Assistent zum Geführten Einwählen, geöffnet über einen 🧪-Button auf jedem Profil in der Profile-Tab-Liste — stimmt die Phasen eines Maschinenprofils anhand echter Test-Shots ab statt des Mahlgrads. Jede Runde: Test-Shot bestätigen (nie automatisch zugeordnet), Score sehen, und einordnen wie er geschmeckt hat (ausgewogen/sauer/bitter/wässrig/Channeling). Die Einordnung ergibt genau eine konkrete Phasen-Anpassung (z. B. Preinfusion verlängern, Ramp-Druck erhöhen/senken, Fluss-Restriktion der Decline-Phase anziehen), fachlich fundiert, mit einer Schrittgröße die sich bei Richtungswechsel halbiert. Eine angenommene Runde sendet das aktualisierte Profil sofort an die Maschine — live gegen echte Hardware verifiziert.
+
 ## Barcode-/QR-Scanner
 Kaffeebeutel-Barcodes (EAN/UPC) per Kamera scannen — Name und Rösterei werden bei Open Food Facts nachgeschlagen. Jede Bohnen-Karte erzeugt einen teilbaren GLP-QR-Code für den Bohnen-Import zwischen Installationen.
 

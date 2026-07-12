@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 1.119.0 added the **Profile Dial-In wizard** — sibling to the Guided Dial-In (grind) wizard, but tunes a machine profile's phases against real trial shots instead. Pick how each shot tasted (balanced/sour/bitter/watery/channeling) and get one concrete phase adjustment per round, grounded in extraction science, sent straight back to the machine before the next round. Live-verified end to end against real hardware.
+
 Version 1.118.2 reverted the flavor wheel to highlighting only a bean's own matched flavors (muting everything else) after the always-full-poster look from 1.118.0 turned out not to be what was wanted once seen live — kept the improved radial label placement and glowing highlight border, just scoped back to matched flavors only. Also fixed the profile editor's live preview chart showing a false "crash" at a pressure→flow phase transition (now two separate datasets with a legend), made the profile-suggestion Bloom phase genuinely adaptive (stops on residual pressure, not just a timer), and added a flow safety ceiling to the Ramp phase — both backed by auditing real official Gaggiuino community profiles.
 
 Version 1.118.0 redesigned the **flavor wheel** to match the real SCA/WCR poster: every segment now always renders full-color and labeled (previously only a bean's own matched flavors were shown at full color, everything else dimmed with no label), with the bean's own flavors called out via a glowing white border instead. Outer-ring labels switched to radial per-wedge placement (following each wedge's spoke, like the printed original) since a shared-circumference layout couldn't fit ~100 simultaneous labels without overlap.
