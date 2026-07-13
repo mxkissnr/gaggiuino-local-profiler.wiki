@@ -2,9 +2,9 @@
 
 # Gaggiuino Local Profiler — Dokumentation
 
-Lokales Shot-Profiling-Dashboard für [Gaggiuino](https://gaggiuino.github.io/)-basierte Espressomaschinen. Synchronisiert Shots automatisch, visualisiert Extraktionsprofile und bietet einen Echtzeit-Live-Modus — direkt aus Home Assistant.
+Lokales Shot-Profiling-Dashboard für [Gaggiuino](https://gaggiuino.github.io/)- und [GaggiMate](https://github.com/jniebuhr/gaggimate)-basierte Espressomaschinen. Synchronisiert Shots automatisch, visualisiert Extraktionsprofile und bietet einen Echtzeit-Live-Modus — direkt aus Home Assistant.
 
-> **Wichtig — setzt eine mit Gaggiuino modifizierte Maschine voraus.** GLP funktioniert nicht mit unveränderten Espressomaschinen. [Gaggiuino](https://gaggiuino.github.io/) ist ein Open-Source-Hardware-Mod für Gaggia Classic und ähnliche Maschinen. Falls deine Maschine noch keine Gaggiuino-Firmware hat, fang dort an.
+> **Wichtig — setzt eine Maschine mit Gaggiuino- oder GaggiMate-Firmware voraus.** GLP funktioniert nicht mit unveränderten Espressomaschinen. [Gaggiuino](https://gaggiuino.github.io/) und [GaggiMate](https://github.com/jniebuhr/gaggimate) sind Open-Source-Hardware-Mods für Gaggia Classic und ähnliche Maschinen. Falls deine Maschine noch keine der beiden Firmwares hat, fang dort an. Seit v2.0.0 kann GLP **mehrere Maschinen** aus einer einzigen Add-on-Instanz verwalten — Gaggiuino wird vollständig unterstützt, GaggiMate-Unterstützung ist **experimentell**.
 
 ## Seiten
 
@@ -47,6 +47,12 @@ curl http://<gaggiuino-ip>/api/shots/latest
 ```
 
 ## Was ist neu?
+
+Version 2.1.0 brachte eine Shot-Anzahl pro Maschine in **Einstellungen → Maschinen** und lässt die **Kaffee-Bibliothek** jetzt den Maschinen-Schalter in der Kopfzeile respektieren — bei einer ausgewählten Maschine zeigen die Bohnen-/Mühlenlisten nur noch Einträge, die auf dieser Maschine tatsächlich verwendet wurden (eine Bohne/Mühle ohne jede Shot-Historie bleibt immer sichtbar, damit sie beim Filtern nicht einfach verschwindet).
+
+Version 2.0.1 behob den animierten Shot-Zähler in der Sidebar, der direkt nach dem Update auf v2.0.0 bei "0000" hängen blieb (eine Startup-Race durch den neuen Maschinen-Schalter — der Text daneben zeigte immer die richtige Zahl, nur das Flap-Digit-Widget war betroffen).
+
+Version 2.0.0 brachte **Multi-Machine-Unterstützung**: GLP kann jetzt mehr als eine Espressomaschine aus einer einzigen Add-on-Instanz verwalten, mit einer Maschinen-Registry unter Einstellungen → Maschinen, einem Maschinen-Schalter in der Kopfzeile und maschinenbezogenen Shots-/Analytics-/Bestellungen-Ansichten. Bestehende Einzelmaschinen-Installationen werden automatisch aktualisiert (vor der Migration wird einmalig ein Datenbank-Backup geschrieben). Neben der vollständigen Gaggiuino-Unterstützung gibt es jetzt einen **experimentellen** [GaggiMate](https://github.com/jniebuhr/gaggimate)-Adapter — ein sauber selbst geschriebener Client gegen GaggiMates eigene, öffentliche Protokollbeschreibung (Live-Status + Shot-Historie-Sync; Profile sind nur lesbar; Brühen kann aus GLP heraus nicht gestartet werden, da GaggiMates eigene API dafür keinen Befehl hat). Noch nicht gegen echte GaggiMate-Hardware verifiziert — vor dem produktiven Einsatz selbst gegen GaggiMates offiziellen Desktop-Simulator testen. Siehe [Kompatibilität](Compatibility-de) für den vollständigen Maschinen-Vergleich.
 
 Version 1.121.1 behebt einen **kritischen Bug**: eine interne Hilfsfunktion, die von jeder Bestell-Aktion (Bestellen/Annehmen/Abschließen/Ablehnen) genutzt wurde, hat bei jeder dieser Aktionen die **komplette Bestellhistorie-Tabelle** in der Datenbank gelöscht und nur die letzten 7 Tage zurückgeschrieben — ältere erledigte Bestellungen gingen damit dauerhaft aus der Datenbank verloren, nicht nur aus einer Ansicht. Das ist jetzt behoben (nur noch Upsert, kein Voll-Löschen mehr); **verlorene Daten von vor diesem Fix lassen sich nicht wiederherstellen** — falls du einen älteren `/api/backup`-Export hast, könnte dieser sie noch enthalten. Außerdem behoben: das neue Mühle-Dropdown im Geführten Einwählen war nicht dunkel gestylt, und die „Decline Flow"-Phase im Profil-Vorschlag aus einer Bohne — deren Fix in 1.121.0 sich selbst als falsch herausstellte — entspricht jetzt wieder exakt Max' echtem, hardware-verifiziertem Referenzprofil (`target.start: 0`, kein numerisch fallender Fluss-Zielwert).
 

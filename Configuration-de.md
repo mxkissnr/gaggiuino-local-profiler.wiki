@@ -36,6 +36,10 @@ sync_interval: 5
 switch_entity: "switch.espresso_steckdose"
 ```
 
+### Multi-Machine (ab v2.0.0)
+
+Diese Add-on-Optionen konfigurieren nur die **erste/Standard-Maschine** (wird beim Update automatisch geseedet — keine manuellen Schritte nötig). Weitere Maschinen (Gaggiuino oder der experimentelle GaggiMate-Adapter) fügst du über **Einstellungen → Maschinen** in der App selbst hinzu, nicht über den Konfiguration-Tab des Add-ons. Siehe [Features](Features-de#multi-machine-ab-v200) und [Kompatibilität](Compatibility-de#multi-machine-ab-v200).
+
 ## Steckdosen-Steuerung (optional)
 
 Wenn `switch_entity` konfiguriert ist, erscheint ein **⏻ Schalter-Button** in der Sidebar-Fußzeile:

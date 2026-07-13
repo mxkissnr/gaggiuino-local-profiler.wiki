@@ -36,6 +36,10 @@ sync_interval: 5
 switch_entity: "switch.espresso_plug"
 ```
 
+### Multi-machine (v2.0.0+)
+
+These add-on options only configure the **first/default machine** (seeded automatically on upgrade — no manual steps needed). To add further machines (Gaggiuino or the experimental GaggiMate adapter), use **Settings → Machines** inside the app itself, not the add-on's own Configuration tab. See [Features](Features#multi-machine-v200) and [Compatibility](Compatibility#multi-machine-v200).
+
 ## Smart Plug (optional)
 
 When `switch_entity` is configured, a **⏻ power button** appears in the sidebar footer:

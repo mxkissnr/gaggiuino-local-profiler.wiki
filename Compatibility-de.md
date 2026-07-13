@@ -2,6 +2,19 @@
 
 # Kompatibilität
 
+## Multi-Machine (ab v2.0.0)
+
+GLP kann mehr als eine Maschine aus einer einzigen Add-on-Instanz verwalten — **Einstellungen → Maschinen**. Jede Maschine hat einen **Typ**: `gaggiuino` (vollständig unterstützt, siehe unten) oder `gaggimate` (**experimentell**, siehe unten). Die erste Maschine (aus der Alt-Option `machine_host` des Add-ons geseedet) ist immer Gaggiuino und immer die Standard-Maschine — bestehende Einzelmaschinen-Installationen aktualisieren sich automatisch, keine manuellen Schritte nötig.
+
+| | Gaggiuino | GaggiMate |
+|---|---|---|
+| Live-Status | ✅ | ✅ |
+| Shot-Historie-Sync | ✅ | ✅ |
+| Profil lesen | ✅ | ✅ |
+| Profil erstellen/bearbeiten | ✅ | ❌ (in v2.0.0 nur lesbar) |
+| Brühen aus GLP starten/stoppen | ✅ (nur Erkennung über physischen Schalter — GLP sendet nie selbst einen Startbefehl) | ❌ (GaggiMates eigene API hat für keinen Client einen Start/Stop-Befehl) |
+| Gegen echte Hardware verifiziert | ✅ | ❌ **noch nicht** — nur anhand von GaggiMates veröffentlichter Protokollbeschreibung gebaut |
+
 ## Software (Gaggiuino-Firmware)
 
 GLP benötigt die **Gaggiuino-Web-Interface-Firmware** (GCP — Gaggiuino Control Panel), die eine HTTP-REST-API bereitstellt. Die ältere reine Serial/USB-Firmware wird nicht unterstützt.
@@ -28,12 +41,16 @@ Wenn keines dieser Felder in `/api/system/status` vorhanden ist, funktioniert di
 
 > **Getestet mit:** Gaggiuino GCP-Firmware (ESP32-basiert). Ältere Builds mit derselben API-Oberfläche sollten funktionieren. Fehlt ein Endpunkt, degradiert GLP graceful — Live-Modus oder Versionsanzeige können eingeschränkt sein.
 
+## Software (GaggiMate-Firmware) — experimentell
+
+GLPs [GaggiMate](https://github.com/jniebuhr/gaggimate)-Adapter ist ein von Grund auf selbst geschriebener Client gegen GaggiMates eigene, veröffentlichte JSON-WebSocket-Protokollbeschreibung (`ws://<host>/ws`) und deren `.slog`/`index.bin`-Shot-Historie-Formate — kein Code oder Assets aus dem GaggiMate-Repository wurden in GLP übernommen. **Beim Entwickeln stand keine echte GaggiMate-Hardware zur Verfügung**, deshalb gilt das als experimentell, bis du es selbst gegen dein eigenes Gerät (oder GaggiMates offiziellen Desktop-Simulator — siehe die `sim/README.md` im [jniebuhr/gaggimate](https://github.com/jniebuhr/gaggimate)-Repository) verifiziert hast. Überall wo GLP eine GaggiMate-Maschine in der UI zeigt, ist sie deshalb als "experimentell" markiert.
+
 ## Hardware (Espressomaschine)
 
-GLP kommuniziert ausschließlich mit dem Gaggiuino-Controller — nicht direkt mit der Maschinenhardware. Funktioniert mit jeder Gaggiuino-modifizierten Maschine.
+GLP kommuniziert ausschließlich mit dem Gaggiuino- oder GaggiMate-Controller — nicht direkt mit der Maschinenhardware. Funktioniert mit jeder Gaggiuino- oder GaggiMate-modifizierten Maschine.
 
-**Getestet und bestätigt:**
+**Getestet und bestätigt (Gaggiuino):**
 - Gaggia Classic (vor 2015)
 - Gaggia Classic Pro / Evo
 
-Andere Gaggia-Modelle mit Gaggiuino-Installation sollten funktionieren, wurden aber nicht explizit getestet. Community-Berichte willkommen — [Issue öffnen](https://github.com/mxkissnr/gaggiuino-local-profiler/issues) wenn du Kompatibilität mit einem anderen Modell bestätigen kannst.
+Andere Gaggia-Modelle mit Gaggiuino-Installation sollten funktionieren, wurden aber nicht explizit getestet. GaggiMate-modifizierte Maschinen wurden bisher gar nicht gegen echte Hardware getestet (siehe oben). Community-Berichte willkommen — [Issue öffnen](https://github.com/mxkissnr/gaggiuino-local-profiler/issues) wenn du Kompatibilität mit einem anderen Modell oder ein funktionierendes GaggiMate-Setup bestätigen kannst.

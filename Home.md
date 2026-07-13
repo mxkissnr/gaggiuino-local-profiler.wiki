@@ -2,9 +2,9 @@
 
 # Gaggiuino Local Profiler — Documentation
 
-Local shot profiling dashboard for [Gaggiuino](https://gaggiuino.github.io/)-based espresso machines. Syncs shots automatically, visualizes extraction profiles, and provides a real-time live view — all from Home Assistant.
+Local shot profiling dashboard for [Gaggiuino](https://gaggiuino.github.io/)- and [GaggiMate](https://github.com/jniebuhr/gaggimate)-based espresso machines. Syncs shots automatically, visualizes extraction profiles, and provides a real-time live view — all from Home Assistant.
 
-> **Heads-up — this requires a Gaggiuino-modified machine.** GLP does not work with stock espresso machines. [Gaggiuino](https://gaggiuino.github.io/) is an open-source hardware mod for Gaggia Classic and similar machines. If your machine doesn't run Gaggiuino firmware yet, start there first.
+> **Heads-up — this requires a machine running Gaggiuino or GaggiMate firmware.** GLP does not work with stock espresso machines. [Gaggiuino](https://gaggiuino.github.io/) and [GaggiMate](https://github.com/jniebuhr/gaggimate) are open-source hardware mods for Gaggia Classic and similar machines. If your machine doesn't run either firmware yet, start there first. Since v2.0.0, GLP can manage **multiple machines** from one add-on instance — Gaggiuino has full support, GaggiMate support is **experimental**.
 
 ## Pages
 
@@ -47,6 +47,12 @@ curl http://<gaggiuino-ip>/api/shots/latest
 ```
 
 ## What's new?
+
+Version 2.1.0 added a per-machine shot count in **Settings → Machines**, and made the **Coffee Library** respect the topbar machine switcher — with a specific machine selected, the bean/grinder lists only show items actually used on that machine (a bean/grinder never brewed anywhere yet always stays visible, so it doesn't vanish the moment you filter).
+
+Version 2.0.1 fixed the sidebar's animated shot-count digits sticking at "0000" right after upgrading to v2.0.0 (a startup race introduced by the new machine switcher — the header text next to it was always correct, only the flap-digit widget was affected).
+
+Version 2.0.0 added **multi-machine support**: GLP can now manage more than one espresso machine from a single add-on instance, with a Settings → Machines registry, a topbar machine switcher, and machine-scoped Shots/Analytics/Orders views. Existing single-machine installs upgrade automatically (a one-time DB backup is written before the migration runs). Alongside Gaggiuino's full support, GLP gained an **experimental** [GaggiMate](https://github.com/jniebuhr/gaggimate) adapter — a clean-room client built from GaggiMate's own published protocol (live status + shot-history sync; profile editing is read-only; brew can't be started from GLP, since GaggiMate's own API has no such command). Not yet verified against real GaggiMate hardware — test it yourself against GaggiMate's own official desktop simulator before relying on it. See [Compatibility](Compatibility) for the full machine-type comparison.
 
 Version 1.121.1 fixes a **critical bug**: an internal helper used by every order action (placing/accepting/completing/declining an order) was deleting the *entire* order-history table from the database and reinserting only the recent (last-7-days) subset — so any done order older than a week was silently and permanently lost from the database itself, not just hidden from a view. This is now fixed (upsert-only writes, no more full-table wipe); **there is no way to recover history lost before this fix** — if you have an earlier `/api/backup` export, that may still contain it. Also fixed: the Guided Dial-In wizard's new grinder dropdown wasn't dark-themed, and the bean-to-profile suggestion's "Decline Flow" phase — after 1.121.0's fix turned out to itself be wrong — is now reverted to match Max's own real, hardware-verified profiles exactly (`target.start: 0`, not a numerically-declining flow target).
 
