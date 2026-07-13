@@ -62,7 +62,7 @@ Imported beans show a small **"Imported from \<shop\> · date"** line on the car
 
 ## Grinders
 
-Store grinder names for quick selection in the **Grinder** annotation field, plus:
+Store grinder names for quick selection in the **Grinder** annotation field and in the Guided Dial-In Wizard's grinder dropdown, plus:
 - **Burr type** — free text with suggestions (Conical steel/ceramic, Flat steel/ceramic)
 - **Purchase date** — free text, same convention as the bean roast date
 - **Photo** — direct upload from your device (there's no URL import for grinders like beans have), with a zoom/pan crop step before the photo is saved (same crop editor as shot/bean photos); validated against the same content-type whitelist and size cap as bean images
