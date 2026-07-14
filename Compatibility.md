@@ -15,6 +15,8 @@ GLP can manage more than one machine from a single add-on instance — **Setting
 | Start/stop brew from GLP | ✅ (physical switch detection only — GLP never sends a start command) | ❌ (GaggiMate's own API has no brew start/stop at all, for any client) |
 | Verified against real hardware | ✅ | ❌ **not yet** — built from GaggiMate's published protocol spec only |
 
+*Shot history sync for non-default machines only actually worked starting in v2.2.0 — earlier v2.0.0/v2.1.0 installs could add and test-connect a second machine, but its shots were never actually pulled in.*
+
 ## Software (Gaggiuino firmware)
 
 GLP requires the **Gaggiuino web interface firmware** (GCP — Gaggiuino Control Panel) which exposes an HTTP REST API. The legacy serial/USB-only firmware is not supported.

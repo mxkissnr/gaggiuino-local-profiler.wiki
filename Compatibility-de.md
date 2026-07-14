@@ -15,6 +15,8 @@ GLP kann mehr als eine Maschine aus einer einzigen Add-on-Instanz verwalten — 
 | Brühen aus GLP starten/stoppen | ✅ (nur Erkennung über physischen Schalter — GLP sendet nie selbst einen Startbefehl) | ❌ (GaggiMates eigene API hat für keinen Client einen Start/Stop-Befehl) |
 | Gegen echte Hardware verifiziert | ✅ | ❌ **noch nicht** — nur anhand von GaggiMates veröffentlichter Protokollbeschreibung gebaut |
 
+*Die Shot-Historie-Synchronisierung für Nicht-Standardmaschinen funktionierte erst ab v2.2.0 tatsächlich — frühere v2.0.0/v2.1.0-Installationen ließen sich eine zweite Maschine hinzufügen und testen, deren Shots wurden aber nie tatsächlich abgeholt.*
+
 ## Software (Gaggiuino-Firmware)
 
 GLP benötigt die **Gaggiuino-Web-Interface-Firmware** (GCP — Gaggiuino Control Panel), die eine HTTP-REST-API bereitstellt. Die ältere reine Serial/USB-Firmware wird nicht unterstützt.
