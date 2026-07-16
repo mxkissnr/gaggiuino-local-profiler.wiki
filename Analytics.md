@@ -63,6 +63,24 @@ Bar chart of shots by hour of day, colored by average score.
 
 Horizontal bar chart showing the average score per extraction profile, sorted from best to worst. Bar color follows the score color scale (green → red). Hover a bar to see the total shot count for that profile.
 
+## Weekday × Hour Heatmap
+
+![Analytics view with weekday x hour heatmap, bean ranking, machine comparison and dial-in progression](images/analytics-machines.png)
+
+A true 7×24 matrix of shot counts by weekday and hour, using the same red-intensity visual language as the Shot Calendar heatmap above. Weekday labels come from the browser's own locale (`Intl`/`toLocaleDateString`) rather than a hardcoded translation, matching the convention already used for month labels elsewhere in Analytics.
+
+## Bean Ranking
+
+A sortable table: bean name, shot count, average score, last grind setting used, and a trend indicator comparing the bean's last 5 scored shots against the previous 5. Click a column header to sort by it; clicking the already-active column flips the sort direction.
+
+## Machine Comparison
+
+Only shown once **2 or more machines** are registered (see [Multi-Machine](Features#multi-machine-v200)). A table of average score, average duration, and temperature stability (mean absolute deviation from target temperature) per machine. Deliberately reads across **all** shots regardless of the topbar machine switcher — comparing machines only makes sense when nothing is filtered out.
+
+## Dial-In Progression
+
+A per-bean line chart of grind setting and score plotted across that bean's own shot sequence, with a bean picker above the chart. Useful for seeing at a glance whether recent dial-in adjustments for a bean are trending toward a better score or just moving the grind setting around without improvement. Bean matching is case-insensitive, same convention used by the grind-suggestion logic elsewhere in the app.
+
 ---
 
 > **Tip:** The more annotations you fill in (especially coffee/bean names and bean origin countries), the more useful Bean Stats and the World Map become.

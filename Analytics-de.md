@@ -59,6 +59,24 @@ Balkendiagramm der Shots nach Tagesstunde, eingefärbt nach Durchschnittsscore.
 
 Horizontales Balkendiagramm mit Durchschnittsscore je Profil, sortiert von bestem zu schlechtestem. Farbe folgt der Score-Skala. Hover über einen Balken zeigt die Gesamt-Shot-Anzahl für dieses Profil.
 
+## Wochentag × Uhrzeit-Heatmap
+
+![Statistiken-Ansicht mit Wochentag-Uhrzeit-Heatmap, Bohnen-Rangliste, Maschinenvergleich und Dial-In-Verlauf](images/analytics-machines.png)
+
+Eine echte 7×24-Matrix der Shot-Anzahl nach Wochentag und Uhrzeit, in der gleichen rot-abgestuften Optik wie der Shot-Kalender oben. Die Wochentags-Beschriftungen kommen aus der Browser-Locale (`Intl`/`toLocaleDateString`) statt aus einer fest hinterlegten Übersetzung — dieselbe Konvention wie bei den Monatsbeschriftungen an anderer Stelle in Analytics.
+
+## Bohnen-Rangliste
+
+Eine sortierbare Tabelle: Bohnenname, Anzahl Shots, Durchschnittsscore, zuletzt verwendeter Mahlgrad und ein Trendindikator, der die letzten 5 bewerteten Shots einer Bohne mit den vorherigen 5 vergleicht. Klick auf eine Spaltenüberschrift sortiert danach; Klick auf die bereits aktive Spalte dreht die Sortierrichtung um.
+
+## Maschinenvergleich
+
+Erscheint nur, sobald **2 oder mehr Maschinen** registriert sind (siehe [Multi-Machine](Features-de#multi-machine-ab-v200)). Eine Tabelle mit Durchschnittsscore, Durchschnittsdauer und Temperatur-Stabilität (mittlere absolute Abweichung vom Zieltemperaturwert) je Maschine. Wertet bewusst alle Shots aus, unabhängig vom Topbar-Maschinenumschalter — ein Maschinenvergleich ist nur sinnvoll, wenn nichts herausgefiltert ist.
+
+## Dial-In-Verlauf
+
+Ein Liniendiagramm pro Bohne mit Mahlgrad und Score über die Shot-Reihenfolge dieser Bohne, mit Bohnen-Auswahl oberhalb des Charts. Nützlich, um auf einen Blick zu erkennen, ob aktuelle Dial-In-Anpassungen für eine Bohne den Score wirklich verbessern oder nur den Mahlgrad verschieben, ohne etwas zu bringen. Der Bohnen-Abgleich ist Groß-/Kleinschreibung-unabhängig, dieselbe Konvention wie bei der Mahlgrad-Vorschlagslogik an anderer Stelle in der App.
+
 ---
 
 > **Tipp:** Je mehr Annotationen ausgefüllt sind (besonders Kaffee/Bohnen-Namen und Herkunftsländer), desto nützlicher werden Bohnen-Auswertung und Weltkarte.

@@ -36,7 +36,7 @@ Zoomable/pannable choropleth of your bean origin countries with a point per bean
 Automatic 0–100 score based on extraction pressure, temperature stability, duration, dose-to-yield ratio and channeling. Shown as a colored pill in the sidebar and top-right of the shot view. See [Shot Score](Shot-Score).
 
 ## Analytics
-Dedicated tab with score trend chart, shot calendar heatmap, bean stats and profile performance. See [Analytics](Analytics).
+Dedicated tab with score trend chart, shot calendar heatmap, bean stats, profile performance, a weekday × hour heatmap, a sortable bean ranking table, a machine comparison table (once ≥2 machines are registered) and a per-bean dial-in progression chart. See [Analytics](Analytics).
 
 ## Sidebar Sorting
 Sort shots by: **Newest / Score / Rating / Duration**. Click the active button again to reverse order (↑/↓).
@@ -82,7 +82,7 @@ Optional: power the machine on/off via a HA switch entity. Live tab is automatic
 After the machine switches on, a progress bar + countdown shows the configured warm-up time; a "ready to brew" badge appears when done. Smart reset ignores brief off/on cycles while still warm. When a barista notify device is set, a localized "machine ready" notification is sent once per warm-up cycle.
 
 ## Maintenance Tracker
-Track machine maintenance — descaling, backflush, group head, gaskets, water filter — and per-grinder cleaning, each with a configurable shot/day threshold and status (ok / soon / due / never). On a multi-machine install (v2.2.0+), descaling/backflush/group head/gaskets are tracked **per machine** — switching the topbar machine switcher shows that machine's own state and "shots since" counts; water filter and grinder cleaning stay **global**, since that equipment is genuinely shared across machines. Backflush and descaling offer a **guided walkthrough**: a step-by-step checklist that unlocks the done button once every step is ticked. A maintenance log records each completion (with the grinder's actual name, not its internal ID). Status is also exposed as HA sensors and can be marked done from the GLP Lovelace card.
+A dashboard view (v2.3.0+) for machine maintenance — descaling, backflush, group head, gaskets, water filter — and per-grinder cleaning, each with a configurable shot/day threshold and status (ok / soon / due / never). Summary tiles show due/soon/OK counts plus log entries this year, and an "up next" banner names the single most-overdue task with an inline done-button. A per-view **machine filter** (independent of the topbar switcher) scopes the whole dashboard to one machine or "all"; on a multi-machine install, descaling/backflush/group head/gaskets are tracked **per machine**, while water filter and grinder cleaning stay **global** ("shared" tag), since that equipment is genuinely shared across machines. Threshold input, the shots/days toggle and the **guided walkthrough** (a step-by-step checklist that unlocks the done button once every step is ticked) now live behind a per-tile "Details" expand. Below the tiles, a filterable **maintenance log table** (date/task/machine/shots/notes) records each completion (with the grinder's actual name, not its internal ID). Status is also exposed as HA sensors and can be marked done from the GLP Lovelace card.
 
 ## Grinder Burr Wear
 A grinder card shows shots and grams ground since the last burr swap — tracked independently from the calendar/shot-count-based cleaning schedule above, since burrs dull with cumulative throughput, not time. A "Burrs replaced" button resets the counter.
