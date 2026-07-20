@@ -57,7 +57,7 @@ Balkendiagramm der Shots nach Tagesstunde, eingefärbt nach Durchschnittsscore.
 
 ## Profil-Performance
 
-Horizontales Balkendiagramm mit Durchschnittsscore je Profil, sortiert von bestem zu schlechtestem. Farbe folgt der Score-Skala. Hover über einen Balken zeigt die Gesamt-Shot-Anzahl für dieses Profil.
+Horizontales Balkendiagramm mit Durchschnittsscore je Profil, sortiert von bestem zu schlechtestem. Farbe folgt der app-weiten Score-Farbskala (Grün ≥90, Gelb ≥70, Rot darunter — seit v2.4.0 app-weit vereinheitlicht, siehe [Features](Features-de#shot-score)). Hover über einen Balken zeigt die Gesamt-Shot-Anzahl für dieses Profil.
 
 ## Wochentag × Uhrzeit-Heatmap
 

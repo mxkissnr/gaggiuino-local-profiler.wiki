@@ -61,7 +61,7 @@ Bar chart of shots by hour of day, colored by average score.
 
 ## Profile Performance
 
-Horizontal bar chart showing the average score per extraction profile, sorted from best to worst. Bar color follows the score color scale (green → red). Hover a bar to see the total shot count for that profile.
+Horizontal bar chart showing the average score per extraction profile, sorted from best to worst. Bar color follows the app-wide score color scale (green ≥90, yellow ≥70, red below — unified across the app in v2.4.0, see [Features](Features#shot-score)). Hover a bar to see the total shot count for that profile.
 
 ## Weekday × Hour Heatmap
 
