@@ -20,7 +20,7 @@ Store coffee beans with:
 - **Notes** — free text, stays for your own personal remarks
 - **Roast profile** — espresso / filter / omni, shown as a small badge; imported from shop tags where available
 - **Growing region** — free text (e.g. "Sidama, Bensa"); resolved server-side to map coordinates via Nominatim (see [Analytics](Analytics) → Coffee World Map)
-- **Product image** — downloaded once from the shop on import, shown as a thumbnail on the card and large in the flavor wheel
+- **Product image** — downloaded once from the shop on import, shown as a thumbnail on the card and large in the flavor wheel; click the thumbnail to open it fullscreen in the same lightbox used for shot photos (since v2.9.0)
 - **Altitude (m)**, **importer**, **harvest**, **price (€)**, **producer**, **certification** — optional fields, only shown on the card when set
 - **Brew recommendation** — temperature (°C), ratio (free text, e.g. "1:2.2"), time (s) and a short note; manual-only, shown only when at least one is set. No import source provides this as structured data — checked kaffeebraun.com, hoppenworth-ploch.de and elbgold.com, and elbgold only links to a generic (not per-bean) brew guide page
 - **Decaf** flag
@@ -69,7 +69,7 @@ Imported beans show a small **"Imported from \<shop\> · date"** line on the car
 Store grinder names for quick selection in the **Grinder** annotation field and in the Guided Dial-In Wizard's grinder dropdown, plus:
 - **Burr type** — free text with suggestions (Conical steel/ceramic, Flat steel/ceramic)
 - **Purchase date** — free text, same convention as the bean roast date
-- **Photo** — direct upload from your device (there's no URL import for grinders like beans have), with a zoom/pan crop step before the photo is saved (same crop editor as shot/bean photos); validated against the same content-type whitelist and size cap as bean images
+- **Photo** — direct upload from your device (there's no URL import for grinders like beans have), with a zoom/pan crop step before the photo is saved (same crop editor as shot/bean photos); validated against the same content-type whitelist and size cap as bean images; click the thumbnail to open it fullscreen in the same lightbox used for shot/bean photos (since v2.9.0)
 - **Burr wear** — a "🔩 N shots · X g since last burr swap" line, tracked independently from the calendar/shot-count-based cleaning schedule in [Maintenance](Features#maintenance-tracker) since burrs dull with cumulative throughput, not time. A "Burrs replaced" button resets the counter.
 
 ## Machine profile editor

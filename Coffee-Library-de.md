@@ -20,7 +20,7 @@ Kaffeebohnen werden gespeichert mit:
 - **Notizen** — Freitext, bleibt für persönliche Anmerkungen
 - **Röstung** — Espresso / Filter / Omni, als kleines Badge angezeigt; wird aus Shop-Tags importiert, wo verfügbar
 - **Anbau-Region** — Freitext (z.B. „Sidama, Bensa"); wird serverseitig via Nominatim zu Kartenkoordinaten aufgelöst (siehe [Analytics](Analytics-de) → Kaffee-Weltkarte)
-- **Produktbild** — beim Import einmalig aus dem Shop heruntergeladen, als Thumbnail auf der Karte und groß im Aroma-Rad angezeigt
+- **Produktbild** — beim Import einmalig aus dem Shop heruntergeladen, als Thumbnail auf der Karte und groß im Aroma-Rad angezeigt; ein Klick auf das Thumbnail öffnet es als Vollbild-Lightbox wie bei Shot-Fotos (seit v2.9.0)
 - **Höhenlage (m)**, **Importeur**, **Ernte**, **Preis (€)**, **Produzent**, **Zertifizierung** — optionale Felder, nur angezeigt wenn gesetzt
 - **Zubereitungsempfehlung** — Temperatur (°C), Verhältnis (Freitext, z.B. „1:2.2"), Zeit (s) und ein kurzer Hinweis; rein manuell, nur angezeigt wenn mindestens ein Feld gesetzt ist. Keine Import-Quelle liefert das als strukturierte Daten — kaffeebraun.com, hoppenworth-ploch.de und elbgold.com geprüft, elbgold verlinkt nur auf eine generische (nicht bohnenspezifische) Brewguide-Seite
 - **Entkoffeiniert**-Flag
@@ -69,7 +69,7 @@ Importierte Bohnen zeigen eine kleine Zeile **„Importiert von \<Shop\> · Datu
 Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld und im Mühle-Dropdown des Geführten-Einwählen-Assistenten, plus:
 - **Mahlwerk-Typ** — Freitext mit Vorschlägen (Konisch Stahl/Keramik, Flach Stahl/Keramik)
 - **Kaufdatum** — Freitext, gleiche Konvention wie das Röstdatum der Bohne
-- **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen), mit Zoom/Pan-Zuschnitt vor dem Speichern (derselbe Zuschneide-Editor wie bei Shot-/Bohnenfotos); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder
+- **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen), mit Zoom/Pan-Zuschnitt vor dem Speichern (derselbe Zuschneide-Editor wie bei Shot-/Bohnenfotos); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder; ein Klick auf das Thumbnail öffnet es als Vollbild-Lightbox wie bei Shot-/Bohnenfotos (seit v2.9.0)
 - **Mahlscheiben-Verschleiß** — eine Zeile „🔩 N Shots · X g seit letztem Mahlscheiben-Wechsel", getrennt vom kalender-/shot-basierten Reinigungsplan unter [Wartung](Features-de#wartungs-tracker) erfasst, da Mahlscheiben durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Mahlscheiben erneuert"-Button setzt den Zähler zurück.
 
 ## Maschinenprofil-Editor
