@@ -2,7 +2,7 @@
 
 # Coffee Library
 
-The **Bibliothek** tab in the top navigation opens the library. The **☕ Bibliothek** shortcut button in the annotation panel jumps there directly.
+The **Bibliothek** tab in the top navigation opens the library. The **Bibliothek** shortcut button (coffee-cup icon) in the annotation panel jumps there directly.
 
 ![Coffee library with bean cards](images/library.png)
 

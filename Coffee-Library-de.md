@@ -2,7 +2,7 @@
 
 # Kaffee-Bibliothek
 
-Der **Bibliothek**-Tab in der oberen Navigation öffnet die Bibliothek. Der **☕ Bibliothek**-Shortcut im Annotationspanel springt direkt dorthin.
+Der **Bibliothek**-Tab in der oberen Navigation öffnet die Bibliothek. Der **Bibliothek**-Shortcut (Kaffeetassen-Icon) im Annotationspanel springt direkt dorthin.
 
 ![Kaffee-Bibliothek mit Bohnenkarten](images/library.png)
 
