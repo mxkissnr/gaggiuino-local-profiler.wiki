@@ -33,7 +33,7 @@ Each shot automatically receives a score from 0–100, shown in the top right of
 
 **Temperature:** Combines stability (low σ) with how close the average temperature is to the shot's target. A perfectly stable but off-target shot (e.g. a boiler-off profile) no longer scores full on this factor.
 
-**Bean-aware target (v2.12.0):** When the shot's coffee bean (via its annotation) has its own `brewTempC` and/or `brewRatio` recommendation set in the [Coffee Library](Coffee-Library), that becomes the target for the temperature-accuracy and ratio factors instead of the generic fallback band — the shot's own recorded target-temperature curve still takes priority over both. A bean with neither field set scores exactly as before.
+**Bean-aware target (v2.12.0):** When the shot's coffee bean (via its annotation) has its own `brewTempC` and/or `brewRatio` recommendation set in the [Coffee Library](Coffee-Library), that becomes the target for the temperature-accuracy and ratio factors instead of the generic fallback band — the shot's own recorded target-temperature curve still takes priority over both. A bean with neither field set scores exactly as before. Since v2.13.0, a target-icon badge next to the verdict header's headline (tooltip: "Scored against this bean's own brew target") shows whenever this happened for the shot being viewed.
 
 **Test shots:** The score is not shown for shots without active extraction pressure (≥ 5 bar). Idle or aborted shots show no score pill.
 
