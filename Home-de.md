@@ -48,6 +48,12 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 2.13.5 behebt, dass der Status-Punkt und Hostname in der Kopfzeile bei Mehr-Maschinen-Installationen nach dem Wechsel auf eine andere Maschine weiterhin die Standardmaschine zeigten. `/api/status` akzeptiert jetzt ein `?machineId=`, und das Frontend aktualisiert den Status sofort nach dem Wechsel, statt bis zu 30 Sekunden auf den nächsten Hintergrund-Poll zu warten.
+
+Version 2.13.4 bringt die Bildsprache der [Share-Karte](Usage-de#share-karte) auf den Stand des aktuellen App-Designs: ein dickerer Donut-Score-Ring, einzeln umrandete Statistik-Kacheln statt einer gerahmten Tabelle, sowie eine einheitliche Chip-/Badge-Form durchgängig — rein optisch, ohne Änderung an Chart-Daten oder Theme-Handling aus v2.13.3.
+
+Version 2.13.3 entfernt den überflüssigen mobilen Zurück-Pfeil in der Shot-Detailansicht (der Burger-Drawer erreicht dieselbe Shot-Liste bereits) und behebt zwei Fehler der [Share-Karte](Usage-de#share-karte): sie übernimmt jetzt das tatsächlich aktive Theme/die Akzentfarbe statt eines hartcodierten dunklen Amber-Schnappschusses, und Gewicht/Temperatur im Chart teilen sich jetzt eine Achsenskalierung — dieselbe, die auch das Live-Chart verwendet — statt zwei unabhängiger, optisch irreführender Skalen.
+
 Version 2.13.2 behebt zwei visuelle Fehler in der Shot-Detailansicht: die Aktions-Buttons im Header (CSV / .shot / Profil / Teilen) waren sichtbar nicht bündig ausgerichtet, weil der Dropdown-Wrapper des "Teilen"-Buttons sich nicht wie die einfachen Buttons exakt an dessen Box angeschmiegt hat, und das Diagramm schrumpfte auf kleinen Handys bisher auf eine feste, nicht adaptive Höhe statt mehr Platz zu bekommen — beide sind jetzt über alle Bildschirmgrößen hinweg korrekt dimensioniert.
 
 Version 2.13.1 korrigiert einen taggleichen Nachtrag zum v2.12.2-`beanId`-Fix unten: dieser Fix ließ den Bohnen-Verbrauchsabgleich die `beanId` eines Shots exklusiv vertrauen, sobald eine gesetzt war, ganz ohne Namens-Fallback — womit genau das Löschen-und-Neuimportieren-Szenario, für das die `beanId`-Zuordnung eingeführt wurde, beim nächsten Mal wieder gebrochen wäre. Die `beanId` wird jetzt nur noch exklusiv vertraut, wenn sie sich weiterhin auf eine tatsächlich existierende Bohne auflösen lässt; eine `beanId`, die auf eine echt gelöschte Bohne zeigt, fällt wie ursprünglich vorgesehen auf den Namensabgleich zurück.

@@ -48,6 +48,12 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 2.13.5 fixes the topbar's status dot and machine hostname staying stuck on the default machine after switching to another one on a multi-machine install — `/api/status` now accepts a `?machineId=` and the frontend refreshes it immediately on switch instead of waiting up to 30s for the next background poll.
+
+Version 2.13.4 brings the [share card](Usage#share-card)'s visual language in line with the app's current design: a thicker donut-style score ring, individually boxed stat tiles instead of a bordered table, and a consistent chip/badge shape throughout — purely visual, no change to the chart data or theme handling from v2.13.3.
+
+Version 2.13.3 removes the redundant mobile shot-detail back-arrow (the burger drawer already reaches the same shot list) and fixes two [share card](Usage#share-card) bugs: it now matches your actual active theme/accent instead of a hardcoded dark/amber snapshot, and its chart's weight/temperature lines now share one axis scale — the same one the live chart uses — instead of two independent, visually misleading scales.
+
 Version 2.13.2 fixes two shot-detail visual bugs: the header action buttons (CSV / .shot / Profil / Teilen) were visibly misaligned because the "Teilen" button's dropdown wrapper didn't hug its box the way the plain buttons did, and the chart used to shrink to a flat, un-adaptive height on small phones instead of getting more room — both are now sized correctly across screen sizes.
 
 Version 2.13.1 corrects a same-day follow-up to the v2.12.2 `beanId` fix below: the fix made bean-consumption matching trust a shot's `beanId` exclusively whenever one was set, with no name fallback — which would have broken the exact delete+reimport recovery scenario `beanId` matching was introduced for, the moment it happened again. `beanId` is now trusted exclusively only when it still resolves to a bean that actually exists; a `beanId` pointing at a genuinely deleted bean falls back to name matching as originally intended.

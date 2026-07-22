@@ -22,7 +22,7 @@ Jeder Shot kann ein Foto haben (z.B. von Tasse/Crema) — Upload über das Notiz
 
 ### Share-Karte
 
-Der **Teilen**-Button erzeugt eine Instagram-taugliche Share-Karte (Quadrat- oder Story-Format) mit Chart, Score und Bohnenname des Shots — im App-eigenen dunklen Amber-Theme gestaltet, mit eigener Achsenskalierung für Gewicht und Temperatur statt einer gemeinsamen 0–100-Achse. Hat der Shot ein Foto, wird es als kleiner runder Avatar neben dem Bohnennamen auf der Karte gezeigt.
+Der **Teilen**-Button erzeugt eine Instagram-taugliche Share-Karte (Quadrat- oder Story-Format) mit Chart, Score und Bohnenname des Shots. **Seit v2.13.3** übernimmt die Karte das tatsächlich aktive Theme und die Akzentfarbe statt eines hartcodierten dunklen Amber-Schnappschusses, und Gewicht und Temperatur im Chart teilen sich eine Achsenskalierung — dieselbe, die auch das Live-Chart verwendet — statt zwei unabhängiger, optisch irreführender Skalen. **Seit v2.13.4** entspricht die Bildsprache der Karte dem aktuellen App-Design: ein dickerer Donut-Score-Ring statt eines dünnen Kreis-Umrisses, einzeln umrandete Statistik-Kacheln statt einer gerahmten Tabelle, sowie eine einheitliche Chip-/Badge-Form durchgängig. Hat der Shot ein Foto, wird es als kleiner runder Avatar neben dem Bohnennamen auf der Karte gezeigt.
 
 ## Live-Modus
 

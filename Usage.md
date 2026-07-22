@@ -22,7 +22,7 @@ Each shot can have a photo attached (e.g. the cup/crema) — uploaded from the a
 
 ### Share card
 
-The **Teilen** (Share) button generates an Instagram-ready share card (Square or Story format) with the shot's chart, score and bean name — styled to match the app's own dark/amber theme, with weight and temperature each on their own axis scale so neither is squeezed onto a shared 0–100 axis. If the shot has a photo attached, it's shown as a small circular avatar next to the bean name on the card.
+The **Teilen** (Share) button generates an Instagram-ready share card (Square or Story format) with the shot's chart, score and bean name. **Since v2.13.3**, the card matches your actual active theme and accent color instead of a hardcoded dark/amber snapshot, and the chart's weight and temperature lines share one axis scale — the same one the live chart itself uses — instead of two independent, visually misleading scales. **Since v2.13.4**, the card's visual language matches the app's current design: a thicker donut-style score ring instead of a thin outlined circle, individually boxed stat tiles instead of a bordered table, and a consistent chip/badge shape throughout. If the shot has a photo attached, it's shown as a small circular avatar next to the bean name on the card.
 
 ## Live Mode
 
