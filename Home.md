@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 2.13.2 fixes two shot-detail visual bugs: the header action buttons (CSV / .shot / Profil / Teilen) were visibly misaligned because the "Teilen" button's dropdown wrapper didn't hug its box the way the plain buttons did, and the chart used to shrink to a flat, un-adaptive height on small phones instead of getting more room — both are now sized correctly across screen sizes.
+
 Version 2.13.1 corrects a same-day follow-up to the v2.12.2 `beanId` fix below: the fix made bean-consumption matching trust a shot's `beanId` exclusively whenever one was set, with no name fallback — which would have broken the exact delete+reimport recovery scenario `beanId` matching was introduced for, the moment it happened again. `beanId` is now trusted exclusively only when it still resolves to a bean that actually exists; a `beanId` pointing at a genuinely deleted bean falls back to name matching as originally intended.
 
 Version 2.13.0 adds a small hint to the shot detail's **verdict header**: since v2.12.0, a shot's temperature/ratio score can target the coffee bean's own brew recommendation from the Library instead of the generic band, but there was no way to tell from the header alone when that happened. A target-icon badge next to the verdict headline now shows (with a "Scored against this bean's own brew target" tooltip) whenever it did. See [Shot Score](Shot-Score).

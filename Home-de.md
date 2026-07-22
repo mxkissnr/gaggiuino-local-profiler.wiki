@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 2.13.2 behebt zwei visuelle Fehler in der Shot-Detailansicht: die Aktions-Buttons im Header (CSV / .shot / Profil / Teilen) waren sichtbar nicht bündig ausgerichtet, weil der Dropdown-Wrapper des "Teilen"-Buttons sich nicht wie die einfachen Buttons exakt an dessen Box angeschmiegt hat, und das Diagramm schrumpfte auf kleinen Handys bisher auf eine feste, nicht adaptive Höhe statt mehr Platz zu bekommen — beide sind jetzt über alle Bildschirmgrößen hinweg korrekt dimensioniert.
+
 Version 2.13.1 korrigiert einen taggleichen Nachtrag zum v2.12.2-`beanId`-Fix unten: dieser Fix ließ den Bohnen-Verbrauchsabgleich die `beanId` eines Shots exklusiv vertrauen, sobald eine gesetzt war, ganz ohne Namens-Fallback — womit genau das Löschen-und-Neuimportieren-Szenario, für das die `beanId`-Zuordnung eingeführt wurde, beim nächsten Mal wieder gebrochen wäre. Die `beanId` wird jetzt nur noch exklusiv vertraut, wenn sie sich weiterhin auf eine tatsächlich existierende Bohne auflösen lässt; eine `beanId`, die auf eine echt gelöschte Bohne zeigt, fällt wie ursprünglich vorgesehen auf den Namensabgleich zurück.
 
 Version 2.13.0 ergänzt den **Verdict-Header** der Shot-Detailansicht um einen kleinen Hinweis: seit v2.12.0 kann der Temperatur-/Ratio-Score eines Shots die eigene Zubereitungsempfehlung der Bohne aus der Bibliothek statt des generischen Bands als Ziel nehmen, aber im Header selbst war das bisher nicht erkennbar. Ein Zielsymbol-Badge neben der Verdict-Überschrift (Tooltip: „Gegen die eigene Zubereitungsempfehlung dieser Bohne bewertet") erscheint jetzt immer, wenn das der Fall war. Siehe [Shot-Score](Shot-Score-de).
