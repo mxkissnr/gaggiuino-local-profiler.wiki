@@ -6,6 +6,8 @@
 
 GLP can manage more than one machine from a single add-on instance — **Settings → Machines**. Each machine has a **type**: `gaggiuino` (full support, see below) or `gaggimate` (**experimental**, see below). The first machine (seeded from the add-on's legacy `machine_host` option) is always Gaggiuino and always the default machine — existing single-machine installs upgrade automatically, no manual steps.
 
+> **Since v2.14.0, documented explicitly:** `type` selects the **firmware adapter** GLP talks to, not the physical machine brand. There is no Gaggia-specific (or any other brand-specific) logic anywhere in GLP — any single-boiler machine running a Gaggiuino or GaggiMate controller board (Gaggia Classic, Rancilio Silvia, Lelit, and others) works identically once you pick the matching `type`.
+
 | | Gaggiuino | GaggiMate |
 |---|---|---|
 | Live status | ✅ | ✅ |

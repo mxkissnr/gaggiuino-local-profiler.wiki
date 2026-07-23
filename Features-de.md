@@ -66,10 +66,10 @@ Alternativer Chart-Tab: Druck (Y) vs. Pumpenfluss (X). Zeigt die Extraktionssign
 | Channeling erkannt | Puck-Vorbereitung prüfen |
 
 ## Röstdatum & Frische
-Tage seit Röstung als farbiger Badge. Grün = 7–21 Tage (optimales Fenster).
+Tage seit Röstung als farbiger Badge. Grün = 7–21 Tage (optimales Fenster). **Seit v2.14.0** pausiert die Tageszählung des Badges für die Zeit, die [eingefrorene Portionen](Coffee-Library-de) einer Packung eingefroren waren — siehe [Kaffee-Bibliothek](Coffee-Library-de).
 
 ## Shot-Suche
-Sidebar-Filter nach Profilname, Kaffee/Bohne oder Mühle — live beim Tippen.
+Sidebar-Filter nach Profilname, Kaffee/Bohne oder Mühle — live beim Tippen. **Seit v2.14.0** setzt ein Klick auf den Namen einer Bohne in der [Kaffee-Bibliothek](Coffee-Library-de) zusätzlich einen anklickbar entfernbaren Bohnenfilter in der Sidebar, kombiniert mit der Textsuche.
 
 ## Vollbild-Chart
 **⤢**-Button erweitert den Chart auf Vollbild, dreht automatisch auf Querformat auf Mobile.

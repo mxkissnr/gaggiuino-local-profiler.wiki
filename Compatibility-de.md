@@ -6,6 +6,8 @@
 
 GLP kann mehr als eine Maschine aus einer einzigen Add-on-Instanz verwalten — **Einstellungen → Maschinen**. Jede Maschine hat einen **Typ**: `gaggiuino` (vollständig unterstützt, siehe unten) oder `gaggimate` (**experimentell**, siehe unten). Die erste Maschine (aus der Alt-Option `machine_host` des Add-ons geseedet) ist immer Gaggiuino und immer die Standard-Maschine — bestehende Einzelmaschinen-Installationen aktualisieren sich automatisch, keine manuellen Schritte nötig.
 
+> **Seit v2.14.0 explizit dokumentiert:** Der `type` legt den **Firmware-Adapter** fest, mit dem GLP spricht — keine physische Markenangabe. Es gibt keinerlei Gaggia-spezifische (oder sonst markenspezifische) Logik im Code. Jede Einkreiser-Maschine mit einem Gaggiuino- oder GaggiMate-Board — Gaggia Classic, Rancilio Silvia, Lelit und andere — funktioniert identisch, sobald der passende `type` gewählt ist.
+
 | | Gaggiuino | GaggiMate |
 |---|---|---|
 | Live-Status | ✅ | ✅ |

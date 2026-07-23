@@ -67,10 +67,10 @@ Automatic advice based on shot duration and channeling detection.
 | Channeling detected | Check puck prep (distribution & tamping) |
 
 ## Roast Date & Freshness
-Days since roast shown as a colored badge next to the bean name. Green = 7–21 days (optimal window).
+Days since roast shown as a colored badge next to the bean name. Green = 7–21 days (optimal window). **Since v2.14.0**, if a bag has [frozen portions](Coffee-Library), the badge's day count pauses for the time those portions spend frozen — see [Coffee Library](Coffee-Library).
 
 ## Shot Search
-Filter the sidebar by profile name, coffee/bean or grinder — live as you type.
+Filter the sidebar by profile name, coffee/bean or grinder — live as you type. **Since v2.14.0**, clicking a bean's name in the [Coffee Library](Coffee-Library) sets an additional, clearable bean filter on the sidebar, ANDed with the text search.
 
 ## Fullscreen Chart
 **⤢** button expands the chart to fullscreen overlay. Auto-rotates to landscape on mobile.

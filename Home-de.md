@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 2.14.0 bringt zwei neue Funktionen in der [Kaffeebibliothek](Coffee-Library-de): Klick auf eine Bohne in der Seitenleiste filtert die Shot-Historie auf die Shots genau dieser Bohne (kombiniert mit der bestehenden Textsuche, mit anklickbarem Löschen-Symbol), und Tüten können jetzt einzelne Portionen einfrieren — datiert und gewogen, weiterhin im Bestand der Tüte mitgezählt, wobei die Frische-Uhr für die eingefrorene Zeit pausiert, bis eine Portion explizit aufgetaut wird. Außerdem stellt die Doku jetzt klar, dass der `type` einer Maschine (Gaggiuino/GaggiMate) den Firmware-Adapter auswählt, mit dem GLP spricht — nicht die physische Maschinenmarke, siehe [Kompatibilität](Compatibility-de).
+
 Version 2.13.5 behebt, dass der Status-Punkt und Hostname in der Kopfzeile bei Mehr-Maschinen-Installationen nach dem Wechsel auf eine andere Maschine weiterhin die Standardmaschine zeigten. `/api/status` akzeptiert jetzt ein `?machineId=`, und das Frontend aktualisiert den Status sofort nach dem Wechsel, statt bis zu 30 Sekunden auf den nächsten Hintergrund-Poll zu warten.
 
 Version 2.13.4 bringt die Bildsprache der [Share-Karte](Usage-de#share-karte) auf den Stand des aktuellen App-Designs: ein dickerer Donut-Score-Ring, einzeln umrandete Statistik-Kacheln statt einer gerahmten Tabelle, sowie eine einheitliche Chip-/Badge-Form durchgängig — rein optisch, ohne Änderung an Chart-Daten oder Theme-Handling aus v2.13.3.

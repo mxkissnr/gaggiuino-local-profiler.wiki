@@ -26,8 +26,11 @@ Store coffee beans with:
 - **Decaf** flag
 - **Robust consumption matching (v2.12.2)** — shots are matched to the bean they were brewed with via a stable internal `beanId`, not just the free-text coffee name, so consumption/stats keep tracking correctly even if you delete a bean and reimport it under the same name later. Existing shots are backfilled automatically; a shot whose original bean was genuinely deleted still falls back to name matching.
 - **Bag/batch tracking** — roast date + initial weight per bag; consumption is tracked per active bag and totalled across all bags. Each bag can also carry an optional **batch/lot number** ("Chargennummer") — roasters assign one per production run, and it can differ between bags of the same bean bought at different times, so it lives on the bag rather than the bean. Editable in the bean form (synced to the active bag, same as roast date/stock) and in the "+ New bag" form; shown in the bag history list. Manual entry only — no import source provides it.
+- **Frozen portion tracking (v2.14.0)** — freeze one or more dated, weighed portions out of the active bag (grams + a count), e.g. vacuum-sealed single doses. Freezing a portion doesn't touch the bag's stock — nothing is consumed — it only pauses the **roast freshness badge**'s clock for the time that portion spends frozen; thawing a portion explicitly (kept in the bag's history, not deleted) resumes its aging from that point on.
 
 Saved beans appear as autocomplete suggestions in the **Coffee / Bean** annotation field. Selecting a matching entry auto-fills the roast date if the field is empty.
+
+Clicking a bean's name on its card also filters the shot-history sidebar down to just that bean's shots (combined with the sidebar's own text search), with a clearable indicator above the list — an easy way to jump from the library straight into that bean's own shot history.
 
 Beans with at least one rated shot show a **star rating** on the card — purely computed as the average of that bean's shot ratings (joined by name, case-insensitive); there is no manual rating field.
 

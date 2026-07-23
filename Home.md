@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 2.14.0 adds two [Coffee Library](Coffee-Library) features: click a bean in the sidebar to filter the shot history down to that bean's own shots (combined with the existing text search, with a clearable indicator), and bags can now have individual portions frozen — dated and weighed, still counted toward the bag's stock, with the freshness clock pausing for the time a portion spends frozen until it's explicitly thawed. Also clarifies that a machine's `type` (Gaggiuino/GaggiMate) selects the firmware adapter GLP talks to, not the physical machine brand — see [Compatibility](Compatibility).
+
 Version 2.13.5 fixes the topbar's status dot and machine hostname staying stuck on the default machine after switching to another one on a multi-machine install — `/api/status` now accepts a `?machineId=` and the frontend refreshes it immediately on switch instead of waiting up to 30s for the next background poll.
 
 Version 2.13.4 brings the [share card](Usage#share-card)'s visual language in line with the app's current design: a thicker donut-style score ring, individually boxed stat tiles instead of a bordered table, and a consistent chip/badge shape throughout — purely visual, no change to the chart data or theme handling from v2.13.3.
