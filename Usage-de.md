@@ -54,6 +54,10 @@ Der Live-Modus fragt `/api/system/status` direkt ab — **nicht** über HA-Senso
 | Röstdatum | Automatisch aus Bibliothek; für Frische-Badge |
 | TDS % | Erforderlich für EY-Berechnung |
 
+### Eingefrorene Portion bei einem Shot
+
+Wenn die aktive Packung der ausgewählten Bohne zum Shot-Zeitpunkt aufgetaute eingefrorene Portionen hat (v2.17.0), erscheint eine Auswahlreihe: eine Pille pro eingefrorener Portion (Datum + verbleibende/gesamte Anzahl) plus eine explizite **„nicht eingefroren"**-Pille — „nicht eingefroren" steht dabei immer neben den eingefrorenen Chargen zur Auswahl, damit auch das eine bewusste Entscheidung ist statt nur das Fehlen einer Wahl. Speichern oder Ändern der Auswahl passt automatisch den Restbestand dieser Portion in der [Kaffeebibliothek](Coffee-Library-de) an (reduziert bei Auswahl, rückgängig gemacht bei Abwahl oder Wechsel zu einer anderen Portion/Bohne). Ein kleines ❄-Badge markiert den Shot in der Shot-Liste, sobald eine Portion gesetzt ist.
+
 ## Extraction Yield (EY)
 
 EY = (Bezugsgewicht × TDS %) / Dosis

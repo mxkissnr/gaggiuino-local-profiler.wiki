@@ -69,6 +69,10 @@ Enter per-shot data in the panel below the chart:
 
 Click **Save** to persist. Annotations are stored separately from shot data and survive sync operations.
 
+### Frozen portion on a shot
+
+When the selected bean's active bag has unthawed frozen portions available at the shot's own timestamp (v2.17.0), a pill row appears: one pill per frozen portion (date + remaining/total count) plus an explicit **"not frozen"** pill — "not frozen" is always offered alongside the frozen batches, so it's a deliberate choice rather than the absence of one. Saving or changing the pick automatically adjusts that portion's remaining count in the [Coffee Library](Coffee-Library) (decremented on pick, reversed on un-pick or when switching to a different portion/bean). A small ❄ badge marks the shot in the shot list once a portion is set.
+
 ## Extraction Yield (EY)
 
 EY = (Beverage Weight × TDS %) / Dose
