@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Was ist neu?
 
+Version 2.18.0 ergänzt Bohnen um ein optionales **Speciality/Normal-Kategorie**-Feld — ein rein manuelles Dropdown neben dem bestehenden Spezies-Feld (Standard: Normal, keine Auto-Klassifizierung), mit dem sich Alltags- und besondere/hochwertige Bohnen gruppieren lassen. Es wird über dieselbe API bereitgestellt, die die [Order Card](Exports-de) nutzt, sodass deren Bohnenauswahl ebenfalls nach Kategorie gruppieren kann — siehe [Kaffeebibliothek](Coffee-Library-de).
+
 Version 2.17.0 erlaubt es, im Annotationsbereich eines Shots explizit festzuhalten, aus welcher eingefrorenen Bohnen-Portion die Dosis stammt — eine Auswahlreihe erscheint, sobald die aktive Packung der ausgewählten Bohne aufgetaute eingefrorene Portionen hat, mit „nicht eingefroren" immer neben den Portionen zur Auswahl, damit die Entscheidung bewusst bleibt. Beim Speichern oder Ändern der Wahl wird der Restbestand der Portion in der Bibliothek automatisch angepasst (bei Wechsel oder Abwahl wieder rückgängig gemacht), und ein kleines ❄-Badge markiert den Shot in der Shot-Liste sobald gesetzt — siehe [Kaffeebibliothek](Coffee-Library-de) und [Nutzung](Usage-de).
 
 Version 2.15.1 behebt das **Röstfrische-Badge** der Bohnenkarte: es wurde um die *gesamte* eingefrorene Zeit einer Tüte reduziert — auch für Kaffee, der nie eingefroren war und normal weiter alterte (z. B. verstand das Einfrieren von 20g einer 500g-Tüte das Alter der übrigen 480g im Alltagsgebrauch falsch). Das Tüten-Badge zeigt jetzt immer die reine, unangepasste Frische; jede eingefrorene Portion führt ihr eigenes effektives Alter stattdessen in ihrem eigenen Tooltip — siehe [Kaffeebibliothek](Coffee-Library-de).

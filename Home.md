@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 2.18.0 adds an optional **speciality/normal category** field to beans — a manual-only dropdown next to the existing Species field (defaults to Normal, no auto-classification) that lets you group everyday vs. unusual/high-end beans. It's exposed on the API the [Order Card](Exports) uses, so its bean picker can group by category too — see [Coffee Library](Coffee-Library).
+
 Version 2.17.0 lets a shot's annotation panel explicitly record which frozen bean portion its dose came from — a pill row appears whenever the selected bean's active bag has unthawed frozen portions, offering "not frozen" alongside each portion so the choice is always deliberate. Saving or changing the pick automatically adjusts the portion's remaining count in the library (reversed if you switch or un-pick), and a small ❄ badge marks the shot in the shot list once it's set — see [Coffee Library](Coffee-Library) and [Usage](Usage).
 
 Version 2.15.1 fixes the bean card's **roast freshness badge**: it was being discounted by a bag's *total* frozen-portion time even for the coffee that was never frozen and kept aging normally (e.g. freezing 20g of a 500g bag understated the age of the other 480g still in daily use). The bag badge now always shows plain, unadjusted freshness; each frozen portion tracks its own effective age in its own tooltip instead — see [Coffee Library](Coffee-Library).
