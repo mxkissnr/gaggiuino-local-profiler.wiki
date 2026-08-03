@@ -16,6 +16,7 @@ GLP can manage more than one machine from a single add-on instance — **Setting
 | Profile create/edit | ✅ | ❌ (read-only in v2.0.0) |
 | Start/stop brew from GLP | ✅ (physical switch detection only — GLP never sends a start command) | ❌ (GaggiMate's own API has no brew start/stop at all, for any client) |
 | Verified against real hardware | ✅ | ❌ **not yet** — built from GaggiMate's published protocol spec only |
+| Settings/control API proxy (v2.24.0+, backend only, no GLP UI yet) | ✅ | ❌ (501) |
 
 *Shot history sync for non-default machines only actually worked starting in v2.2.0 — earlier v2.0.0/v2.1.0 installs could add and test-connect a second machine, but its shots were never actually pulled in.*
 
