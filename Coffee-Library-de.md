@@ -79,6 +79,14 @@ Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld u
 - **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen), mit Zoom/Pan-Zuschnitt vor dem Speichern (derselbe Zuschneide-Editor wie bei Shot-/Bohnenfotos); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder; ein Klick auf das Thumbnail öffnet es als Vollbild-Lightbox wie bei Shot-/Bohnenfotos (seit v2.9.0)
 - **Mahlscheiben-Verschleiß** — eine Zeile „🔩 N Shots · X g seit letztem Mahlscheiben-Wechsel", getrennt vom kalender-/shot-basierten Reinigungsplan unter [Wartung](Features-de#wartungs-tracker) erfasst, da Mahlscheiben durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Mahlscheiben erneuert"-Button setzt den Zähler zurück.
 
+## Siebe & Puck Screens
+
+Zwei weitere Bibliotheks-Tabs katalogisieren deinen Sieb- und Puck-Screen-Bestand nach demselben Liste-plus-Bearbeiten/Löschen-plus-Foto-Muster wie Mühlen:
+- **Siebe** — ein **Wandtyp** (Solid / Precision / Dual-wall) und eine **Form** (Rund / D-Form), beides feste Dropdowns, plus ein direkt hochgeladenes Foto (derselbe Zuschneide-Editor und dieselbe Lightbox wie bei Bohnen-/Mühlenfotos).
+- **Puck Screens** — eine **Dicke** (festes Dropdown), plus ein direkt hochgeladenes Foto.
+
+Beide lassen sich im Shot-Annotationsbereich direkt neben der Bohnenauswahl mit einem Shot verknüpfen — nach demselben ID-basierten Prinzip wie bei Bohnen, sodass das Umbenennen eines Siebs oder Puck Screens auch jeden verknüpften Shot aktualisiert. Einmal verknüpft, erscheint das Sieb/der Puck Screen auf dem Rezept-Chip des Shots, im CSV-Export und im `.shot`-Label-Export.
+
 ## Maschinenprofil-Editor
 
 Ein **Profile**-Tab listet die auf der Maschine gespeicherten Brühprofile mit Bearbeiten/Löschen. Bei einer Multi-Machine-Installation (ab v2.2.0) zeigt dieser Tab die **Profile der aktiven Maschine** aus der Kopfzeile und wechselt sofort beim Maschinenwechsel — frühere Versionen zeigten unabhängig vom Maschinen-Schalter immer die Profile der Standardmaschine. Ein voller visueller Phasen-Editor lässt dich Name, Wassertemperatur, Rezept (Dosis/Ausbeute/Ratio) und Phasen — jede mit Typ (Flow/Druck/Manuell), Ziel-Kurve, Restriktion und Stop-Bedingungen — mit Live-Vorschau-Chart bearbeiten und direkt über die WebSocket-API der Maschine senden (die Maschine hat keinen REST-Endpunkt zum Schreiben von Profilen). Ein „🎛 Profil erstellen"-Button auf einer Bohnenkarte befüllt einen Vorschlag anhand der Decaf-/Verarbeitungs-/Röst-Eigenschaften dieser Bohne vor — dabei wird eine bewährte 4-Phasen-Struktur (adaptive Preinfusion → Bloom → Druckrampe → abfallendes Flow-Finish) wiederverwendet statt für jede Bohne eine neue zu erfinden.
@@ -111,3 +119,7 @@ Die Bibliothek wird in der SQLite-Datenbank gespeichert (`/data/glp.db`, Tabelle
 | Mühlen-Mahlwerk-Typ | 200 Zeichen |
 | Mühlen-Kaufdatum | 10 Zeichen |
 | Mühlenbild | 1,5 MB, nur JPEG/PNG/WebP/GIF, direkter Upload vom eigenen Gerät |
+| Sieb-Wandtyp, -Form | festes Dropdown |
+| Siebbild | 1,5 MB, nur JPEG/PNG/WebP/GIF, direkter Upload vom eigenen Gerät |
+| Puck-Screen-Dicke | festes Dropdown |
+| Puck-Screen-Bild | 1,5 MB, nur JPEG/PNG/WebP/GIF, direkter Upload vom eigenen Gerät |

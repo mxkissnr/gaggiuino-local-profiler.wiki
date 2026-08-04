@@ -79,6 +79,14 @@ Store grinder names for quick selection in the **Grinder** annotation field and 
 - **Photo** — direct upload from your device (there's no URL import for grinders like beans have), with a zoom/pan crop step before the photo is saved (same crop editor as shot/bean photos); validated against the same content-type whitelist and size cap as bean images; click the thumbnail to open it fullscreen in the same lightbox used for shot/bean photos (since v2.9.0)
 - **Burr wear** — a "🔩 N shots · X g since last burr swap" line, tracked independently from the calendar/shot-count-based cleaning schedule in [Maintenance](Features#maintenance-tracker) since burrs dull with cumulative throughput, not time. A "Burrs replaced" button resets the counter.
 
+## Baskets & Puck Screens
+
+Two further Library tabs catalogue your basket and puck-screen inventory, laid out the same list-plus-edit/delete-plus-photo way Grinders are:
+- **Baskets** — a **wall type** (Solid / Precision / Dual-wall) and a **shape** (Round / D-shape), both constrained dropdowns, plus a directly-uploaded photo (same crop editor and lightbox as bean/grinder photos).
+- **Puck Screens** — a **thickness** (constrained dropdown), plus a directly-uploaded photo.
+
+Either can be linked to a shot from the shot annotation panel, right next to the bean picker — the same ID-based linkage beans already use, so renaming a basket or puck screen later updates every shot that references it. Once linked, the basket/puck-screen shows up on the shot's recipe card chip, in CSV export and in `.shot` label export.
+
 ## Machine profile editor
 
 A **Profiles** tab lists the brew profiles stored on the machine, with edit/delete. On a multi-machine install (v2.2.0+), this tab shows the **active topbar machine's own profiles** and switches immediately when you change machines — earlier versions always showed the default machine's profiles regardless of the switcher. A full visual phase editor lets you build a profile's name, water temperature, recipe (dose/yield/ratio) and phases — each with a type (Flow/Pressure/Manual), target curve, restriction and stop conditions — with a live preview chart, then send it directly to the machine over its WebSocket API (the machine has no REST endpoint for writing profiles). A "🎛 Create profile" button on a bean card pre-fills a suggestion derived from that bean's decaf/process/roast attributes, reusing one proven 4-phase structure (adaptive preinfusion → bloom → pressure ramp → declining-flow finish) rather than inventing a new one per bean.
@@ -111,3 +119,7 @@ The library is stored in the SQLite database (`/data/glp.db`, `library` table) a
 | Grinder burr type | 200 characters |
 | Grinder purchase date | 10 characters |
 | Grinder image | 1.5 MB, JPEG/PNG/WebP/GIF only, direct upload from your device |
+| Basket wall type, shape | constrained dropdown |
+| Basket image | 1.5 MB, JPEG/PNG/WebP/GIF only, direct upload from your device |
+| Puck screen thickness | constrained dropdown |
+| Puck screen image | 1.5 MB, JPEG/PNG/WebP/GIF only, direct upload from your device |
