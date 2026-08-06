@@ -133,5 +133,8 @@ Five accent color schemes (Amber, Ocean, Aurora, Ember, Forest) plus a light/dar
 ## Delete / Trash
 Trash button (🗑) in the sidebar moves shots to a collapsible **Papierkorb** section. Trashed shots are auto-deleted after 30 days. Restore (↩) or permanently delete (✕) any time. Deleted shots are added to a blocklist so they are never re-synced from the machine.
 
+## Backup & Restore (v2.30.0)
+⚙ Settings → Backup & Restore opens a modal for a full-database backup, downloaded as a real `.zip` (an inspectable `backup.json` plus one file per photo) rather than one giant embedded-base64 JSON blob. Six independently selectable sections — Shots & library, Maintenance, Orders, Machines, Settings, and an opt-in encrypted API-token/MQTT-login section (AES-256-GCM, passphrase-protected, never stored) — cover both export and restore, so a scoped restore only touches what you picked and leaves the rest of the database untouched. A dry-run preview runs every validation step a real restore would, without writing anything, and reports what would actually change before you confirm. Restore also still accepts backups from before this format existed.
+
 ## Data Persistence
 Shots and annotations survive add-on updates and container restarts — all data lives in `/data/` (HA persistent storage).

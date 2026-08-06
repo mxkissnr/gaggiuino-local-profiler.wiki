@@ -131,3 +131,9 @@ Fünf Akzentfarben (Amber, Ocean, Aurora, Ember, Forest) plus Hell/Dunkel-Umscha
 
 ## Löschen / Papierkorb
 Trash-Button verschiebt Shots in den Papierkorb (30 Tage TTL). Wiederherstellen oder endgültig löschen jederzeit möglich. Gelöschte Shots werden nie erneut synchronisiert.
+
+## Backup & Wiederherstellung (ab v2.30.0)
+⚙ Einstellungen → Backup & Wiederherstellung öffnet ein Modal für ein komplettes Datenbank-Backup, das als echte `.zip`-Datei heruntergeladen wird (eine einsehbare `backup.json` plus eine Datei pro Foto) statt eines einzigen JSON-Blobs mit eingebetteten Base64-Fotos. Sechs unabhängig wählbare Bereiche — Shots & Bibliothek, Wartung, Bestellungen, Maschinen, Einstellungen sowie ein optionaler verschlüsselter API-Token/MQTT-Login-Bereich (AES-256-GCM, passphrasengeschützt, wird nirgends gespeichert) — gelten für Export und Wiederherstellung gleichermaßen, sodass eine gezielte Wiederherstellung nur die gewählten Bereiche anfasst und den Rest der Datenbank unangetastet lässt. Eine Trockenlauf-Vorschau durchläuft alle Validierungsschritte einer echten Wiederherstellung, ohne etwas zu schreiben, und zeigt vorab, was sich tatsächlich ändern würde. Ältere Backups von vor diesem Format lassen sich weiterhin wiederherstellen.
+
+## Datenpersistenz
+Shots und Annotationen überstehen Add-on-Updates und Container-Neustarts — alle Daten liegen in `/data/` (persistenter HA-Speicher).
