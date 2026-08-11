@@ -24,25 +24,30 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 | Option | Beschreibung | Standard |
 |---|---|---|
-| `machine_url` | API-URL des Gaggiuino-Controllers | `http://gaggia.intern/api/shots` |
 | `sync_interval` | Automatischer Sync-Intervall in Minuten (1–60) | `5` |
-| `switch_entity` | HA-Switch-Entität zum Ein-/Ausschalten der Maschine | *(leer)* |
+| `preheat_time` | Aufheizzeit in Minuten für den Vorheiz-Timer | `20` |
+| `enable_orders` | Bestellverwaltungs-Tab aktivieren | `false` |
+| `debug_logging` | Ausführliches Diagnose-Logging | `false` |
 
 ### Beispiel
 
 ```yaml
-machine_url: "http://192.168.1.42/api/shots"
 sync_interval: 5
-switch_entity: "switch.espresso_steckdose"
+preheat_time: 20
+enable_orders: false
 ```
+
+### ⚠ Konfigurationsänderung (ab v2.32.0) — `machine_host` / `switch_entity` entfernt
+
+Der Konfiguration-Tab des Add-ons enthielt früher auch `machine_host` (die Controller-URL der Standardmaschine) und `switch_entity` (deren HA-Schalter). **Beide Felder sind ab v2.32.0 aus dem Konfiguration-Tab verschwunden.** Bei einem Update von einer älteren Version wird dein bestehender Wert automatisch übernommen — keine Aktion nötig, kein Datenverlust. Wenn du (oder eine Automation/ein Skript) diese Felder bisher direkt über den Konfiguration-Tab des Add-ons verwaltet hast, hat das ab jetzt keine Wirkung mehr: Host und Schalter-Entität der Standardmaschine werden jetzt vollständig unter **Einstellungen → Maschinen** in der App konfiguriert, genau wie bei jeder zusätzlichen Maschine schon bisher. Ein einmaliger In-App-Hinweis verweist bestehende Installationen mit einem noch nicht bestätigten Altwert auf Einstellungen → Maschinen.
 
 ### Multi-Machine (ab v2.0.0)
 
-Diese Add-on-Optionen konfigurieren nur die **erste/Standard-Maschine** (wird beim Update automatisch geseedet — keine manuellen Schritte nötig). Weitere Maschinen (Gaggiuino oder der experimentelle GaggiMate-Adapter) fügst du über **Einstellungen → Maschinen** in der App selbst hinzu, nicht über den Konfiguration-Tab des Add-ons. Siehe [Features](Features-de#multi-machine-ab-v200) und [Kompatibilität](Compatibility-de#multi-machine-ab-v200).
+Jede Maschine — auch die Standardmaschine — wird über **Einstellungen → Maschinen** in der App selbst hinzugefügt und konfiguriert, nicht über den Konfiguration-Tab des Add-ons. Siehe [Features](Features-de#multi-machine-ab-v200) und [Kompatibilität](Compatibility-de#multi-machine-ab-v200).
 
 ## Steckdosen-Steuerung (optional)
 
-Wenn `switch_entity` konfiguriert ist, erscheint ein **⏻ Schalter-Button** in der Sidebar-Fußzeile:
+Wenn für eine Maschine unter **Einstellungen → Maschinen** eine Schalter-Entität konfiguriert ist, erscheint ein **⏻ Schalter-Button** in der Sidebar-Fußzeile:
 
 - **Grün** → Maschine ist eingeschaltet
 - **Grau** → Maschine ist ausgeschaltet

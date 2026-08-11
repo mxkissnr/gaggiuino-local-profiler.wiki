@@ -24,25 +24,30 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 | Option | Description | Default |
 |---|---|---|
-| `machine_url` | API URL of the Gaggiuino controller | `http://gaggia.intern/api/shots` |
 | `sync_interval` | Auto-sync interval in minutes (1–60) | `5` |
-| `switch_entity` | HA switch entity to power the machine on/off | *(empty)* |
+| `preheat_time` | Warmup time in minutes for the preheat timer | `20` |
+| `enable_orders` | Enable the Order Management tab | `false` |
+| `debug_logging` | Verbose diagnostic logging | `false` |
 
 ### Example
 
 ```yaml
-machine_url: "http://192.168.1.42/api/shots"
 sync_interval: 5
-switch_entity: "switch.espresso_plug"
+preheat_time: 20
+enable_orders: false
 ```
+
+### ⚠ Configuration change (since v2.32.0) — `machine_host` / `switch_entity` removed
+
+The add-on's Configuration page used to also carry `machine_host` (the default machine's controller URL) and `switch_entity` (its HA power switch). **Both fields are gone from the Configuration tab as of v2.32.0.** If you're upgrading from an older version, your existing values carry over automatically — no action needed, no data loss. But if you (or an automation/script) used to manage those fields directly via Home Assistant's add-on Configuration tab, that no longer has any effect: the default machine's host and switch entity are now configured entirely under **Settings → Machines** inside the app, exactly like every additional machine already was. A one-time in-app banner points existing installs at Settings → Machines if there's an unconfirmed legacy value.
 
 ### Multi-machine (v2.0.0+)
 
-These add-on options only configure the **first/default machine** (seeded automatically on upgrade — no manual steps needed). To add further machines (Gaggiuino or the experimental GaggiMate adapter), use **Settings → Machines** inside the app itself, not the add-on's own Configuration tab. See [Features](Features#multi-machine-v200) and [Compatibility](Compatibility#multi-machine-v200).
+Every machine — including the default one — is added and configured from **Settings → Machines** inside the app itself, not the add-on's own Configuration tab. See [Features](Features#multi-machine-v200) and [Compatibility](Compatibility#multi-machine-v200).
 
 ## Smart Plug (optional)
 
-When `switch_entity` is configured, a **⏻ power button** appears in the sidebar footer:
+When a switch entity is configured for a machine under **Settings → Machines**, a **⏻ power button** appears in the sidebar footer:
 
 - **Green** → machine is on
 - **Grey** → machine is off
