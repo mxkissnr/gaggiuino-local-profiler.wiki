@@ -25,6 +25,8 @@ Das GLP-Ökosystem (GLP = Gaggiuino Local Profiler) besteht aus vier unabhängig
       │  │ X-GLP-Token):           │  │ (glp_url gesetzt):
       │  │ /api/status, /shots.json│  │ Order Card → Port 8099
       │  │ /api/preheat, /orders/* │  │ direkt, X-GLP-Token-Header
+      │  │ + Push (v1.30.0):       │  │
+      │  │ GET /api/events (SSE)   │  │
       ▼  │                         ▼  │
 ┌─────────────────────────┐   ┌──────────────────────────┐
 │  GLP HA-Integration     │   │      GLP Order Card      │
@@ -58,7 +60,7 @@ Das zentrale Stück. Es synchronisiert den Shot-Verlauf von der Gaggiuino-Maschi
 - Eine **Web-Oberfläche** über HA Ingress (das ☕-Panel in der HA-Seitenleiste) — durch HA authentifiziert
 - Eine **REST-API** auf Port 8099, die von der Integration und beiden Karten genutzt wird, einschließlich der Bestell-Warteschlange für die Order Card
 
-Das Add-on fragt außerdem den Live-Status der Maschine während eines Bezugs sekündlich ab, sammelt Datenpunkte und speichert den Shot automatisch sobald der Bezug endet.
+Das Add-on fragt außerdem den Live-Status der Maschine während eines Bezugs sekündlich ab, sammelt Datenpunkte und speichert den Shot automatisch sobald der Bezug endet — dieses sekündliche REST-Polling steuert die Bezugserkennung und Shot-Aufzeichnung; die WebSocket-/MQTT-Live-Transporte (siehe [Live-Daten](#live-daten-websocket-sse-und-mqtt) unten) liefern nur aktuellere Momentaufnahmen für die Live-Anzeige obendrauf. Es verwaltet außerdem alle zusätzlich konfigurierten Maschinen (siehe [Multi-Machine](#multi-machine) unten).
 
 ## GLP HA-Integration
 
@@ -80,6 +82,8 @@ Fragt das Add-on alle 60 Sekunden ab (konfigurierbar) und stellt alle GLP-Daten 
 
 Löst nach jedem Shot ein `gaggiuino_profiler_shot_completed`-Event aus — ideal für Automationen.
 
+Seit v1.30.0 wird der `Brewing`-Binärsensor primär über den SSE-Push des Add-ons gespeist statt über das bisherige 2-Sekunden-REST-Polling — siehe [Live-Daten](#live-daten-websocket-sse-und-mqtt) unten.
+
 Die Integration betreibt außerdem einen REST-Proxy (`/api/glp/orders/*`, `/api/glp/shots/*`, `/api/glp/library/beans-info`), den die Lovelace-Karte für ihre Bestell-/Bohnendaten immer nutzt und den die Order Card im Zero-Config-Modus (siehe unten) statt eines direkten Add-on-Zugriffs verwendet. Jeder proxied Unterpfad wird pro HTTP-Methode gegen eine feste Allowlist geprüft, die aus den tatsächlichen Aufrufstellen beider Karten abgeleitet ist; Anfragen außerhalb davon werden mit 400 abgelehnt, bevor sie das Add-on erreichen (Path-Traversal-Fix, #65, ausgeliefert in v1.22.2).
 
 ## GLP Order Card
@@ -96,6 +100,24 @@ Eine Custom-Lovelace-Karte zum Bestellen gegen die vom Add-on verwaltete Wartesc
 **Repo:** [mxkissnr/glp-lovelace-card](https://github.com/mxkissnr/glp-lovelace-card) · Installation via HACS
 
 Eine Custom-Lovelace-Karte mit Maschinenstatus, letztem Shot, Aufwärm-Fortschritt und Power-Button. Sie ruft die REST-API des Add-ons nie direkt auf — Maschinenstatus, Shot-Daten und Aufwärm-Fortschritt kommen vollständig aus den HA-Sensoren der Integration (sie liest `switch_entity` aus dem `machine_status`-Sensor-Attribut). Für ihren Bestell-Tab und Bohnen-Infos nutzt sie den `/api/glp/*`-Proxy der HA-Integration über `hass.fetchWithAuth`, genau wie die Order Card im Zero-Config-Modus. Die Option `glp_url`, falls gesetzt, dient nur zur Anzeige eines „GLP öffnen ↗"-Links — sie ändert nichts daran, wie die Karte Daten abruft.
+
+## Multi-Machine
+
+Seit v2.0.0 (#317) kann eine einzelne Add-on-Instanz mehr als eine physische Maschine verwalten. **Settings → Machines** wird von einer SQLite-Tabelle `machines` (`lib/machines/registry.js`) gespeist — id, Anzeigename, `type` (`gaggiuino` oder `gaggimate`), Host, Switch-Entity, Theme. Die erste Maschine wird beim ersten Start automatisch aus den alten `machine_host`/`switch_entity`-Optionen des Add-ons übernommen, sodass bestehende Single-Machine-Installationen ohne manuelle Schritte hochgestuft werden.
+
+Jeder Maschinentyp hat einen eigenen Adapter unter `lib/machines/` (`gaggiuino/adapter.js`, `gaggimate/adapter.js`) hinter einer gemeinsamen asynchronen Schnittstelle (`getStatus`, `getShot`, `listProfiles`, `capabilities`, …, dokumentiert in `adapter-base.js`); der `getAdapter(machine)` in `lib/machines/index.js` verzweigt anhand von `machine.type`. Gaggiuino wird vollständig unterstützt; GaggiMate ist ein von Grund auf neu geschriebener Client gegen GaggiMates eigenes veröffentlichtes WebSocket-/Dateiformat-Protokoll, als **experimentell** markiert (nur lesender Profil-Editor, kein Bezugsstart, noch nicht gegen echte Hardware verifiziert) — siehe [Compatibility](Compatibility-de) für den vollständigen Vergleich.
+
+Shots einer Nicht-Standard-Maschine bekommen eine synthetische id (`machineId × 10.000.000 + nativeId`), damit ids nie mit der unveränderten nativen Nummerierung der Standardmaschine kollidieren, ohne dass ein Schema-Umbau nötig wäre. Der Live-/Aufwärm-Laufzeitstatus pro Maschine lebt in einer eigenen `MachineRuntimeState`-Instanz (`lib/machine-runtime-state.js`), nach Maschinen-id geschlüsselt — eine feste Regel in der `CLAUDE.md` dieses Repos, nachdem dieselbe Fehlerklasse ("gemeinsamer Skalar statt Map pro Maschine") dreimal ausgeliefert wurde (Sync-Progress-Toasts, Live-Shot-Zähler). Der Shot-Sync läuft für jede registrierte Maschine; Shots/Analytics/Orders sind über einen Topbar-Switcher maschinenbezogen. Live-Telemetrie (der unten beschriebene WebSocket-/MQTT-Push sowie das Aufwärm-Tracking) bleibt **auf die Standardmaschine beschränkt** — eine dokumentierte Einschränkung, kein Bug.
+
+Auf Seiten der Integration stellt `coordinator.py` die Registry selbst als `machines`-Attribut am `machine_status`-Sensor bereit (spiegelt das eigene `machines`-Array des Add-ons in `GET /api/status`, #47) — genau daraus lesen die Maschinen-Switcher der Lovelace- und Order-Card.
+
+## Live-Daten: WebSocket, SSE und MQTT
+
+Das Overview-Diagramm oben zeigt das REST-/Polling-Rückgrat, mit dem das Ökosystem begann; drei push-basierte Pfade liegen daneben.
+
+**Add-on → Maschine.** Das Add-on öffnet pro Maschine eine dauerhafte WebSocket-Session (`lib/gaggiuino-live-client.js`), um die unaufgefordert gesendeten `sensor_snap`/`sys_state`-Protobuf-Pushes der Gaggiuino zu empfangen, dekodiert sie und cached die aktuellsten Werte (verbindet bei Abbruch alle 3 s neu; ein gecachter Wert, der älter als 15 s ist, gilt als nicht verfügbar statt veraltet-aber-ausgeliefert). Seit v2.27.0 ist **MQTT eine Opt-in-Alternative** (`lib/gaggiuino-mqtt-client.js`, #598): Statt eines WebSockets abonniert das Add-on die Topics, die der eingebaute MQTT-Client der Gaggiuino ohnehin veröffentlicht (`<prefix>/sensors`, `<prefix>/system`, …), und normalisiert die Payload auf dieselbe Feldform, die der WebSocket-Pfad liefert, sodass nichts Nachgelagertes (`deriveMachineState()` in `lib/machine-state.js`) wissen muss, welcher Transport gerade aktiv ist — `lib/live-transport.js` ist die Weiche dafür. Broker-Verbindungsdaten werden über den Supervisor-Endpunkt `/services/mqtt` automatisch erkannt (`lib/mqtt-discovery.js`, benötigt `services: [mqtt:want]` in `config.yaml`) oder manuell als Fallback eingegeben. WebSocket bleibt der Standard-Transport; MQTT gilt ausschließlich für die **Standardmaschine** — zusätzliche Maschinen in einem Multi-Machine-Setup behalten immer ihre eigene WebSocket-Session, da ein Broker/Topic-Prefix auf genau eine physische Einheit bezogen ist.
+
+**Add-on → Browser und Integration.** Ein einzelner, gebündelter SSE-Endpunkt, `GET /api/events` (`routes/sse.js`, gespeist vom Event-Bus aus `lib/events.js`), pusht vier Event-Typen — `sync-progress`, `sync-complete`, `live-snapshot`, `preheat-update` — über eine Verbindung. Seit v2.32.0 nutzt das eigene Frontend des Add-ons (`public-src/sse.js`) ihn für das Telemetrie-Chart im Live-Tab, das Aufwärm-/Ready-Badge und den Shot-Zähler der Sidebar, mit Fallback auf Polling für die Sitzung, falls die Verbindung nicht aufgebaut werden kann. Seit v1.30.0 konsumiert der **`GlpLiveCoordinator` der HA-Integration** (`live_coordinator.py`) denselben Stream, statt nur alle 2 s `GET /api/live/data` abzufragen: `async_sse_loop()` läuft als Background-Task für die Lebensdauer des Config Entry und ruft bei jedem `live-snapshot`-Event direkt `async_set_updated_data()` auf, mit Reconnect bei jedem Abbruch über gedeckelten exponentiellen Backoff (1 s, verdoppelnd, gedeckelt bei 30 s). Das 2-Sekunden-REST-Polling bleibt als Fallback-Sicherheitsnetz erhalten — ein No-op solange der Stream gesund wirkt, es fragt erst wieder aktiv ab, sobald 5 s lang kein SSE-Event mehr eingetroffen ist. Die beiden anderen Coordinators, `GlpDataCoordinator` (60 s) und `GlpMachineCoordinator` (5 s), sind davon unberührt und bleiben beim REST-Polling — die vollständige Drei-Coordinator-Tabelle steht in der `CLAUDE.md` des Integration-Repos.
 
 ## API-Token
 
