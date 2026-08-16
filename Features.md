@@ -44,6 +44,9 @@ Sunburst chart of the coffee flavor hierarchy (structure and colors after the re
 ## Interactive World Map
 Zoomable/pannable choropleth of your bean origin countries with a point per bean at its geocoded growing region. See [Analytics](Analytics#coffee-world-map).
 
+## Achievements (v2.34.0)
+A **stamp card** view: 54 badges across 7 categories (basics, craft, beans, endurance, care, house and a secret category), unlocked automatically as you brew — event-driven, plus a one-time retroactive pass over your existing history the first time you open the view. Every field is pre-printed identically; only the stamp — a rough ink mark, fixed-angle per badge — tells earned from unearned apart. Secret badges show only "?" until unlocked, and their name/description never reach the browser before that. A fully-unlocked category gets a diagonal, dated "Full" overprint. No level, rank or point score. Per-install, not per-machine — multi-machine setups share one collection.
+
 ## Shot Score
 Automatic 0–100 score based on extraction pressure, temperature stability, duration, dose-to-yield ratio and channeling — since v2.12.0, temperature and ratio target the coffee bean's own brew recommendation from the Library when set, instead of only a generic band; since v2.13.0, a target-icon badge next to the verdict headline shows whenever that happened for the shot being viewed. Shown as a colored pill in the sidebar and, since v2.4.0, as a score ring in the shot detail's **verdict header** — a plain-language dial-in headline and subline replacing the old green dial-in banner and separate score badge. Below the header, metrics are grouped into a **Recipe** zone (dose→yield, ratio+EY, duration+phases, bean & grinder) above the chart and a **Process** zone (pressure/flow/temperature) below it; there's no shot-to-shot delta view yet — that's a planned follow-up. See [Shot Score](Shot-Score).
 
@@ -138,6 +141,9 @@ Trash button (🗑) in the sidebar moves shots to a collapsible **Papierkorb** s
 
 ## Backup & Restore (v2.30.0)
 ⚙ Settings → Backup & Restore opens a modal for a full-database backup, downloaded as a real `.zip` (an inspectable `backup.json` plus one file per photo) rather than one giant embedded-base64 JSON blob. Six independently selectable sections — Shots & library, Maintenance, Orders, Machines, Settings, and an opt-in encrypted API-token/MQTT-login section (AES-256-GCM, passphrase-protected, never stored) — cover both export and restore, so a scoped restore only touches what you picked and leaves the rest of the database untouched. A dry-run preview runs every validation step a real restore would, without writing anything, and reports what would actually change before you confirm. Restore also still accepts backups from before this format existed.
+
+## Standalone Docker Install (v2.33.0)
+GLP can run without a Home Assistant Supervisor — HA Container, HA Core, Unraid, TrueNAS SCALE, or any plain Docker host. A ready-made `docker-compose.standalone.yml` ships in the repo, with env-var fallbacks (`GLP_SYNC_INTERVAL`, `GLP_PREHEAT_TIME`, `GLP_ENABLE_ORDERS`, `GLP_DEBUG_LOGGING`) for the settings normally read from Supervisor add-on options, plus an optional HA long-lived-token integration (`GLP_HA_URL`/`GLP_HA_TOKEN`) that restores auto-sync, switch-entity power control and push notifications outside of Supervisor. See the [README](https://github.com/mxkissnr/gaggiuino-local-profiler#-standalone-docker-install-unraid-truenas-ha-container-) for the full compose file and setup steps.
 
 ## Data Persistence
 Shots and annotations survive add-on updates and container restarts — all data lives in `/data/` (HA persistent storage).
