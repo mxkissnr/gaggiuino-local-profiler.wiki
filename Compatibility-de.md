@@ -13,7 +13,7 @@ GLP kann mehr als eine Maschine aus einer einzigen Add-on-Instanz verwalten — 
 | Live-Status | ✅ | ✅ |
 | Shot-Historie-Sync | ✅ | ✅ |
 | Profil lesen | ✅ | ✅ |
-| Profil erstellen/bearbeiten | ✅ | ❌ (in v2.0.0 nur lesbar) |
+| Profil erstellen/bearbeiten | ✅ | ✅ (seit v3.0.0 — Standard- + Pro-Profile, direkt an die Maschine gespeichert) |
 | Brühen aus GLP starten/stoppen | ✅ (nur Erkennung über physischen Schalter — GLP sendet nie selbst einen Startbefehl) | ❌ (GaggiMates eigene API hat für keinen Client einen Start/Stop-Befehl) |
 | Gegen echte Hardware verifiziert | ✅ | ❌ **noch nicht** — nur anhand von GaggiMates veröffentlichter Protokollbeschreibung gebaut |
 | Settings-/Steuerungs-API-Proxy (ab v2.24.0, nur Backend, noch ohne GLP-UI) | ✅ | ❌ (501) |

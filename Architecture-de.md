@@ -16,7 +16,7 @@ Das GLP-Ökosystem (GLP = Gaggiuino Local Profiler) besteht aus vier unabhängig
          ▼
   ┌────────────────────────────────────┐
   │            GLP Add-on              │  ← HA-Add-on (dieses Repo)
-  │     Node.js-Server, Port 8099      │  ◄─ HA Ingress (Browser,
+  │       Go-Server, Port 8099        │  ◄─ HA Ingress (Browser,
   │     speichert Shots + Bestellungen │     authentifiziert) — die eigene
   │     REST-API + Web-Oberfläche      │     Web-Oberfläche des Add-ons,
   └───┬────────────────────────────┬───┘     unabhängig von den Karten
@@ -55,7 +55,7 @@ Das GLP-Ökosystem (GLP = Gaggiuino Local Profiler) besteht aus vier unabhängig
 
 **Repo:** [mxkissnr/gaggiuino-local-profiler](https://github.com/mxkissnr/gaggiuino-local-profiler)
 
-Das zentrale Stück. Es synchronisiert den Shot-Verlauf von der Gaggiuino-Maschine, speichert ihn lokal und stellt Folgendes bereit:
+Das zentrale Stück. Seit v3.0.0 läuft das Add-on mit einem **Go-Backend** (die abgelöste Node.js/Express-Implementierung wurde aus dem Repository entfernt, archiviert unter Tag `archive/node-backend-final`); Verhalten und die SQLite-Datenbank auf der Platte bleiben unverändert. Es synchronisiert den Shot-Verlauf von der Gaggiuino-Maschine, speichert ihn lokal und stellt Folgendes bereit:
 
 - Eine **Web-Oberfläche** über HA Ingress (das ☕-Panel in der HA-Seitenleiste) — durch HA authentifiziert
 - Eine **REST-API** auf Port 8099, die von der Integration und beiden Karten genutzt wird, einschließlich der Bestell-Warteschlange für die Order Card
