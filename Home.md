@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 3.0.2 fixes the machine firmware check so a temporarily unreachable GitHub (rate limiting, a network hiccup) no longer leaves Home Assistant's machine firmware update entity stuck showing "Unknown" — it now keeps reporting the installed version and serves the last known result until GitHub is reachable again. This release also cleans up the documentation to match Home Assistant's "Apps" terminology.
+
 Version 3.0.1 is a patch fix: demo mode's shot detail — the curve chart, P·Q view and average pressure/temperature figures — is no longer blank, having come back empty since 3.0.0.
 
 Version 3.0.0 completes the move to a **Go backend** — the add-on now runs the Go rewrite instead of Node.js, with no visible change in behaviour and an unchanged on-disk database (a rollback to 2.x still works). Back up Home Assistant before updating. The legacy Node.js/Express backend source has been removed from the repository (archived at tag `archive/node-backend-final`). **armv7 (32-bit ARM) is no longer deprecated** — the Go backend cross-compiles a static armv7 image with a pure-Go SQLite driver, so the constraint that prompted the deprecation is gone (the armv7 image is not regularly tested on real hardware). Also in 3.0.0: **first-class GaggiMate support** with a full Standard/Pro profile editor saved straight to the machine (thanks to [@Paul-Lukas](https://github.com/Paul-Lukas)), a new "Auto" theme option that follows the browser/OS colour scheme, the 8 named accent presets in Settings → Farbschema, progress bars for backup import/export, and on-save optimization of uploaded photos. See [Features](Features).
