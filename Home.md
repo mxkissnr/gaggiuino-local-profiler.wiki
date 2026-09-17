@@ -48,6 +48,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 3.1.0 adds a **firmware update UI for Gaggiuino machines**: every saved machine's row in Settings → Machines shows a firmware status badge (installed version, or the latest available one), which expands into an update banner with a **Start update** button and a progress bar naming the component currently being flashed, plus a release-channel (stable/test/debug) selector in the machine's edit form — both were already working on the backend but had no UI before. Also in this release: manual shot sync and the machine debug probe are now protected against a machine host that changes what it points to after being saved; the machine firmware update entity in Home Assistant now actually detects available updates instead of always reporting "up to date"; the Statistics world map tooltip no longer renders bean or region names as HTML; and a stored MQTT broker password can now be explicitly cleared and is never returned in cleartext. See [Features](Features).
+
 Version 3.0.2 fixes the machine firmware check so a temporarily unreachable GitHub (rate limiting, a network hiccup) no longer leaves Home Assistant's machine firmware update entity stuck showing "Unknown" — it now keeps reporting the installed version and serves the last known result until GitHub is reachable again. This release also cleans up the documentation to match Home Assistant's "Apps" terminology.
 
 Version 3.0.1 is a patch fix: demo mode's shot detail — the curve chart, P·Q view and average pressure/temperature figures — is no longer blank, having come back empty since 3.0.0.
