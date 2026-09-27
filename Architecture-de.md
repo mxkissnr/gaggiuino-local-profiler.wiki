@@ -6,6 +6,146 @@ Das GLP-Ökosystem (GLP = Gaggiuino Local Profiler) besteht aus vier unabhängig
 
 ## Übersicht
 
+
+Das Ökosystem im Überblick (dasselbe Diagramm wie im README):
+
+```mermaid
+%%{init: {"flowchart": {"curve": "step", "nodeSpacing": 40, "rankSpacing": 60}}}%%
+flowchart LR
+  GGU["Gaggiuino controller"]
+  GM["GaggiMate controller"]
+  APP["GLP App<br/>Go, port 8099<br/>SQLite /data/glp.db"]
+  BR["Browser"]
+  HA["HA sensors & automations"]
+  subgraph INTG["GLP HA Integration"]
+    INT["Integration core"]
+    SC["GLP Shot Card"]
+    OC["GLP Order Card"]
+  end
+  GGU -->|"REST /api/shots, /api/system/status, WebSocket or MQTT"| APP
+  GM -->|"WebSocket ws://host/ws, /api/history/*.slog"| APP
+  BR -->|"HA Ingress"| APP
+  INT -->|"port 8099"| APP
+  INT -->|"sensors / attributes"| SC
+  INT -->|"sensors / attributes"| OC
+  SC -->|"/api/glp/* proxy"| INT
+  OC -->|"/api/glp/* proxy (default)"| INT
+  OC -.->|"port 8099 (only with glp_url)"| APP
+  INT -->|"sensors / automations"| HA
+
+  classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+  classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+  classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+  classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+  classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+  classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+  classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+  class APP toneIndigo
+  class GGU,GM toneAmber
+  class INT,SC,OC,HA toneTeal
+  class BR toneBlue
+  style INTG fill:#f8fafc10,stroke:#94a3b8
+```
+
+### Aufbau der App
+
+```mermaid
+%%{init: {"flowchart": {"curve": "step", "nodeSpacing": 40, "rankSpacing": 60}}}%%
+flowchart TB
+  USER(("Home Assistant user"))
+  MACHINE(("Gaggiuino / GaggiMate"))
+  HASVC(("Home Assistant"))
+  ROAST(("Roaster web shops"))
+  BROKER(("MQTT broker"))
+
+  subgraph DASH["Dashboard"]
+    SPA["SPA<br/>[public-src]"]
+    LIVE["Live updates<br/>[sse.ts]"]
+  end
+
+  subgraph APP["Application"]
+    API["REST API<br/>[cmd/server + handlers]"]
+    SSE["Event stream<br/>[internal/sse]"]
+    BACKUP["Backup & Restore<br/>[internal/backup]"]
+    DB[("SQLite<br/>[internal/db]")]
+  end
+
+  subgraph CONN["Machine Connectivity"]
+    POLL["Poller & Shot Sync<br/>[internal/system]"]
+    MACH["Machine Registry & Adapters<br/>[internal/machines]"]
+    MQTT["MQTT Transport<br/>[internal/mqtt]"]
+  end
+
+  subgraph SHOTDATA["Shot Data"]
+    SHOTS["Shots<br/>[internal/shots]"]
+  end
+
+  subgraph COFFEE["Coffee Operations"]
+    LIB["Coffee Library<br/>[internal/library]"]
+    IMP["Bean Import<br/>[internal/importer]"]
+    ORD["Orders<br/>[internal/orders]"]
+    MAINT["Maintenance & Achievements<br/>[internal/maintenance, internal/achievements]"]
+  end
+
+  subgraph PLATFORM["Platform"]
+    HA["HA Supervisor client<br/>[internal/ha]"]
+    NET["Outbound guard<br/>[internal/netguard]"]
+  end
+
+  USER -->|"opens via HA Ingress"| SPA
+  SPA -->|"HTTP"| API
+  SSE -->|"push"| LIVE
+  LIVE --> SPA
+  API -->|"routes"| SHOTS
+  API -->|"routes"| LIB
+  API -->|"routes"| ORD
+  API -->|"routes"| MAINT
+  API -->|"routes"| BACKUP
+  API -->|"routes"| MACH
+  POLL -->|"polls"| MACH
+  MACH -->|"HTTP / WebSocket"| MACHINE
+  MQTT -.->|"subscribes"| BROKER
+  BROKER -.->|"publishes"| MACHINE
+  POLL -->|"syncs shots"| SHOTS
+  POLL -->|"live state"| SSE
+  MQTT -->|"live data"| POLL
+  IMP -->|"fetch"| NET
+  NET -.->|"HTTPS"| ROAST
+  ORD -->|"notify"| HA
+  POLL -->|"switch / sensors"| HA
+  HA -.->|"Supervisor API"| HASVC
+  SHOTS -->|"read / write"| DB
+  LIB --> DB
+  ORD --> DB
+  MAINT --> DB
+  BACKUP --> DB
+  MACH --> DB
+
+  classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+  classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+  classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+  classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+  classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+  classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+  classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+  class USER,SPA,LIVE toneBlue
+  class API,SSE,BACKUP,DB toneIndigo
+  class POLL,MACH,MQTT,MACHINE,BROKER toneAmber
+  class SHOTS toneMint
+  class LIB,IMP,ORD,MAINT,ROAST toneRose
+  class HA,NET,HASVC toneTeal
+  style DASH fill:#f8fafc10,stroke:#94a3b8
+  style APP fill:#f8fafc10,stroke:#94a3b8
+  style CONN fill:#f8fafc10,stroke:#94a3b8
+  style SHOTDATA fill:#f8fafc10,stroke:#94a3b8
+  style COFFEE fill:#f8fafc10,stroke:#94a3b8
+  style PLATFORM fill:#f8fafc10,stroke:#94a3b8
+```
+
+### Datenfluss im Detail
+
+Endpunkte, Authentifizierung und Proxy-Pfade im Detail:
+
 ```
   Gaggiuino-Maschine
   └─ /api/shots          (Shot-Verlauf)
