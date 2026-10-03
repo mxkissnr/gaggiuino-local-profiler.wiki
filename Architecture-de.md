@@ -9,7 +9,6 @@ Das GLP-Ökosystem (GLP = Gaggiuino Local Profiler) besteht aus vier unabhängig
 
 Das Ökosystem im Überblick (dasselbe Diagramm wie im README):
 
-<!-- Source of truth: docs/diagrams/ecosystem.mmd in the app repo. Keep in sync. -->
 ```mermaid
 %%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 70}}}%%
 flowchart LR
@@ -60,7 +59,6 @@ flowchart LR
 
 ### Aufbau der App
 
-<!-- Source of truth: docs/diagrams/app.mmd in the app repo. Keep in sync. -->
 ```mermaid
 %%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 18, "rankSpacing": 45, "padding": 10}}}%%
 flowchart TB
