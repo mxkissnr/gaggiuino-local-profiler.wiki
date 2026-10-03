@@ -9,137 +9,142 @@ The GLP (Gaggiuino Local Profiler) ecosystem consists of four independent compon
 
 The ecosystem at a glance (same diagram as in the README):
 
+<!-- Source of truth: docs/diagrams/ecosystem.mmd in the app repo. Keep in sync. -->
 ```mermaid
-%%{init: {"flowchart": {"curve": "step", "nodeSpacing": 40, "rankSpacing": 60}}}%%
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 70}}}%%
 flowchart LR
-  GGU["Gaggiuino controller"]
-  GM["GaggiMate controller"]
-  APP["GLP App<br/>Go, port 8099<br/>SQLite /data/glp.db"]
-  BR["Browser"]
-  HA["HA sensors & automations"]
-  subgraph INTG["GLP HA Integration"]
-    INT["Integration core"]
-    SC["GLP Shot Card"]
-    OC["GLP Order Card"]
+  subgraph MACHINES["Espresso machines"]
+    direction TB
+    GGU["Gaggiuino"]
+    GM["GaggiMate"]
   end
-  GGU -->|"REST /api/shots, /api/system/status, WebSocket or MQTT"| APP
-  GM -->|"WebSocket ws://host/ws, /api/history/*.slog"| APP
-  BR -->|"HA Ingress"| APP
-  INT -->|"port 8099"| APP
-  INT -->|"sensors / attributes"| SC
-  INT -->|"sensors / attributes"| OC
-  SC -->|"/api/glp/* proxy"| INT
-  OC -->|"/api/glp/* proxy (default)"| INT
-  OC -.->|"port 8099 (only with glp_url)"| APP
-  INT -->|"sensors / automations"| HA
 
-  classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
-  classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
-  classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
-  classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
-  classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
-  classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
-  classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
-  class APP toneIndigo
-  class GGU,GM toneAmber
-  class INT,SC,OC,HA toneTeal
-  class BR toneBlue
-  style INTG fill:#f8fafc10,stroke:#94a3b8
+  subgraph CLIENTS["Clients"]
+    direction TB
+    BR["Browser<br/>via HA Ingress"]
+    AI["AI assistant<br/>MCP client"]
+  end
+
+  APP["<b>GLP App</b><br/>Go · port 8099<br/>SQLite"]
+
+  subgraph HA["Home Assistant"]
+    direction TB
+    INT["GLP Integration"]
+    SC["Shot Card"]
+    OC["Order Card"]
+    AUTO["Sensors &amp; automations"]
+  end
+
+  GGU -->|"REST · WebSocket · MQTT"| APP
+  GM -->|"WebSocket"| APP
+  BR --> APP
+  AI -.->|"/api/mcp (opt-in)"| APP
+  APP -->|"polled on :8099"| INT
+  INT -->|"entities"| AUTO
+  INT -->|"entities · API proxy"| SC
+  INT -->|"entities · API proxy"| OC
+  OC -.->|"direct with glp_url"| APP
+
+  classDef machine fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+  classDef client fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+  classDef app fill:#e0e7ff,stroke:#4f46e5,stroke-width:2px,color:#312e81
+  classDef ha fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+  class GGU,GM machine
+  class BR,AI client
+  class APP app
+  class INT,SC,OC,AUTO ha
+  style MACHINES fill:#f8fafc10,stroke:#94a3b8
+  style CLIENTS fill:#f8fafc10,stroke:#94a3b8
+  style HA fill:#f8fafc10,stroke:#94a3b8
 ```
 
 ### Inside the app
 
+<!-- Source of truth: docs/diagrams/app.mmd in the app repo. Keep in sync. -->
 ```mermaid
-%%{init: {"flowchart": {"curve": "step", "nodeSpacing": 40, "rankSpacing": 60}}}%%
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 18, "rankSpacing": 45, "padding": 10}}}%%
 flowchart TB
-  USER(("Home Assistant user"))
-  MACHINE(("Gaggiuino / GaggiMate"))
-  HASVC(("Home Assistant"))
-  ROAST(("Roaster web shops"))
-  BROKER(("MQTT broker"))
-
-  subgraph DASH["Dashboard"]
-    SPA["SPA<br/>[public-src]"]
-    LIVE["Live updates<br/>[sse.ts]"]
+  subgraph L1["1 · Machines"]
+    direction LR
+    GGU["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gaggiuino&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controller&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    GM["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GaggiMate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controller&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    BRK["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MQTT broker&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optional&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+  end
+  subgraph L2["2 · Connectivity"]
+    direction LR
+    ADP["&nbsp;&nbsp;&nbsp;Machine adapters&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;internal/machines&nbsp;&nbsp;&nbsp;"]
+    MQ["&nbsp;&nbsp;&nbsp;&nbsp;MQTT transport&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;internal/mqtt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    POLL["&nbsp;&nbsp;Poller &amp; shot sync&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;internal/system&nbsp;&nbsp;&nbsp;&nbsp;"]
+  end
+  subgraph L3["3 · Domain & storage"]
+    direction LR
+    SHOTS["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Shots&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;internal/shots&nbsp;&nbsp;&nbsp;&nbsp;"]
+    LIB["&nbsp;&nbsp;&nbsp;&nbsp;Coffee library&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;internal/library&nbsp;&nbsp;&nbsp;"]
+    BK["&nbsp;&nbsp;&nbsp;Backup &amp; restore&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;internal/backup&nbsp;&nbsp;&nbsp;&nbsp;"]
+    MNT["&nbsp;Maintenance, badges&nbsp;&nbsp;<br/>&nbsp;internal/maintenance&nbsp;"]
+    ORD["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Orders&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;internal/orders&nbsp;&nbsp;&nbsp;&nbsp;"]
+    IMP["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bean import&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;internal/importer&nbsp;&nbsp;&nbsp;"]
+    DB[("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SQLite&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;internal/db&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;")]
+  end
+  subgraph L4["4 · Interfaces"]
+    direction LR
+    API["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REST API&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cmd/server&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    SSE["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Event stream&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;internal/sse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    MCP["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MCP server&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;internal/mcp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    WEB["&nbsp;&nbsp;Dashboard + kiosk&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;internal/webapp&nbsp;&nbsp;&nbsp;"]
+    HAC["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HA client&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;internal/ha&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    NET["&nbsp;&nbsp;&nbsp;&nbsp;Outbound guard&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;internal/netguard&nbsp;&nbsp;&nbsp;"]
+  end
+  subgraph L5["5 · Consumers"]
+    direction LR
+    SPA["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dashboard&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;browser&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    AI["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AI assistant&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MCP client&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    KIO["&nbsp;&nbsp;&nbsp;&nbsp;Kiosk display&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wall tablet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    HA["&nbsp;&nbsp;&nbsp;&nbsp;Home Assistant&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Supervisor&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    RS["&nbsp;&nbsp;&nbsp;&nbsp;Roaster shops&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;web&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
   end
 
-  subgraph APP["Application"]
-    API["REST API<br/>[cmd/server + handlers]"]
-    SSE["Event stream<br/>[internal/sse]"]
-    BACKUP["Backup & Restore<br/>[internal/backup]"]
-    DB[("SQLite<br/>[internal/db]")]
-  end
-
-  subgraph CONN["Machine Connectivity"]
-    POLL["Poller & Shot Sync<br/>[internal/system]"]
-    MACH["Machine Registry & Adapters<br/>[internal/machines]"]
-    MQTT["MQTT Transport<br/>[internal/mqtt]"]
-  end
-
-  subgraph SHOTDATA["Shot Data"]
-    SHOTS["Shots<br/>[internal/shots]"]
-  end
-
-  subgraph COFFEE["Coffee Operations"]
-    LIB["Coffee Library<br/>[internal/library]"]
-    IMP["Bean Import<br/>[internal/importer]"]
-    ORD["Orders<br/>[internal/orders]"]
-    MAINT["Maintenance & Achievements<br/>[internal/maintenance, internal/achievements]"]
-  end
-
-  subgraph PLATFORM["Platform"]
-    HA["HA Supervisor client<br/>[internal/ha]"]
-    NET["Outbound guard<br/>[internal/netguard]"]
-  end
-
-  USER -->|"opens via HA Ingress"| SPA
-  SPA -->|"HTTP"| API
-  SSE -->|"push"| LIVE
-  LIVE --> SPA
-  API -->|"routes"| SHOTS
-  API -->|"routes"| LIB
-  API -->|"routes"| ORD
-  API -->|"routes"| MAINT
-  API -->|"routes"| BACKUP
-  API -->|"routes"| MACH
-  POLL -->|"polls"| MACH
-  MACH -->|"HTTP / WebSocket"| MACHINE
-  MQTT -.->|"subscribes"| BROKER
-  BROKER -.->|"publishes"| MACHINE
-  POLL -->|"syncs shots"| SHOTS
+  GGU -->|"HTTP · WS"| ADP
+  GM -->|"WebSocket"| ADP
+  BRK -.->|"MQTT"| MQ
+  ADP --> POLL
+  MQ --> POLL
+  POLL -->|"new shots"| SHOTS
   POLL -->|"live state"| SSE
-  MQTT -->|"live data"| POLL
-  IMP -->|"fetch"| NET
-  NET -.->|"HTTPS"| ROAST
-  ORD -->|"notify"| HA
-  POLL -->|"switch / sensors"| HA
-  HA -.->|"Supervisor API"| HASVC
-  SHOTS -->|"read / write"| DB
+  SHOTS --> DB
   LIB --> DB
+  BK --> DB
+  MNT --> DB
   ORD --> DB
-  MAINT --> DB
-  BACKUP --> DB
-  MACH --> DB
-
-  classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
-  classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
-  classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
-  classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
-  classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
-  classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
-  classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
-  class USER,SPA,LIVE toneBlue
-  class API,SSE,BACKUP,DB toneIndigo
-  class POLL,MACH,MQTT,MACHINE,BROKER toneAmber
-  class SHOTS toneMint
-  class LIB,IMP,ORD,MAINT,ROAST toneRose
-  class HA,NET,HASVC toneTeal
-  style DASH fill:#f8fafc10,stroke:#94a3b8
-  style APP fill:#f8fafc10,stroke:#94a3b8
-  style CONN fill:#f8fafc10,stroke:#94a3b8
-  style SHOTDATA fill:#f8fafc10,stroke:#94a3b8
-  style COFFEE fill:#f8fafc10,stroke:#94a3b8
-  style PLATFORM fill:#f8fafc10,stroke:#94a3b8
+  IMP --> DB
+  DB --> API
+  DB --> MCP
+  DB --> WEB
+  ORD -->|"notify"| HAC
+  IMP --> NET
+  API -->|"HTTP"| SPA
+  SSE -->|"push"| SPA
+  MCP -.->|"opt-in"| AI
+  WEB --> KIO
+  HAC -->|"Supervisor API"| HA
+  NET -->|"HTTPS"| RS
+  classDef machine fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+  classDef conn fill:#ffedd5,stroke:#ea580c,stroke-width:1.5px,color:#7c2d12
+  classDef domain fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+  classDef store fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a
+  classDef iface fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+  classDef consumer fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+  class GGU,GM,BRK machine
+  class ADP,MQ,POLL conn
+  class SHOTS,LIB,ORD,MNT,BK,IMP domain
+  class DB store
+  class API,SSE,MCP,WEB,HAC,NET iface
+  class SPA,AI,KIO,HA,RS consumer
+  style L1 fill:#f8fafc10,stroke:#94a3b8
+  style L2 fill:#f8fafc10,stroke:#94a3b8
+  style L3 fill:#f8fafc10,stroke:#94a3b8
+  style L4 fill:#f8fafc10,stroke:#94a3b8
+  style L5 fill:#f8fafc10,stroke:#94a3b8
 ```
 
 ### Detailed data flow
