@@ -20,6 +20,9 @@ All shots synced from the Gaggiuino controller, displayed in a sidebar with pres
 ## Live Mode
 Real-time display polling the controller directly via `/api/system/status` every second. Brew-start detection is immediate — no delay from the HA polling interval. Timer ticks smoothly every 100ms. **Since v2.27.3**, when the [MQTT or WebSocket transport](#mqtt-live-data-transport-v2270) is active, temperature/pressure/weight are shown from that transport's live push data instead of waiting on the once-a-second REST poll — actually real-time rather than just fast-polled. **Since v2.32.0**, the Live tab's telemetry chart and preheat/ready badge, plus the sidebar's shot counter, also push updates instantly over a server-sent-events connection instead of relying only on their existing 1s/10s/30s polling — automatically falling back to that previous polling behavior for the session whenever a live connection can't be established, so nothing breaks on setups that can't hold one open. **Since v2.36.0**, the tab is useful while idle too: instead of a bare "Ready to brew" it shows current temperature/target, pressure and water level at all times, and steam/flush mode get the same timer/readouts/badge/animated-icon treatment brewing already had; a network-level fetch failure (machine loses power or drops off the network) now clears stale readings instead of leaving the last known values on screen. The power toggle itself lives in the shot sidebar on desktop and, since v2.36.0, in the topbar on mobile too.
 
+## Live Shot Setup
+Choose the next shot's bean, dose, grinder, grind setting, basket, puck screen and recipe on the Live view before you pull. The selection is sticky per machine and is written onto the shot automatically once it finishes syncing. This applies to finished brews only (steam/flush sessions are ignored), and only while the shot is still unannotated.
+
 ## MQTT Live-Data Transport (v2.27.0)
 An alternative to the WebSocket connection above for getting live sensor/system data out of the machine — selectable in **Settings → "Live connection: WebSocket / MQTT"**. Instead of GLP maintaining its own WebSocket session, it subscribes as an MQTT client to the topics the Gaggiuino's own built-in MQTT client publishes (`<prefix>/sensors`, `<prefix>/system`, plus `shot`/`profile/active`/`maintenance`/`notification`/`status`), decoding them into the exact same fields the WebSocket path already produces — nothing else in the app or [GLP HA Integration](https://github.com/mxkissnr/glp-integration) needs to know which transport is active underneath. Broker connection details are auto-discovered from Home Assistant's own Supervisor-managed MQTT service when one is installed, and pre-filled in Settings; manual host/port/user/password entry is available as a fallback for installs with no registered MQTT service. A one-click "Apply to machine" button points the Gaggiuino's own MQTT client settings at the same broker. Deliberately **not** the machine's native Home Assistant MQTT Discovery — GLP stays the single data path and single HA device rather than splitting entities across two uncoordinated integrations. MQTT only ever applies to the **default machine** — additional machines in a [multi-machine](#multi-machine-v200) setup keep using their own WebSocket session, since the broker/topic prefix is scoped to one physical unit. Command writes stay WebSocket-only; this feature is read-only live data.
 
@@ -28,6 +31,9 @@ New shots load automatically when `sensor.gaggiuino_latest_shot_id` rises (requi
 
 ## Compare Mode
 Overlay two shots side by side in the chart. Click **⇄** to enter compare mode, then select Shot B from the sidebar.
+
+## Ghost Curve & Delta Chips
+When an earlier shot with the same profile exists on the same machine, the shot detail compares against it automatically: a score delta chip on the verdict header, signed delta chips on pressure/flow/temperature, and the previous shot's curves overlaid on the chart as a dashed ghost. This works independently of the explicit Compare Mode.
 
 ## Annotations & Rating
 Per-shot notes: coffee/bean, grinder, grind setting, dose (g), roast date, TDS %, free text, drink type. 1–5 star rating. All data persists in `/data/annotations.json`. Fields **auto-save** 1s after the last keystroke — there's no separate Save button (removed in v2.8.0, since it was redundant with auto-save); an inline status ("Speichert…" → "Gespeichert" with a check icon) tracks the save, and it's flushed immediately on field blur, tab/page hide, or switching shots/modes so a pending edit is never silently lost. **Since v2.8.0**, saving with no drink type selected (`drinkType: null`, the common case when Orders' drink menu isn't configured) is fixed — it previously failed validation silently on every save.
@@ -115,6 +121,9 @@ Barista backend to take espresso orders: a configurable menu (emoji + drink, var
 ## Kiosk Mode (v3.2.0)
 A self-contained ordering page at `/ui/kiosk`, for a tablet that stays on a table instead of relying on customers' own phones — requires `enable_orders: true` and no separate login. A guest enters a name, picks a drink plus any optional variants and a note, places the order and sees a confirmation with the estimated time; the page then resets itself to the name step after 6 seconds for the next guest. A queue panel lists the active orders (waiting / being prepared) with their estimated times, refreshing every 8 seconds.
 
+## AI Assistants (MCP)
+Optionally expose a built-in Model Context Protocol server so Claude Code, Claude Desktop and other AI assistants can read your shots, beans, maintenance and analytics. It is off by default, with separate opt-ins for write and developer tools. See [AI assistants (MCP server)](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/gaggiuino-local-profiler/DOCS.md#ai-assistants-mcp-server).
+
 ## Dial-in Assistant
 Compares a target shot with recent attempts of the same coffee + grinder + profile and suggests whether to grind finer/coarser based on which grind setting historically scored best.
 
@@ -129,6 +138,9 @@ A "Profiles" tab in the Coffee Library lists the brew profiles on the machine wi
 ## Profile Dial-In Wizard
 Sibling to the Guided Dial-In wizard, opened via a 🧪 button on any profile in the Profiles tab's list — tunes a machine profile's phases against real trial shots instead of grind. Each round: confirm the trial shot (never auto-matched), see its score, and pick how it tasted (balanced/sour/bitter/watery/channeling). The pick maps to exactly one concrete phase adjustment (e.g. lengthen preinfusion, raise/lower ramp pressure, tighten the decline flow restriction), grounded in extraction science, with a binary-search step size that halves on direction reversal. Accepting a round sends the updated profile straight back to the machine before the next round starts waiting — live-verified against real hardware.
 
+## Profile Selector
+The Lovelace card shows a dropdown to switch the active brew profile via `select.gaggiuino_profiler_profile` (provided by GLP Integration v1.9.0+).
+
 ## Barcode / QR Scanner
 Scan coffee-bag barcodes (EAN/UPC) via the camera — name and roaster are looked up on Open Food Facts. Each bean card generates a shareable GLP QR code for full bean import between installations.
 
@@ -139,11 +151,13 @@ Paste a product URL from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com �
 An always-visible **"What's New" card** at the top of the main Settings page lists the last 8 releases, newest first, each with 1–3 short highlight bullets — so new capabilities are actually discoverable from inside the app instead of only in `CHANGELOG.md`, the GitHub release notes, or this wiki. Highlight text is English-only regardless of your chosen UI language (only the card's own title/description are translated); historical release notes aren't practical to keep translated.
 
 ## Themes
-Five accent color schemes (Amber, Ocean, Aurora, Ember, Forest) plus a light/dark theme toggle; both persisted in `localStorage`. A matching `glp-ha-theme.yaml` themes the wider HA interface. **Since v2.25.0**, when the [default machine](#multi-machine-v200) has a colour theme configured, that theme's colours drive the **whole app's accent colour** instead — recomputed live whenever machines load or the default machine's theme is edited, no reload needed. This is additive: the accent swatch picker keeps working exactly as before when the default machine has no theme, and its swatches stay clickable even while overridden (your pick is still recorded for later) — just shown dimmed with a short note explaining why they currently have no visible effect. Only the default machine's theme drives the app accent this way; other machines' themes stay icon-only.
+Six accent color schemes (Amber, Ocean, Aurora, Ember, Forest, Crema) plus a Light / Dark / Auto theme setting, where Auto follows the browser/OS colour-scheme preference and switches live; both persisted in `localStorage`. Crema also warms the neutral gray scale and pairs with a bundled serif (Fraunces) for bean names in the Library and on the share card. A matching `glp-ha-theme.yaml` themes the wider HA interface. **Since v2.25.0**, when the [default machine](#multi-machine-v200) has a colour theme configured, that theme's colours drive the **whole app's accent colour** instead — recomputed live whenever machines load or the default machine's theme is edited, no reload needed. This is additive: the accent swatch picker keeps working exactly as before when the default machine has no theme, and its swatches stay clickable even while overridden (your pick is still recorded for later) — just shown dimmed with a short note explaining why they currently have no visible effect. Only the default machine's theme drives the app accent this way; other machines' themes stay icon-only.
 
 ## Exports
 - **.shot export** — Decent Espresso format, compatible with Visualizer.coffee
-- **CSV export** — current shot with all annotation fields
+- **CSV export** — the current shot, or all shots, with all annotation fields
+- **Share card** — any shot as a 1080×1080 PNG card with score, pressure curve, metadata and GLP branding. The share button uses the native Web Share API on mobile and downloads the PNG on desktop.
+
 
 ## Delete / Trash
 Trash button (🗑) in the sidebar moves shots to a collapsible **Papierkorb** section. Trashed shots are auto-deleted after 30 days. Restore (↩) or permanently delete (✕) any time. Deleted shots are added to a blocklist so they are never re-synced from the machine.

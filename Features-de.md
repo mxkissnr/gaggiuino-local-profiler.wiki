@@ -17,6 +17,9 @@ Alle vom Gaggiuino-Controller synchronisierten Shots in einer Seitenleiste mit D
 ## Live-Modus
 Echtzeit-Anzeige mit direktem Polling des Controllers via `/api/system/status` im Sekundentakt. Brew-Start-Erkennung ist sofort. Der Shot-Timer tickt smooth alle 100ms. **Seit v2.27.3** werden Temperatur/Druck/Gewicht, sofern die [MQTT- oder WebSocket-Übertragung](#mqtt-live-datenübertragung-v2270) aktiv ist, aus deren Live-Pushdaten angezeigt statt auf den einmal pro Sekunde laufenden REST-Poll zu warten — echt in Echtzeit statt nur schnell gepollt. **Seit v2.32.0** aktualisieren sich auch das Telemetrie-Chart und das Preheat/Ready-Badge des Live-Tabs sowie der Shot-Zähler der Sidebar sofort über eine Server-Sent-Events-Verbindung, statt sich nur auf ihr bisheriges 1s/10s/30s-Polling zu verlassen — mit automatischem Rückfall auf das alte Polling-Verhalten für die Sitzung, sobald keine Live-Verbindung aufgebaut werden kann, sodass nichts auf Setups kaputtgeht, die keine offen halten können. **Seit v2.36.0** ist der Tab auch im Leerlauf nützlich: statt eines schlichten "Maschine bereit" zeigt er jederzeit Temperatur samt Ziel, Druck und Wasserstand, und Dampf-/Spülmodus bekommen dieselbe Timer-/Anzeige-/Badge-/Icon-Behandlung, die ein Bezug schon hatte; ein Netzwerkfehler beim Abruf (Maschine ohne Strom oder Netzwerk) leert jetzt die veralteten Werte, statt die zuletzt bekannten Zahlen weiter anzuzeigen. Der Ein-/Aus-Schalter selbst sitzt am Desktop in der Shot-Sidebar und, seit v2.36.0, zusätzlich in der Kopfzeile auf Mobilgeräten.
 
+## Shot-Vorbereitung im Live-Tab
+Bohne, Dosis, Mühle, Mahlgrad, Sieb, Puck Screen und Rezept des nächsten Shots lassen sich vor dem Bezug im Live-Tab wählen. Die Auswahl bleibt pro Maschine erhalten und wird automatisch auf den Shot geschrieben, sobald er synchronisiert ist. Das gilt nur für fertige Bezüge (Dampf/Spülen wird ignoriert) und nur, solange der Shot noch keine Notizen hat.
+
 ## MQTT-Live-Datenübertragung (v2.27.0)
 Eine Alternative zur obigen WebSocket-Verbindung, um Live-Sensor-/Systemdaten von der Maschine zu beziehen — wählbar unter **Einstellungen → "Live-Verbindung: WebSocket / MQTT"**. Statt eine eigene WebSocket-Session offen zu halten, abonniert GLP als MQTT-Client die Topics, die der eingebaute MQTT-Client der Gaggiuino selbst veröffentlicht (`<prefix>/sensors`, `<prefix>/system`, außerdem `shot`/`profile/active`/`maintenance`/`notification`/`status`), und dekodiert sie in dieselben Felder, die auch der WebSocket-Weg liefert — weder die App selbst noch die [GLP HA Integration](https://github.com/mxkissnr/glp-integration) müssen wissen, welche Übertragungsart gerade aktiv ist. Die Broker-Verbindungsdaten werden automatisch vom Supervisor-verwalteten MQTT-Dienst von Home Assistant erkannt und in den Einstellungen vorausgefüllt, sofern ein solcher Dienst installiert ist; alternativ lassen sich Host/Port/Nutzer/Passwort manuell eintragen. Ein Ein-Klick-Button "Auf Maschine anwenden" trägt denselben Broker in die eigenen MQTT-Client-Einstellungen der Gaggiuino ein. Bewusst **nicht** die native Home-Assistant-MQTT-Discovery der Maschine — GLP bleibt der einzige Datenpfad und das einzige HA-Gerät, statt Entitäten auf zwei unkoordinierte Integrationen aufzuteilen. MQTT gilt immer nur für die **Standardmaschine** — weitere Maschinen in einem [Multi-Machine](#multi-machine-ab-v200)-Setup nutzen weiterhin ihre eigene WebSocket-Session, da Broker/Topic-Präfix an eine physische Einheit gebunden sind. Befehle laufen weiterhin nur über WebSocket; dieses Feature betrifft ausschließlich Live-Lesedaten.
 
@@ -25,6 +28,9 @@ Neue Shots werden automatisch geladen wenn `sensor.gaggiuino_latest_shot_id` ste
 
 ## Vergleichsmodus
 Zwei Shots überlagert im Chart. **⇄**-Button klicken, dann Shot B aus der Sidebar wählen.
+
+## Ghost-Kurve & Delta-Chips
+Gibt es auf derselben Maschine einen früheren Shot mit demselben Profil, vergleicht die Shot-Ansicht automatisch damit: ein Score-Delta-Chip im Verdict-Header, vorzeichenbehaftete Delta-Chips für Druck/Fluss/Temperatur und die Kurven des Vorgängers als gestrichelte Ghost-Kurve im Chart. Das läuft unabhängig vom expliziten Vergleichsmodus.
 
 ## Notizen & Bewertung
 Shot-spezifische Notizen: Kaffee/Bohne, Mühle, Mahlgrad, Dosis (g), Röstdatum, TDS %, Freitext, Getränktyp. Sternebewertung 1–5. Felder werden **automatisch gespeichert** 1 Sekunde nach der letzten Eingabe — einen separaten Speichern-Button gibt es nicht mehr (in v2.8.0 entfernt, da redundant zum Auto-Save); eine Statusanzeige („Speichert…" → „Gespeichert" mit Häkchen) begleitet den Speichervorgang, der zusätzlich sofort geflusht wird bei Fokusverlust, Tab-/Seitenwechsel oder Shot-/Moduswechsel, sodass keine ausstehende Änderung verloren geht. **Seit v2.8.0** ist außerdem behoben, dass Speichern ohne gewählten Getränktyp (`drinkType: null`, der Normalfall ohne konfiguriertes Bestellmenü) fehlschlug — jeder Speicherversuch scheiterte zuvor still an der Validierung.
@@ -111,6 +117,9 @@ Barista-Backend für Espresso-Bestellungen: konfigurierbares Menü (Emoji + Getr
 ## Kiosk-Modus (v3.2.0)
 Eine eigenständige Bestellseite unter `/ui/kiosk`, für ein Tablet, das auf dem Tisch stehen bleibt, statt auf die Handys der Gäste angewiesen zu sein — erfordert `enable_orders: true` und keine separate Anmeldung. Ein Gast gibt seinen Namen ein, wählt ein Getränk mit optionalen Varianten und einer Notiz, gibt die Bestellung auf und sieht eine Bestätigung mit der geschätzten Zeit; die Seite setzt sich danach nach 6 Sekunden automatisch für den nächsten Gast zurück. Ein Warteschlangen-Panel listet die aktiven Bestellungen (wartend / in Zubereitung) mit ihrer geschätzten Zeit und aktualisiert sich alle 8 Sekunden.
 
+## KI-Assistenten (MCP)
+Optional stellt die App einen eingebauten Model-Context-Protocol-Server bereit, über den Claude Code, Claude Desktop und andere KI-Assistenten Shots, Bohnen, Wartung und Analytics lesen können. Standardmäßig aus, mit getrennten Opt-ins für Schreib- und Entwickler-Tools. Siehe [KI-Assistenten (MCP-Server)](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/gaggiuino-local-profiler/DOCS.de.md#ki-assistenten-mcp-server).
+
 ## Dial-in-Assistent
 Vergleicht einen Ziel-Shot mit jüngsten Versuchen derselben Bohne + Mühle + Profil und empfiehlt feiner/gröber je nachdem, welche Mahlgrad-Einstellung historisch am besten bewertet wurde.
 
@@ -125,6 +134,9 @@ Ein „Profile"-Tab in der Kaffee-Bibliothek listet die Brühprofile auf der Mas
 ## Profil-Dial-In-Assistent
 Geschwister-Assistent zum Geführten Einwählen, geöffnet über einen 🧪-Button auf jedem Profil in der Profile-Tab-Liste — stimmt die Phasen eines Maschinenprofils anhand echter Test-Shots ab statt des Mahlgrads. Jede Runde: Test-Shot bestätigen (nie automatisch zugeordnet), Score sehen, und einordnen wie er geschmeckt hat (ausgewogen/sauer/bitter/wässrig/Channeling). Die Einordnung ergibt genau eine konkrete Phasen-Anpassung (z. B. Preinfusion verlängern, Ramp-Druck erhöhen/senken, Fluss-Restriktion der Decline-Phase anziehen), fachlich fundiert, mit einer Schrittgröße die sich bei Richtungswechsel halbiert. Eine angenommene Runde sendet das aktualisierte Profil sofort an die Maschine — live gegen echte Hardware verifiziert.
 
+## Profilauswahl
+Die Lovelace-Karte zeigt ein Dropdown, mit dem sich das aktive Brühprofil über `select.gaggiuino_profiler_profile` wechseln lässt (bereitgestellt ab GLP Integration v1.9.0).
+
 ## Barcode-/QR-Scanner
 Kaffeebeutel-Barcodes (EAN/UPC) per Kamera scannen — Name und Rösterei werden bei Open Food Facts nachgeschlagen. Jede Bohnen-Karte erzeugt einen teilbaren GLP-QR-Code für den Bohnen-Import zwischen Installationen.
 
@@ -135,11 +147,13 @@ Produkt-URL von kaffeebraun.com, hoppenworth-ploch.de oder elbgold.com einfügen
 Eine immer sichtbare **„Was ist neu?"-Karte** oben auf der Haupt-Einstellungsseite listet die letzten 8 Releases, neueste zuerst, jeweils mit 1–3 kurzen Highlight-Stichpunkten — so sind neue Fähigkeiten tatsächlich in der App auffindbar, statt nur in `CHANGELOG.md`, den GitHub-Release-Notes oder diesem Wiki. Der Highlight-Text ist unabhängig von der gewählten UI-Sprache immer Englisch (nur Titel/Beschreibung der Karte selbst sind übersetzt); alte Release-Notes lassen sich praktisch nicht laufend übersetzt halten.
 
 ## Themes
-Fünf Akzentfarben (Amber, Ocean, Aurora, Ember, Forest) plus Hell/Dunkel-Umschalter; beides in `localStorage` gespeichert. Eine passende `glp-ha-theme.yaml` stylt die übrige HA-Oberfläche. **Seit v2.25.0** treibt das Farbthema der [Standardmaschine](#multi-machine-ab-v200), sofern eines gesetzt ist, stattdessen die **Akzentfarbe der gesamten App** — live neu berechnet, sobald Maschinen geladen werden oder das Farbthema der Standardmaschine bearbeitet wird, ohne Neuladen. Das ist additiv: Der Akzentfarben-Picker funktioniert unverändert weiter, wenn die Standardmaschine kein Farbthema hat, und seine Farbfelder bleiben auch bei aktiver Überschreibung klickbar (die Auswahl wird trotzdem für später gespeichert) — nur abgedunkelt mit einem kurzen Hinweis, warum sie gerade keine sichtbare Wirkung haben. Nur das Farbthema der Standardmaschine steuert die App-Akzentfarbe auf diese Weise; andere Maschinen bleiben rein symbolisch eingefärbt.
+Sechs Akzentfarben (Amber, Ocean, Aurora, Ember, Forest, Crema) plus die Theme-Einstellung Hell / Dunkel / Auto, wobei Auto der Farbschema-Einstellung von Browser bzw. Betriebssystem folgt und live umschaltet; beides in `localStorage` gespeichert. Crema wärmt zusätzlich die neutralen Grautöne und nutzt eine mitgelieferte Serifenschrift (Fraunces) für Bohnennamen in der Bibliothek und auf der Share-Karte. Eine passende `glp-ha-theme.yaml` stylt die übrige HA-Oberfläche. **Seit v2.25.0** treibt das Farbthema der [Standardmaschine](#multi-machine-ab-v200), sofern eines gesetzt ist, stattdessen die **Akzentfarbe der gesamten App** — live neu berechnet, sobald Maschinen geladen werden oder das Farbthema der Standardmaschine bearbeitet wird, ohne Neuladen. Das ist additiv: Der Akzentfarben-Picker funktioniert unverändert weiter, wenn die Standardmaschine kein Farbthema hat, und seine Farbfelder bleiben auch bei aktiver Überschreibung klickbar (die Auswahl wird trotzdem für später gespeichert) — nur abgedunkelt mit einem kurzen Hinweis, warum sie gerade keine sichtbare Wirkung haben. Nur das Farbthema der Standardmaschine steuert die App-Akzentfarbe auf diese Weise; andere Maschinen bleiben rein symbolisch eingefärbt.
 
 ## Exporte
 - **.shot-Export** — Decent Espresso Format, kompatibel mit Visualizer.coffee
-- **CSV-Export** — aktueller Shot mit allen Annotationsfeldern
+- **CSV-Export** — der aktuelle Shot oder alle Shots, mit allen Annotationsfeldern
+- **Share-Karte** — jeder Shot als 1080×1080-PNG-Karte mit Score, Druckkurve, Metadaten und GLP-Branding. Der Teilen-Button nutzt auf Mobilgeräten die native Web Share API und lädt am Desktop die PNG herunter.
+
 
 ## Löschen / Papierkorb
 Trash-Button verschiebt Shots in den Papierkorb (30 Tage TTL). Wiederherstellen oder endgültig löschen jederzeit möglich. Gelöschte Shots werden nie erneut synchronisiert.
