@@ -2,7 +2,7 @@
 
 # Shot Score
 
-Each shot automatically receives a score from 0–100, shown in the top right of the profile view, as a colored pill in the sidebar, and on the GLP Lovelace card. The score is computed once by the app backend (`lib/score.js`) and served with each shot, so the web UI, the cards and the HA integration all show the same value.
+Each shot automatically receives a score from 0–100, shown in the top right of the profile view, as a colored pill in the sidebar, and on the GLP Lovelace card. The score is computed once by the app backend (`go/internal/shots/score.go`) and served with each shot, so the web UI, the cards and the HA integration all show the same value.
 
 ## Color scale
 

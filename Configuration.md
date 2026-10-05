@@ -14,7 +14,7 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## Installation
 
-1. Open Home Assistant → **Settings → Add-ons → Add-on Store**
+1. Open Home Assistant → **Settings → Apps → App Store**
 2. Click **⋮ → Repositories** and add: `https://github.com/mxkissnr/gaggiuino-local-profiler`
 3. Find **Gaggiuino Local Profiler** and click **Install**
 4. Configure the options (see below)
@@ -39,11 +39,11 @@ enable_orders: false
 
 ### ⚠ Configuration change (since v2.32.0) — `machine_host` / `switch_entity` removed
 
-The add-on's Configuration page used to also carry `machine_host` (the default machine's controller URL) and `switch_entity` (its HA power switch). **Both fields are gone from the Configuration tab as of v2.32.0.** If you're upgrading from an older version, your existing values carry over automatically — no action needed, no data loss. But if you (or an automation/script) used to manage those fields directly via Home Assistant's add-on Configuration tab, that no longer has any effect: the default machine's host and switch entity are now configured entirely under **Settings → Machines** inside the app, exactly like every additional machine already was. A one-time in-app banner points existing installs at Settings → Machines if there's an unconfirmed legacy value.
+The app's Configuration page used to also carry `machine_host` (the default machine's controller URL) and `switch_entity` (its HA power switch). **Both fields are gone from the Configuration tab as of v2.32.0.** If you're upgrading from an older version, your existing values carry over automatically — no action needed, no data loss. But if you (or an automation/script) used to manage those fields directly via Home Assistant's app Configuration tab, that no longer has any effect: the default machine's host and switch entity are now configured entirely under **Settings → Machines** inside the app, exactly like every additional machine already was. A one-time in-app banner points existing installs at Settings → Machines if there's an unconfirmed legacy value.
 
 ### Multi-machine (v2.0.0+)
 
-Every machine — including the default one — is added and configured from **Settings → Machines** inside the app itself, not the add-on's own Configuration tab. See [Features](Features#multi-machine-v200) and [Compatibility](Compatibility#multi-machine-v200).
+Every machine — including the default one — is added and configured from **Settings → Machines** inside the app itself, not the app's own Configuration tab. See [Features](Features#multi-machine-v200) and [Compatibility](Compatibility#multi-machine-v200).
 
 ## Smart Plug (optional)
 
@@ -57,6 +57,6 @@ The **Live tab** is automatically disabled when the machine is off — no pointl
 
 ## Auto-Sync
 
-The add-on checks `sensor.gaggiuino_latest_shot_id` every 30 seconds in the background. When the sensor value rises, a sync is triggered automatically. This requires the [Gaggiuino HA integration](https://github.com/mxkissnr/glp-integration).
+The app checks `sensor.gaggiuino_latest_shot_id` every 30 seconds in the background. When the sensor value rises, a sync is triggered automatically. This requires the [Gaggiuino HA integration](https://github.com/mxkissnr/glp-integration).
 
 Without the integration, shots can still be synced manually via the **↻ Sync** button or on the configured interval.

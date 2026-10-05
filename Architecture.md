@@ -158,9 +158,9 @@ Endpoints, authentication and proxy paths in detail:
          │  sync every N min + live polling during brew
          ▼
   ┌────────────────────────────────────┐
-  │            GLP Add-on              │  ← HA add-on (this repo)
+  │            GLP App              │  ← HA app (this repo)
   │       Go server, port 8099        │  ◄─ HA Ingress (browser,
-  │     stores shots + orders          │     authenticated) — the add-on's
+  │     stores shots + orders          │     authenticated) — the app's
   │     REST API + web UI              │     own web UI, unrelated to the cards
   └───┬────────────────────────────┬───┘
       │  ▲                         │  ▲
@@ -190,20 +190,20 @@ Endpoints, authentication and proxy paths in detail:
   │    GLP Lovelace Card    ├───────────────┘
   │    (custom card)        │  orders tab + bean info,
   │    reads switch_entity  │  same proxy — never calls
-  │    from machine_status  │  the add-on directly
+  │    from machine_status  │  the app directly
   └─────────────────────────┘
 ```
 
-## GLP Add-on
+## GLP App
 
 **Repo:** [mxkissnr/gaggiuino-local-profiler](https://github.com/mxkissnr/gaggiuino-local-profiler)
 
-The central piece. The add-on is a **Go server** with a **TypeScript frontend** (see [Code layout](#code-layout) below). It syncs shot history from Gaggiuino and GaggiMate machines, stores it locally in SQLite, and serves:
+The central piece. The app is a **Go server** with a **TypeScript frontend** (see [Code layout](#code-layout) below). It syncs shot history from Gaggiuino and GaggiMate machines, stores it locally in SQLite, and serves:
 
 - A **web UI** accessible via HA Ingress (the ☕ panel in the HA sidebar) — authenticated by HA
 - A **REST API** on port 8099 consumed by the integration and both cards, including the coffee-order queue used by the Order Card
 
-The add-on also polls the machine's live status every second during a brew, accumulates datapoints, and saves the shot automatically once brewing stops — that per-second REST poll is what drives brew detection and shot recording; the WebSocket/MQTT live transports (see [Live data](#live-data-websocket-sse-and-mqtt) below) only supply fresher point-in-time values for the live display on top of it. It also manages any additional configured machines (see [Multi-machine](#multi-machine) below).
+The app also polls the machine's live status every second during a brew, accumulates datapoints, and saves the shot automatically once brewing stops — that per-second REST poll is what drives brew detection and shot recording; the WebSocket/MQTT live transports (see [Live data](#live-data-websocket-sse-and-mqtt) below) only supply fresher point-in-time values for the live display on top of it. It also manages any additional configured machines (see [Multi-machine](#multi-machine) below).
 
 ### Code layout
 
@@ -231,7 +231,7 @@ The app lives in the `gaggiuino-local-profiler/` directory of the repository:
 
 **Repo:** [mxkissnr/glp-integration](https://github.com/mxkissnr/glp-integration) · Install via HACS
 
-Polls the add-on every 60 s (configurable) and exposes all GLP data as native HA sensors:
+Polls the app every 60 s (configurable) and exposes all GLP data as native HA sensors:
 
 | Sensor | Description |
 |---|---|
@@ -247,57 +247,57 @@ Polls the add-on every 60 s (configurable) and exposes all GLP data as native HA
 
 Fires a `gaggiuino_profiler_shot_completed` event after each shot — use it to trigger automations.
 
-Since v1.30.0, the `Brewing` binary sensor is driven primarily by the add-on's SSE push rather than the 2 s REST poll it used before — see [Live data](#live-data-websocket-sse-and-mqtt) below.
+Since v1.30.0, the `Brewing` binary sensor is driven primarily by the app's SSE push rather than the 2 s REST poll it used before — see [Live data](#live-data-websocket-sse-and-mqtt) below.
 
-The integration also runs a REST proxy (`/api/glp/orders/*`, `/api/glp/shots/*`, `/api/glp/library/beans-info`) that the Lovelace Card always uses for its orders/bean data, and that the Order Card uses in zero-config mode (see below) instead of talking to the add-on directly. Each proxied sub-path is checked per HTTP method against a fixed allowlist derived from the real call sites in both cards; requests outside it are rejected with 400 before ever reaching the add-on (path-traversal fix, #65, shipped in v1.22.2).
+The integration also runs a REST proxy (`/api/glp/orders/*`, `/api/glp/shots/*`, `/api/glp/library/beans-info`) that the Lovelace Card always uses for its orders/bean data, and that the Order Card uses in zero-config mode (see below) instead of talking to the app directly. Each proxied sub-path is checked per HTTP method against a fixed allowlist derived from the real call sites in both cards; requests outside it are rejected with 400 before ever reaching the app (path-traversal fix, #65, shipped in v1.22.2).
 
 ## GLP Order Card
 
 **Repo:** [mxkissnr/glp-order-card](https://github.com/mxkissnr/glp-order-card) · Install via HACS
 
-A custom Lovelace card for placing coffee orders against the queue the add-on manages — customers browse the menu and submit an order; baristas act on it from the Lovelace Card or the add-on's own UI. It talks to the add-on's REST API via `_fetch()`, choosing the path based on whether `glp_url` is configured:
+A custom Lovelace card for placing coffee orders against the queue the app manages — customers browse the menu and submit an order; baristas act on it from the Lovelace Card or the app's own UI. It talks to the app's REST API via `_fetch()`, choosing the path based on whether `glp_url` is configured:
 
 - **Zero-config** (no `glp_url` set): requests go through the HA Integration's `/api/glp/*` proxy, authenticated with the browser's existing HA session (`hass.fetchWithAuth`) — no separate GLP token needed.
-- **Direct-URL mode** (`glp_url` set): requests go straight to the add-on on port 8099, authenticated with the `X-GLP-Token` header (obtained from `/api/token`, or configured explicitly via `glp_token` since that endpoint only serves Supervisor-originating or already-authenticated callers).
+- **Direct-URL mode** (`glp_url` set): requests go straight to the app on port 8099, authenticated with the `X-GLP-Token` header (obtained from `/api/token`, or configured explicitly via `glp_token` since that endpoint only serves Supervisor-originating or already-authenticated callers).
 
 ## GLP Lovelace Card
 
 **Repo:** [mxkissnr/glp-lovelace-card](https://github.com/mxkissnr/glp-lovelace-card) · Install via HACS
 
-A custom Lovelace card showing machine status, last shot summary, preheat progress and a power button. It never calls the add-on's REST API directly — machine status, shot data and preheat progress all come from the HA sensors the integration creates (it reads `switch_entity` from the `machine_status` sensor attribute). For its orders tab and bean info it uses the HA Integration's `/api/glp/*` proxy via `hass.fetchWithAuth`, the same as the Order Card's zero-config mode. The `glp_url` option, if set, is only used to render an "Open GLP ↗" link — it does not change how the card fetches data.
+A custom Lovelace card showing machine status, last shot summary, preheat progress and a power button. It never calls the app's REST API directly — machine status, shot data and preheat progress all come from the HA sensors the integration creates (it reads `switch_entity` from the `machine_status` sensor attribute). For its orders tab and bean info it uses the HA Integration's `/api/glp/*` proxy via `hass.fetchWithAuth`, the same as the Order Card's zero-config mode. The `glp_url` option, if set, is only used to render an "Open GLP ↗" link — it does not change how the card fetches data.
 
 ## Multi-machine
 
-Since v2.0.0 (#317), one add-on instance can manage more than one physical machine. **Settings → Machines** is backed by a SQLite `machines` table (`go/internal/machines/registry.go`) — id, display name, `type` (`gaggiuino` or `gaggimate`), host, switch entity, theme. The first machine is auto-seeded from the add-on's legacy `machine_host`/`switch_entity` options on first run, so existing single-machine installs upgrade with zero manual steps.
+Since v2.0.0 (#317), one app instance can manage more than one physical machine. **Settings → Machines** is backed by a SQLite `machines` table (`go/internal/machines/registry.go`) — id, display name, `type` (`gaggiuino` or `gaggimate`), host, switch entity, theme. The first machine is auto-seeded from the app's legacy `machine_host`/`switch_entity` options on first run, so existing single-machine installs upgrade with zero manual steps.
 
 Each machine type has its own adapter in `go/internal/machines` (`gaggiuino_adapter.go`, `gaggimate_adapter.go`) behind a shared adapter interface (`adapter.go`), selected by the machine's `type`. Gaggiuino and GaggiMate are both supported; the GaggiMate adapter is a from-scratch client against GaggiMate's own published WebSocket/file-format protocol — see [Compatibility](Compatibility) for the full comparison.
 
 Shots from any non-default machine get a synthetic id (`machineId × 10,000,000 + nativeId`), so ids never collide with the default machine's untouched native numbering without needing a schema change. Per-machine live runtime state is keyed by machine id rather than shared. Shot sync runs for every registered machine; Shots/Analytics/Orders are machine-scoped via a topbar switcher. Live telemetry (the WebSocket/MQTT push described below, and preheat tracking) stays **default-machine-only** — a documented limitation, not a bug.
 
-On the integration side, `coordinator.py` exposes the registry itself as a `machines` attribute on the `machine_status` sensor (mirroring the add-on's own `GET /api/status` "machines" array, #47) — this is what the Lovelace and Order cards' machine switchers read.
+On the integration side, `coordinator.py` exposes the registry itself as a `machines` attribute on the `machine_status` sensor (mirroring the app's own `GET /api/status` "machines" array, #47) — this is what the Lovelace and Order cards' machine switchers read.
 
 ## Live data: WebSocket, SSE, and MQTT
 
 The Overview diagram above shows the REST/polling backbone the ecosystem started with; three push-based paths sit alongside it.
 
-**Add-on → machine.** The add-on opens a persistent WebSocket session per machine (`go/internal/machines`) to receive the Gaggiuino's unsolicited `sensor_snap`/`sys_state` protobuf pushes, decodes them, and caches the latest values (reconnects every 3 s on drop; a cached value older than 15 s reads as unavailable rather than stale). Since v2.27.0, **MQTT is an opt-in alternative** (`go/internal/mqtt`, #598): instead of a WebSocket, the add-on subscribes to the topics the Gaggiuino's own built-in MQTT client already publishes (`<prefix>/sensors`, `<prefix>/system`, …) and normalizes the payload into the same field shape the WebSocket path produces, so nothing downstream needs to know which transport is active. Broker connection details are auto-discovered from HA Supervisor's `/services/mqtt` (requires `services: [mqtt:want]` in `config.yaml`) or entered manually as a fallback. WebSocket stays the default transport; MQTT only ever applies to the **default machine** — additional machines in a multi-machine setup always keep their own WebSocket session, since one broker/topic prefix is scoped to a single physical unit.
+**App → machine.** The app opens a persistent WebSocket session per machine (`go/internal/machines`) to receive the Gaggiuino's unsolicited `sensor_snap`/`sys_state` protobuf pushes, decodes them, and caches the latest values (reconnects every 3 s on drop; a cached value older than 15 s reads as unavailable rather than stale). Since v2.27.0, **MQTT is an opt-in alternative** (`go/internal/mqtt`, #598): instead of a WebSocket, the app subscribes to the topics the Gaggiuino's own built-in MQTT client already publishes (`<prefix>/sensors`, `<prefix>/system`, …) and normalizes the payload into the same field shape the WebSocket path produces, so nothing downstream needs to know which transport is active. Broker connection details are auto-discovered from HA Supervisor's `/services/mqtt` (requires `services: [mqtt:want]` in `config.yaml`) or entered manually as a fallback. WebSocket stays the default transport; MQTT only ever applies to the **default machine** — additional machines in a multi-machine setup always keep their own WebSocket session, since one broker/topic prefix is scoped to a single physical unit.
 
-**Add-on → browser and integration.** A single multiplexed SSE endpoint, `GET /api/events` (`go/internal/sse`), pushes four event types — `sync-progress`, `sync-complete`, `live-snapshot`, `preheat-update` — over one connection. Since v2.32.0 the add-on's own frontend (`public-src/sse.ts`) uses it for the Live tab's telemetry chart, the preheat/ready badge and the sidebar's shot counter, falling back to polling for the session if the stream can't be established. Since v1.30.0, the **HA Integration's `GlpLiveCoordinator`** (`live_coordinator.py`) consumes the same stream instead of only polling `GET /api/live/data` every 2 s: `async_sse_loop()` runs as a background task for the life of the config entry and calls `async_set_updated_data()` directly on every `live-snapshot` event, reconnecting on any drop with capped exponential backoff (1 s, doubling, capped at 30 s). The 2 s REST poll stays as a fallback safety net — a no-op while the stream looks healthy, only actually re-fetching once no SSE event has arrived within the last 5 s. The other two coordinators, `GlpDataCoordinator` (60 s) and `GlpMachineCoordinator` (5 s), are unaffected and stay REST-polling — see the integration repo's `CLAUDE.md` for the full three-coordinator table.
+**App → browser and integration.** A single multiplexed SSE endpoint, `GET /api/events` (`go/internal/sse`), pushes four event types — `sync-progress`, `sync-complete`, `live-snapshot`, `preheat-update` — over one connection. Since v2.32.0 the app's own frontend (`public-src/sse.ts`) uses it for the Live tab's telemetry chart, the preheat/ready badge and the sidebar's shot counter, falling back to polling for the session if the stream can't be established. Since v1.30.0, the **HA Integration's `GlpLiveCoordinator`** (`live_coordinator.py`) consumes the same stream instead of only polling `GET /api/live/data` every 2 s: `async_sse_loop()` runs as a background task for the life of the config entry and calls `async_set_updated_data()` directly on every `live-snapshot` event, reconnecting on any drop with capped exponential backoff (1 s, doubling, capped at 30 s). The 2 s REST poll stays as a fallback safety net — a no-op while the stream looks healthy, only actually re-fetching once no SSE event has arrived within the last 5 s. The other two coordinators, `GlpDataCoordinator` (60 s) and `GlpMachineCoordinator` (5 s), are unaffected and stay REST-polling — see the integration repo's `CLAUDE.md` for the full three-coordinator table.
 
 ## Standalone Docker deployment
 
-Since #715, the add-on is also published as a plain multi-arch Docker image (`ghcr.io/mxkissnr/gaggiuino-local-profiler/{arch}`), independent of Home Assistant OS/Supervisor — the path for **HA Container**, **HA Core**, and any Docker-based NAS running its own separate HA Container instance (Unraid, TrueNAS SCALE, Synology, …). A `docker-compose.standalone.yml` is provided.
+Since #715, the app is also published as a plain multi-arch Docker image (`ghcr.io/mxkissnr/gaggiuino-local-profiler/{arch}`), independent of Home Assistant OS/Supervisor — the path for **HA Container**, **HA Core**, and any Docker-based NAS running its own separate HA Container instance (Unraid, TrueNAS SCALE, Synology, …). A `docker-compose.standalone.yml` is provided.
 
-Two things the Supervisor normally provides for free — the add-on's Configuration page and a Supervisor token for talking back to HA — don't exist outside HA OS, so the standalone image falls back to environment variables for both (`MACHINE_URL`, `GLP_SYNC_INTERVAL`, `GLP_HA_URL`+`GLP_HA_TOKEN`, …), all optional. If a `options.json` bind-mount exists (e.g. left over from an earlier Supervisor install), it still wins over the env vars — same [Multi-machine](#multi-machine) config-ownership rule applies regardless of deployment mode. Ingress and MQTT auto-discovery are Supervisor-only and have no standalone equivalent; everything else (machine config, backup/restore, HA auto-sync via a long-lived token, the HA Integration's zero-config mode) works identically once `GLP_HA_URL`/`GLP_HA_TOKEN` or a manually-entered GLP URL replace what the Supervisor would otherwise wire up automatically. See [Standalone Docker Installation](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/gaggiuino-local-profiler/DOCS.md#standalone-docker-installation) in DOCS.md for the full env-var table and feature-parity matrix.
+Two things the Supervisor normally provides for free — the app's Configuration page and a Supervisor token for talking back to HA — don't exist outside HA OS, so the standalone image falls back to environment variables for both (`MACHINE_URL`, `GLP_SYNC_INTERVAL`, `GLP_HA_URL`+`GLP_HA_TOKEN`, …), all optional. If a `options.json` bind-mount exists (e.g. left over from an earlier Supervisor install), it still wins over the env vars — same [Multi-machine](#multi-machine) config-ownership rule applies regardless of deployment mode. Ingress and MQTT auto-discovery are Supervisor-only and have no standalone equivalent; everything else (machine config, backup/restore, HA auto-sync via a long-lived token, the HA Integration's zero-config mode) works identically once `GLP_HA_URL`/`GLP_HA_TOKEN` or a manually-entered GLP URL replace what the Supervisor would otherwise wire up automatically. See [Standalone Docker Installation](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/gaggiuino-local-profiler/DOCS.md#standalone-docker-installation) in DOCS.md for the full env-var table and feature-parity matrix.
 
 ## API token
 
-The add-on and the integration authenticate automatically — no configuration required in the common case. The two cards mostly ride on the integration's HA session instead of handling a GLP token themselves.
+The app and the integration authenticate automatically — no configuration required in the common case. The two cards mostly ride on the integration's HA session instead of handling a GLP token themselves.
 
-1. The add-on generates a random 64-character token at first start using Go's `crypto/rand` (OS-level CSPRNG — no predictable pattern) and persists it in `/data/api_token.txt`.
+1. The app generates a random 64-character token at first start using Go's `crypto/rand` (OS-level CSPRNG — no predictable pattern) and persists it in `/data/api_token.txt`.
 2. `/api/status` is public and returns the token.
 3. The browser UI and the integration read the token from `/api/status` on startup and include it as `X-GLP-Token` on all subsequent requests.
 4. Requests via HA Ingress bypass the token check — HA already authenticated the user. The same applies to both cards when they go through the HA Integration's authenticated `/api/glp/*` proxy (the Lovelace Card always does this; the Order Card does it in zero-config mode, i.e. no `glp_url` set).
 5. Direct-URL mode is the exception: only the Order Card can be configured this way (`glp_url` set) — it then needs a GLP token of its own (auto-fetched from `/api/token` where possible, otherwise the `glp_token` option).
 
-To rotate the token: delete `/data/api_token.txt` and restart the add-on.
+To rotate the token: delete `/data/api_token.txt` and restart the app.

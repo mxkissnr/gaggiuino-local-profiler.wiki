@@ -6,7 +6,7 @@
 
 ![Shots view with pressure/flow/weight/temperature chart](images/shots.png)
 
-1. Start the add-on and open the dashboard via **Open Web UI**
+1. Start the app and open the dashboard via **Open Web UI**
 2. Shots appear in the sidebar after the first sync
 3. Click a shot → profile view with chart and all measurements
 4. **⇄** button → compare mode (select Shot B from the sidebar)

@@ -123,7 +123,7 @@ Die hier gespeicherten Bohnen, Mühlen, Siebe, Puck Screens und Rezepte bietet d
 
 ## Speicherung
 
-Die Bibliothek wird in der SQLite-Datenbank gespeichert (`/data/glp.db`, Tabelle `library`) und bleibt über Add-on-Updates und Neustarts hinweg erhalten. Bohnenbilder liegen unter `/data/bean-images/<bean-id>.<ext>`.
+Die Bibliothek wird in der SQLite-Datenbank gespeichert (`/data/glp.db`, Tabelle `library`) und bleibt über App-Updates und Neustarts hinweg erhalten. Bohnenbilder liegen unter `/data/bean-images/<bean-id>.<ext>`.
 
 ## Feldgrenzen (serverseitig)
 

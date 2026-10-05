@@ -2,7 +2,7 @@
 
 # Shot-Score
 
-Automatischer 0–100 Score, oben rechts in der Profil-Ansicht, als farbige Pill in der Sidebar und auf der GLP Lovelace-Karte. Der Score wird einmalig im App-Backend (`lib/score.js`) berechnet und pro Shot mitgeliefert — Web-UI, Karten und HA-Integration zeigen denselben Wert.
+Automatischer 0–100 Score, oben rechts in der Profil-Ansicht, als farbige Pill in der Sidebar und auf der GLP Lovelace-Karte. Der Score wird einmalig im App-Backend (`go/internal/shots/score.go`) berechnet und pro Shot mitgeliefert — Web-UI, Karten und HA-Integration zeigen denselben Wert.
 
 ## Farbskala
 

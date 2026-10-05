@@ -4,7 +4,7 @@
 
 ## Data storage
 
-All persistent data lives in `/data/` inside the add-on container — mapped to HA persistent storage, survives updates and restarts.
+All persistent data lives in `/data/` inside the app container — mapped to HA persistent storage, survives updates and restarts.
 
 | File | Contents |
 |---|---|
@@ -33,12 +33,12 @@ All persistent data lives in `/data/` inside the add-on container — mapped to 
 
 Port 8099 is protected by an automatically generated API token:
 
-- On first start the add-on generates a random 64-character token using `crypto.randomBytes(32)` (OS-level CSPRNG) and stores it in `/data/api_token.txt`.
+- On first start the app generates a random 64-character token using Go's `crypto/rand` (OS-level CSPRNG) and stores it in `/data/api_token.txt`.
 - `GET /api/token` returns the token to **any caller that can reach port 8099**, rate-limited to 10 requests/minute per source address.
 - All other `/api/*` and `/shots.json` requests must include the `X-GLP-Token: <token>` header.
 - Requests via **HA Ingress** bypass the token check — they are already authenticated by HA.
 - The browser UI, HA integration, installable PWA, and Order Card (direct-URL mode) pick up the token automatically on load; the token is never cached in browser storage — each load fetches a fresh one.
-- To rotate the token: delete `/data/api_token.txt` and restart the add-on.
+- To rotate the token: delete `/data/api_token.txt` and restart the app.
 
 **Trust model:** the API token grants full API access, including `/api/restore`, which wipes and replaces the entire database. Since v2.19.2, `/api/token` serves that token to anyone who can reach port 8099 — reachability of the port is therefore the actual security boundary, not the token check itself, within your LAN. This is a deliberate trade-off for a home network: the installable PWA and the Order Card's direct-URL mode have no other way to obtain a token (no token input field, and no client-side cache since v2.19.1), so restricting the endpoint to HA-Supervisor-internal callers (as an earlier version did) broke both of them outright once the cached token was removed. Treat exposure of port 8099 the way you'd treat exposure of the database itself, and never forward it beyond your local network.
 
@@ -50,4 +50,4 @@ Port 8099 is protected by an automatically generated API token:
 
 ## Sync behavior
 
-The sync is **incremental and one-directional**: the add-on tracks the highest local shot ID and only fetches shots with a higher ID from the machine. Shots deleted locally (and added to the blocklist) are never re-downloaded.
+The sync is **incremental and one-directional**: the app tracks the highest local shot ID and only fetches shots with a higher ID from the machine. Shots deleted locally (and added to the blocklist) are never re-downloaded.

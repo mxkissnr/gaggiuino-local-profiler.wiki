@@ -6,7 +6,7 @@
 
 ![Shots-Ansicht mit Druck-/Fluss-/Gewichts-/Temperaturchart](images/shots.png)
 
-1. Add-on starten und Dashboard über **Web-Oberfläche öffnen** aufrufen
+1. App starten und Dashboard über **Web-Oberfläche öffnen** aufrufen
 2. Shots erscheinen nach dem ersten Sync in der Seitenleiste
 3. Shot anklicken → Profil-Ansicht mit Chart und allen Messwerten
 4. **⇄**-Button → Vergleichsmodus (Shot B aus der Sidebar wählen)

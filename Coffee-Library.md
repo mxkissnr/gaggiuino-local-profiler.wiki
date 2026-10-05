@@ -123,7 +123,7 @@ The beans, grinders, baskets, puck screens and recipes stored here are what the 
 
 ## Storage
 
-The library is stored in the SQLite database (`/data/glp.db`, `library` table) and persists across add-on updates and restarts. Bean images live at `/data/bean-images/<bean-id>.<ext>`.
+The library is stored in the SQLite database (`/data/glp.db`, `library` table) and persists across app updates and restarts. Bean images live at `/data/bean-images/<bean-id>.<ext>`.
 
 ## Field limits (server-side)
 
