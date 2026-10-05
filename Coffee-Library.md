@@ -2,7 +2,7 @@
 
 # Coffee Library
 
-The **Bibliothek** tab in the top navigation opens the library. The **Bibliothek** shortcut button (coffee-cup icon) in the annotation panel jumps there directly.
+The **Library** tab in the top navigation opens the library. The **Library** shortcut button (coffee-cup icon) in the annotation panel jumps there directly.
 
 ![Coffee library with bean cards](images/library.png)
 
@@ -28,6 +28,7 @@ Store coffee beans with:
 - **Robust consumption matching (v2.12.2)** — shots are matched to the bean they were brewed with via a stable internal `beanId`, not just the free-text coffee name, so consumption/stats keep tracking correctly even if you delete a bean and reimport it under the same name later. Existing shots are backfilled automatically; a shot whose original bean was genuinely deleted still falls back to name matching.
 - **Bag/batch tracking** — roast date + initial weight per bag; consumption is tracked per active bag and totalled across all bags. Each bag can also carry an optional **batch/lot number** ("Chargennummer") — roasters assign one per production run, and it can differ between bags of the same bean bought at different times, so it lives on the bag rather than the bean. Editable in the bean form (synced to the active bag, same as roast date/stock) and in the "+ New bag" form; shown in the bag history list. Manual entry only — no import source provides it.
 - **Frozen portion tracking (v2.14.0, refined in v2.15.0/v2.15.1)** — freeze one or more dated, weighed portions out of the active bag (grams + a count), e.g. vacuum-sealed single doses; the freeze date can be entered retroactively instead of always being "now". Freezing a portion doesn't touch the bag's stock — nothing is consumed. The bag's own **roast freshness badge** always reflects plain, real time-since-roast and is never discounted by freezing (v2.15.1 — earlier it wrongly subtracted the frozen time from the whole bag's badge, understating the age of coffee that was never frozen). Instead, each frozen portion tracks its own effective age in its own tooltip: it accrues normally until frozen, holds flat while frozen, and resumes once thawed. Thawing (v2.15.0: one portion at a time from a multi-portion batch, kept in the bag's history, not deleted) resumes that portion's aging from that point on. A portion's count/weight/freeze date can be corrected afterward if it was logged wrong. Frozen badges show the freeze year plus remaining/total count, plus (**since v2.35.0**) a colored **paused-age badge** for that portion's own effective age — separate from and never discounting the bag's own freshness badge, so a portion on ice no longer looks like it's aging at the same rate as the rest of the bag. **Shots can record which portion was used (v2.17.0)** — see [Usage](Usage#frozen-portion-on-a-shot); saving that choice automatically decrements the portion's remaining count here, reversed if the choice changes.
+- **Several bags per bean (v3.3.0)** — a bean can hold several bags at once as a queue: the current bag, a list of upcoming full bags that you can reorder by dragging (**Reorder (drag)** handle), and past bags, each with its own stock. A bag can be marked as empty (**Mark as empty**) and its stock adjusted (**Adjust stock**); the bean's totals add up across all bags.
 
 Saved beans appear as autocomplete suggestions in the **Coffee / Bean** annotation field. Selecting a matching entry auto-fills the roast date if the field is empty.
 
@@ -36,6 +37,29 @@ Clicking a bean's name on its card also filters the shot-history sidebar down to
 Beans with at least one rated shot show a **star rating** on the card — purely computed as the average of that bean's shot ratings (joined by name, case-insensitive); there is no manual rating field.
 
 When there's enough shot history, a bean's card also shows its **best grinder + grind-setting combo** (e.g. "Best combo: Niche Zero @ 18 · Ø score 92") — computed by grouping the bean's shots by grinder and grind setting (rounded to the nearest 0.5) and averaging the shot score per group. A group needs at least 3 shots before it's shown, to keep the average from being noisy; only the single best combo is surfaced per bean.
+
+<!-- unreleased: publish with next release -->
+## Shelf and bean sheet
+
+The bean tab is one **shelf**:
+
+- Every bean stands as a tile with its bag photo, a stock bar for the open bag and — when more full bags wait behind it — a stack of bags with a **+N full** note. Beans you are drinking (an opened bag with stock left) come first and carry an **open** badge; the rest of your stock follows under **Stock**. Frozen portions are shown with a snowflake and their grams, and a frozen bean hangs icicles under its bag.
+- Beans that are used up (nothing left and nothing in the freezer) or archived tidy themselves into a collapsed **Empty & archive** section, archived ones tagged **Archived**.
+- The toolbar above the shelf has a search field (**Bean, roaster, origin**), filter chips for all beans, espresso, filter (which includes omni roasts) and decaf, a sort selector (**Recently roasted**, **Name**, **Most left**) and a switch between **Shelf** and **List** (a compact list instead of photo tiles). The view, filter and sort you choose follow you across devices.
+- If the bean was imported from a shop page, **Reorder** in its stock line opens that page.
+
+Tapping a bean opens its **detail sheet**: photo, origin, name, badges and stock at the top, then the buttons **Shot log** (filters the shot history to this bean), **New bag** and **Freeze**, and a **More actions** menu (⋯) with Edit, Create profile from this bean, Guided dial-in, QR code, Archive/Restore and Delete. Below that sit the bean's full card with its bags and details, and the flavor wheel in the **Aromas** section: a small wheel marks the bean's notes, and tapping it opens the large wheel full screen on the full overview with readable labels and a legend. On a phone the sheet closes with a swipe down; on desktop it fits the window with the header always visible.
+
+**Archive** replaces the eye toggle described under *Enable/disable a bean* below: an archived bean moves to the archive section instead of being hidden, and **Restore** puts it back on the shelf.
+
+Adding or editing a bean happens in the same sheet (**New bean** / **Edit bean**), with the photo on top and **Save** always in reach. A photo can be added right when you create the bean. **Save and add bag** saves the bean and opens the bag form. Bean photos are cropped to the bag's 3:4 shape.
+
+### Photo as sticker
+
+In the bean form, **Cut out as sticker** turns the bean's photo into a transparent sticker that stands on the shelf without a background. The cut-out runs entirely in your browser with two small models that ship with the app, so nothing leaves your network; a progress bar shows the current step (**Step n of 3**), and the first cut-out takes longer than later ones. The editor lets you touch up the result with **Add** and **Remove** brushes (**Brush size**, **Undo**, **Start over**), compare with the **Original**, pinch to zoom and **Fit**; **Use sticker** replaces the stored photo. If a photo can't be cut out you can still use it as it is. Shop product photos on a plain or transparent background are cut out cleanly because the bag is found first and only that part is sent to the models.
+
+Frozen beans, the flat accent colours and the theme-aware badges are part of the same calmer look.
+<!-- /unreleased -->
 
 ## Enable/disable a bean
 
@@ -94,6 +118,8 @@ A **Profiles** tab lists the brew profiles stored on the machine, with edit/dele
 ## Guided Dial-In wizard
 
 A 🎯 button on a bean card (or the Dial-in tab) opens a step-by-step wizard that walks through the dial-in loop — set grind, pull a shot, get a concrete next-grind suggestion, repeat — until the shot converges. See [Features](Features#guided-dial-in-wizard) for the full algorithm description.
+
+The beans, grinders, baskets, puck screens and recipes stored here are what the Live view's **Set up shot** panel offers before you pull (v3.3.0): pick bean, dose, grinder, grind setting, basket, puck screen and recipe, and they are saved to the shot automatically.
 
 ## Storage
 

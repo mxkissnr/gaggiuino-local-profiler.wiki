@@ -14,6 +14,21 @@ Line chart of shot scores over time with a moving-average overlay.
 
 - Filter buttons: **30 Shots / 90 Shots / All**
 - The moving average smooths out outliers and shows the trend direction
+- Since v3.3.0, scores in the shot list, the share card and the API use the bean's own target temperature and ratio, like the score badges already did
+
+<!-- unreleased: publish with next release -->
+## Summary line and month calendar
+
+Above the charts, a **Summary** line says in one sentence how your shots are going: the number of shots in the last 30 days with their average score (for example "42 shots, Ø 81"), how the last week compares with that average (**well above**, **above**, **on par with**, **below** or **well below** the average — shown once the last week has at least three scored shots), your best bean of the last 30 days (**Best: bean, Ø score** — needs at least two scored shots of that bean) and, from seven days on, your current streak (**N days in a row**).
+
+Below it, the **Shot Calendar** starts with a **month calendar**: one cell per day, Monday first, with arrows to move to the previous or next month (the current month is the last one you can open; if the app stays open over a month change, it moves on to the new month by itself).
+
+- A day with shots shows the photo of the bean you pulled most that day as a round thumbnail, or the day number on a disc when that bean has no photo. The ring colour follows the day's average score on the app-wide score scale, and the thumbnail grows with the number of shots (1, 2, 3 or more).
+- Hovering a day shows its date, shot count, average score and main bean, plus **Barista marathon** for days with six or more shots and **New bag** on the day a bean was pulled for the first time.
+- Tapping a day opens a list of that day's shots with time, profile and score; tapping a shot jumps to it, and Esc closes the list.
+
+The 12-month heatmap described below stays as the compact year overview underneath.
+<!-- /unreleased -->
 
 ## Shot Calendar
 

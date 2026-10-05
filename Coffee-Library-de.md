@@ -28,6 +28,7 @@ Kaffeebohnen werden gespeichert mit:
 - **Robuster Verbrauchsabgleich (v2.12.2)** — Shots werden über eine stabile interne `beanId` der Bohne zugeordnet, mit der sie gebrüht wurden, nicht nur über den frei eingegebenen Kaffeenamen — Verbrauch/Statistik bleiben so auch dann korrekt, wenn eine Bohne gelöscht und später unter demselben Namen neu importiert wird. Bestehende Shots werden automatisch nachbefüllt; ein Shot, dessen ursprüngliche Bohne wirklich gelöscht wurde, fällt weiterhin auf den Namensabgleich zurück.
 - **Chargen-Tracking** — Röstdatum + Anfangsgewicht pro Packung; Verbrauch wird pro aktiver Packung erfasst und über alle Packungen summiert. Jede Packung kann außerdem eine optionale **Chargennummer** tragen — Röstereien vergeben pro Röstdurchgang eine, die sich zwischen Packungen derselben Bohne aus unterschiedlichen Käufen unterscheiden kann, deshalb liegt sie auf der Packung statt auf der Bohne. Editierbar im Bohnenformular (synchronisiert mit der aktiven Packung, wie Röstdatum/Bestand) und im „+ Neue Packung"-Formular; angezeigt in der Packungshistorie. Nur manuelle Eingabe — kein Import liefert dieses Feld.
 - **Portionen einfrieren (v2.14.0, verfeinert in v2.15.0/v2.15.1)** — eine oder mehrere datierte, gewogene Portionen aus der aktiven Packung einfrieren (Gramm + Anzahl), z. B. vakuumierte Einzelportionen; das Einfrierdatum kann rückwirkend erfasst werden statt immer „jetzt" zu sein. Das Einfrieren rührt den Bestand der Packung nicht an — es wird nichts verbraucht. Das **Röstfrische-Badge** der Packung zeigt immer die reine, tatsächliche Zeit seit der Röstung und wird durch das Einfrieren nie reduziert (v2.15.1 — zuvor zog es fälschlich die eingefrorene Zeit vom Badge der gesamten Packung ab und unterschätzte so das Alter von nie eingefrorenem Kaffee). Stattdessen führt jede eingefrorene Portion ihr eigenes effektives Alter in ihrem eigenen Tooltip: es läuft normal bis zum Einfrieren, pausiert währenddessen und läuft nach dem Auftauen weiter. Auftauen (ab v2.15.0: jeweils eine Portion aus einer Mehr-Portionen-Charge, bleibt in der Packungshistorie erhalten, wird nicht gelöscht) setzt die Alterung dieser Portion ab diesem Zeitpunkt fort. Anzahl/Gewicht/Einfrierdatum einer Portion lassen sich nachträglich korrigieren, falls falsch erfasst. Frost-Badges zeigen das Einfrierjahr sowie verbleibende/gesamte Portionsanzahl, plus (**seit v2.35.0**) ein farbiges **Paused-Age-Badge** für das eigene effektive Alter dieser Portion — unabhängig vom und nie abgezogen vom Frische-Badge der Packung, damit eine auf Eis liegende Portion nicht mehr so aussieht, als würde sie im gleichen Tempo altern wie der Rest der Packung. **Shots können festhalten, welche Portion verwendet wurde (v2.17.0)** — siehe [Nutzung](Usage-de#eingefrorene-portion-bei-einem-shot); das Speichern dieser Wahl reduziert automatisch den Restbestand der Portion hier, bei Änderung der Wahl wieder rückgängig gemacht.
+- **Mehrere Packungen pro Bohne (v3.3.0)** — eine Bohne kann mehrere Packungen gleichzeitig halten, als Warteschlange: die aktuelle Packung, eine Liste kommender voller Packungen, die du per Ziehen umsortieren kannst (Griff **Reihenfolge ändern (ziehen)**), und vergangene Packungen, jeweils mit eigenem Bestand. Eine Packung lässt sich als leer markieren (**Als leer markieren**) und ihr Bestand anpassen (**Bestand anpassen**); die Summen der Bohne addieren sich über alle Packungen.
 
 Gespeicherte Bohnen erscheinen als Autovervollständigungs-Vorschläge im **Kaffee / Bohne**-Annotationsfeld. Die Auswahl eines passenden Eintrags befüllt das Röstdatum automatisch, wenn das Feld leer ist.
 
@@ -36,6 +37,29 @@ Ein Klick auf den Namen einer Bohne auf ihrer Karte filtert außerdem die Shot-H
 Bohnen mit mindestens einem bewerteten Shot zeigen eine **Sterne-Bewertung** auf der Karte — rein berechnet als Mittelwert der Shot-Bewertungen dieser Bohne (per Namen, case-insensitive); es gibt kein manuelles Bewertungsfeld.
 
 Bei ausreichend Shot-Historie zeigt die Bohnenkarte zusätzlich die **beste Mühle-plus-Mahlgrad-Kombination** (z.B. „Beste Kombo: Niche Zero @ 18 · Ø Score 92") — berechnet durch Gruppierung der Shots der Bohne nach Mühle und Mahlgrad (auf 0,5 gerundet) und Mittelung des Shot-Scores je Gruppe. Eine Gruppe braucht mindestens 3 Shots, bevor sie angezeigt wird, damit der Durchschnitt nicht verrauscht ist; pro Bohne wird nur die eine beste Kombination angezeigt.
+
+<!-- unreleased: publish with next release -->
+## Regal und Bohnen-Sheet
+
+Der Bohnen-Tab ist ein einziges **Regal**:
+
+- Jede Bohne steht als Kachel mit ihrem Packungsfoto da, dazu ein Bestandsbalken für die offene Packung und — wenn dahinter weitere volle Packungen warten — ein Packungsstapel mit dem Hinweis **+N voll**. Bohnen, die du gerade trinkst (eine angebrochene Packung mit Rest), stehen zuerst und tragen das Badge **offen**; der übrige Bestand folgt unter **Vorrat**. Eingefrorene Portionen erscheinen mit Schneeflocke und Gramm, und eine eingefrorene Bohne hängt Eiszapfen unter ihre Packung.
+- Bohnen, die aufgebraucht sind (nichts mehr übrig und nichts im Gefrierfach) oder archiviert wurden, räumen sich selbst in den eingeklappten Bereich **Leer & Archiv** auf; archivierte tragen das Etikett **Archiviert**.
+- Die Werkzeugleiste über dem Regal hat ein Suchfeld (**Bohne, Röster, Herkunft**), Filter-Chips für alle Bohnen, Espresso, Filter (inklusive Omni-Röstungen) und entkoffeiniert, eine Sortierung (**Zuletzt geröstet**, **Name**, **Meiste übrig**) und einen Umschalter zwischen **Regal** und **Liste** (kompakte Liste statt Foto-Kacheln). Ansicht, Filter und Sortierung folgen dir über alle Geräte.
+- Wurde die Bohne von einer Shop-Seite importiert, öffnet **Nachbestellen** in ihrer Bestandszeile diese Seite.
+
+Ein Tipp auf eine Bohne öffnet ihr **Detail-Sheet**: oben Foto, Herkunft, Name, Badges und Bestand, darunter die Schaltflächen **Shot-Log** (filtert die Shot-Historie auf diese Bohne), **Neue Packung** und **Einfrieren** sowie ein Menü **Weitere Aktionen** (⋯) mit Bearbeiten, Profil aus dieser Bohne erstellen, Geführtes Einwählen, QR-Code, Archivieren/Wiederherstellen und Löschen. Darunter folgt die vollständige Bohnenkarte mit Packungen und Details sowie das Aroma-Rad im Abschnitt **Aromen**: Ein kleines Rad markiert die Aromen der Bohne, und ein Tipp darauf öffnet das große Rad im Vollbild mit der vollen Übersicht, lesbaren Beschriftungen und einer Legende. Auf dem Smartphone schließt sich das Sheet mit einer Wischgeste nach unten; am Desktop passt es ins Fenster, und die Kopfzeile bleibt immer sichtbar.
+
+**Archivieren** ersetzt den unten unter *Bohne aktivieren/deaktivieren* beschriebenen Augen-Toggle: Eine archivierte Bohne wandert in den Archiv-Bereich, statt ausgeblendet zu werden, und **Wiederherstellen** stellt sie zurück ins Regal.
+
+Bohnen werden im selben Sheet angelegt und bearbeitet (**Neue Bohne** / **Bohne bearbeiten**), mit dem Foto oben und immer erreichbarem **Speichern**. Ein Foto lässt sich schon beim Anlegen der Bohne hinzufügen. **Speichern und Packung hinzufügen** speichert die Bohne und öffnet das Packungsformular. Bohnenfotos werden im 3:4-Format der Packung zugeschnitten.
+
+### Foto als Sticker
+
+Im Bohnenformular macht **Als Sticker freistellen** aus dem Foto der Bohne einen transparenten Sticker, der ohne Hintergrund im Regal steht. Das Freistellen läuft komplett in deinem Browser mit zwei kleinen Modellen, die in der App mitgeliefert werden — es verlässt nichts dein Netzwerk; ein Fortschrittsbalken zeigt den aktuellen Schritt (**Schritt n von 3**), und das erste Freistellen dauert länger als spätere. Im Editor lässt sich das Ergebnis mit den Pinseln **Hinzufügen** und **Wegnehmen** nachbessern (**Pinselgröße**, **Rückgängig**, **Neu beginnen**), mit dem **Original** vergleichen, per Pinch zoomen und **Einpassen**; **Sticker übernehmen** ersetzt das gespeicherte Foto. Lässt sich ein Foto nicht freistellen, kannst du es trotzdem so verwenden. Shop-Produktfotos auf einfarbigem oder transparentem Hintergrund werden sauber freigestellt, weil zuerst die Packung gefunden wird und nur dieser Ausschnitt an die Modelle geht.
+
+Eingefrorene Bohnen, die flachen Akzentfarben und die zum Theme passenden Badges gehören zum selben ruhigeren Look.
+<!-- /unreleased -->
 
 ## Bohne aktivieren/deaktivieren
 
@@ -94,6 +118,8 @@ Ein **Profile**-Tab listet die auf der Maschine gespeicherten Brühprofile mit B
 ## Geführtes Einwählen (Wizard)
 
 Ein 🎯-Button auf einer Bohnenkarte (oder der Einwählen-Tab) öffnet einen Schritt-für-Schritt-Wizard, der durch den Einwähl-Kreislauf führt — Mahlgrad einstellen, Shot ziehen, konkrete nächste Anpassung erhalten, wiederholen — bis der Shot konvergiert. Siehe [Features](Features-de#geführtes-einwählen-wizard) für die vollständige Algorithmus-Beschreibung.
+
+Die hier gespeicherten Bohnen, Mühlen, Siebe, Puck Screens und Rezepte bietet das Panel **Bezug einstellen** der Live-Ansicht vor dem Bezug an (v3.3.0): Bohne, Dosis, Mühle, Mahlgrad, Sieb, Puck Screen und Rezept wählen — sie werden automatisch am Shot gespeichert.
 
 ## Speicherung
 

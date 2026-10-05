@@ -2,7 +2,7 @@
 
 # Analytics
 
-Der **Analytics**-Tab bietet eine aggregierte Sicht über alle gespeicherten Shots.
+Der **Statistiken**-Tab bietet eine aggregierte Sicht über alle gespeicherten Shots.
 
 ## Übersicht-KPIs
 
@@ -11,6 +11,22 @@ Shots gesamt, Ø Score, Kaffee gesamt, Shots diese Woche und längste tägliche 
 ## Score-Trend
 
 Linienchart der Shot-Scores über die Zeit mit gleitendem Durchschnitt. Filter: **30 Shots / 90 Shots / Alle**.
+
+Seit v3.3.0 verwenden Scores in der Shot-Liste, auf der Share-Karte und in der API die eigene Zieltemperatur und das eigene Ziel-Verhältnis der Bohne, wie es die Score-Badges schon taten.
+
+<!-- unreleased: publish with next release -->
+## Übersichtszeile und Monatskalender
+
+Über den Diagrammen sagt eine **Übersicht**-Zeile in einem Satz, wie es mit deinen Shots läuft: die Zahl der Shots der letzten 30 Tage mit ihrem Durchschnittsscore (zum Beispiel „42 Shots, Ø 81"), wie die letzte Woche zu diesem Schnitt steht (**deutlich über dem Schnitt**, **über dem Schnitt**, **im Schnitt**, **unter dem Schnitt** oder **deutlich unter dem Schnitt** — sobald die letzte Woche mindestens drei bewertete Shots hat), deine beste Bohne der letzten 30 Tage (**Bestes: Bohne, Ø Score** — braucht mindestens zwei bewertete Shots dieser Bohne) und ab sieben Tagen deine aktuelle Serie (**N Tage am Stück**).
+
+Darunter beginnt der **Shot-Kalender** mit einem **Monatskalender**: eine Zelle pro Tag, Montag zuerst, mit Pfeilen zum vorigen und nächsten Monat (der aktuelle Monat ist der letzte, den du öffnen kannst; bleibt die App über einen Monatswechsel geöffnet, springt sie von selbst in den neuen Monat).
+
+- Ein Tag mit Shots zeigt das Foto der Bohne, die du an diesem Tag am häufigsten gezogen hast, als runde Vorschau — oder die Tageszahl auf einer Scheibe, wenn diese Bohne kein Foto hat. Die Ringfarbe folgt dem Durchschnittsscore des Tages auf der App-weiten Score-Skala, und die Vorschau wächst mit der Zahl der Shots (1, 2, 3 oder mehr).
+- Beim Überfahren eines Tages erscheinen Datum, Shot-Zahl, Durchschnittsscore und Hauptbohne, dazu **Barista-Marathon** bei Tagen mit sechs oder mehr Shots und **Neue Packung** an dem Tag, an dem eine Bohne zum ersten Mal gezogen wurde.
+- Ein Tipp auf einen Tag öffnet eine Liste der Shots dieses Tages mit Uhrzeit, Profil und Score; ein Tipp auf einen Shot springt zu ihm, Esc schließt die Liste.
+
+Die unten beschriebene 12-Monats-Heatmap bleibt als kompakte Jahresübersicht darunter erhalten.
+<!-- /unreleased -->
 
 ## Shot-Kalender
 
