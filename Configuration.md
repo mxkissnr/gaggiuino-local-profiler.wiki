@@ -28,6 +28,9 @@ curl http://<gaggiuino-ip>/api/shots/latest
 | `preheat_time` | Warmup time in minutes for the preheat timer | `20` |
 | `enable_orders` | Enable the Order Management tab | `false` |
 | `debug_logging` | Verbose diagnostic logging | `false` |
+| `allowed_hosts` | Extra host names the app answers for, separated by commas. Since v3.4.0 the app refuses requests for unknown host names; it always answers for IP addresses, `localhost`, its Home Assistant hostname and local network names such as `.local`, `.lan`, `.home.arpa` or `.fritz.box`. Add your own domain here when you reach the app through a reverse proxy, for example `glp.example.com`. | empty |
+
+> **Before you update to v3.4.0:** if you open GLP under your own domain, for example through a reverse proxy, add that domain to `allowed_hosts` right after updating, otherwise that address stops working. The Home Assistant sidebar, IP addresses and local names keep working without any change.
 
 ### Example
 

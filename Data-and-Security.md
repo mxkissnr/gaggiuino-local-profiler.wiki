@@ -44,6 +44,8 @@ Port 8099 is protected by an automatically generated API token:
 
 ### Other
 
+- **Host-name check (since v3.4.0):** the app refuses requests for unknown host names (DNS-rebinding protection). IP addresses, `localhost`, the Home Assistant hostname and local names (`.local`, `.lan`, `.home.arpa`, `.fritz.box`) are always accepted; add your own domain to the `allowed_hosts` option, see [Installation & Configuration](Configuration).
+- The MQTT broker password is never sent to the browser.
 - HA API access is **read-only** via the Supervisor token (`SUPERVISOR_TOKEN`). The only write operation is toggling the configured `switch_entity` when using the smart plug feature.
 - All user-supplied inputs (annotations, library entries) are validated server-side with field length limits.
 - Shot IDs are validated as integers within the known range before any file operation.

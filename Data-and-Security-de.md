@@ -44,6 +44,8 @@ Port 8099 ist durch einen automatisch generierten API-Token geschützt:
 
 ### Sonstiges
 
+- **Hostnamen-Prüfung (ab v3.4.0):** Die App lehnt Anfragen für unbekannte Hostnamen ab (Schutz vor DNS-Rebinding). IP-Adressen, `localhost`, der Home-Assistant-Hostname und lokale Namen (`.local`, `.lan`, `.home.arpa`, `.fritz.box`) werden immer akzeptiert; eigene Domains trägst du in der Option `allowed_hosts` ein, siehe [Installation & Konfiguration](Configuration-de).
+- Das MQTT-Broker-Passwort wird nie an den Browser gesendet.
 - Der HA-API-Zugriff ist **ausschließlich lesend** via Supervisor-Token (`SUPERVISOR_TOKEN`). Die einzige Schreib-Operation ist das Schalten der konfigurierten `switch_entity` bei der Steckdosen-Steuerung.
 - Alle Benutzereingaben (Annotationen, Bibliothekseinträge) werden serverseitig mit Feldlängenlimits validiert.
 - Shot-IDs werden als ganze Zahlen im bekannten Bereich validiert bevor Datei-Operationen ausgeführt werden.

@@ -38,8 +38,9 @@ Beans with at least one rated shot show a **star rating** on the card — purely
 
 When there's enough shot history, a bean's card also shows its **best grinder + grind-setting combo** (e.g. "Best combo: Niche Zero @ 18 · Ø score 92") — computed by grouping the bean's shots by grinder and grind setting (rounded to the nearest 0.5) and averaging the shot score per group. A group needs at least 3 shots before it's shown, to keep the average from being noisy; only the single best combo is surfaced per bean.
 
-<!-- unreleased: publish with next release -->
 ## Shelf and bean sheet
+
+![Bean detail sheet with bags, stock and actions](images/bean-sheet.png)
 
 The bean tab is one **shelf**:
 
@@ -59,7 +60,6 @@ Adding or editing a bean happens in the same sheet (**New bean** / **Edit bean**
 In the bean form, **Cut out as sticker** turns the bean's photo into a transparent sticker that stands on the shelf without a background. The cut-out runs entirely in your browser with two small models that ship with the app, so nothing leaves your network; a progress bar shows the current step (**Step n of 3**), and the first cut-out takes longer than later ones. The editor lets you touch up the result with **Add** and **Remove** brushes (**Brush size**, **Undo**, **Start over**), compare with the **Original**, pinch to zoom and **Fit**; **Use sticker** replaces the stored photo. If a photo can't be cut out you can still use it as it is. Shop product photos on a plain or transparent background are cut out cleanly because the bag is found first and only that part is sent to the models.
 
 Frozen beans, the flat accent colours and the theme-aware badges are part of the same calmer look.
-<!-- /unreleased -->
 
 ## Enable/disable a bean
 

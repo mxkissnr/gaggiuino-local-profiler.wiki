@@ -38,8 +38,9 @@ Bohnen mit mindestens einem bewerteten Shot zeigen eine **Sterne-Bewertung** auf
 
 Bei ausreichend Shot-Historie zeigt die Bohnenkarte zusätzlich die **beste Mühle-plus-Mahlgrad-Kombination** (z.B. „Beste Kombo: Niche Zero @ 18 · Ø Score 92") — berechnet durch Gruppierung der Shots der Bohne nach Mühle und Mahlgrad (auf 0,5 gerundet) und Mittelung des Shot-Scores je Gruppe. Eine Gruppe braucht mindestens 3 Shots, bevor sie angezeigt wird, damit der Durchschnitt nicht verrauscht ist; pro Bohne wird nur die eine beste Kombination angezeigt.
 
-<!-- unreleased: publish with next release -->
 ## Regal und Bohnen-Sheet
+
+![Bohnen-Detail-Sheet mit Packungen, Bestand und Aktionen](images/bean-sheet.png)
 
 Der Bohnen-Tab ist ein einziges **Regal**:
 
@@ -59,7 +60,6 @@ Bohnen werden im selben Sheet angelegt und bearbeitet (**Neue Bohne** / **Bohne 
 Im Bohnenformular macht **Als Sticker freistellen** aus dem Foto der Bohne einen transparenten Sticker, der ohne Hintergrund im Regal steht. Das Freistellen läuft komplett in deinem Browser mit zwei kleinen Modellen, die in der App mitgeliefert werden — es verlässt nichts dein Netzwerk; ein Fortschrittsbalken zeigt den aktuellen Schritt (**Schritt n von 3**), und das erste Freistellen dauert länger als spätere. Im Editor lässt sich das Ergebnis mit den Pinseln **Hinzufügen** und **Wegnehmen** nachbessern (**Pinselgröße**, **Rückgängig**, **Neu beginnen**), mit dem **Original** vergleichen, per Pinch zoomen und **Einpassen**; **Sticker übernehmen** ersetzt das gespeicherte Foto. Lässt sich ein Foto nicht freistellen, kannst du es trotzdem so verwenden. Shop-Produktfotos auf einfarbigem oder transparentem Hintergrund werden sauber freigestellt, weil zuerst die Packung gefunden wird und nur dieser Ausschnitt an die Modelle geht.
 
 Eingefrorene Bohnen, die flachen Akzentfarben und die zum Theme passenden Badges gehören zum selben ruhigeren Look.
-<!-- /unreleased -->
 
 ## Bohne aktivieren/deaktivieren
 

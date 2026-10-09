@@ -28,6 +28,9 @@ curl http://<gaggiuino-ip>/api/shots/latest
 | `preheat_time` | Aufheizzeit in Minuten für den Vorheiz-Timer | `20` |
 | `enable_orders` | Bestellverwaltungs-Tab aktivieren | `false` |
 | `debug_logging` | Ausführliches Diagnose-Logging | `false` |
+| `allowed_hosts` | Zusätzliche Hostnamen, auf die die App antwortet, durch Kommas getrennt. Seit v3.4.0 lehnt die App Anfragen für unbekannte Hostnamen ab; sie antwortet immer auf IP-Adressen, `localhost`, ihren Home-Assistant-Hostnamen und lokale Netzwerknamen wie `.local`, `.lan`, `.home.arpa` oder `.fritz.box`. Trage hier deine eigene Domain ein, wenn du die App über einen Reverse Proxy erreichst, zum Beispiel `glp.example.com`. | leer |
+
+> **Vor dem Update auf v3.4.0:** Wenn du GLP unter einer eigenen Domain öffnest, zum Beispiel über einen Reverse Proxy, trage diese Domain gleich nach dem Update unter `allowed_hosts` ein, sonst funktioniert diese Adresse nicht mehr. Die Home-Assistant-Seitenleiste, IP-Adressen und lokale Namen funktionieren ohne Änderung weiter.
 
 ### Beispiel
 
