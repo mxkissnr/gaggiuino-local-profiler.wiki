@@ -6,6 +6,8 @@ Local shot profiling dashboard for [Gaggiuino](https://gaggiuino.github.io/)- an
 
 > **Heads-up — this requires a machine running Gaggiuino or GaggiMate firmware.** GLP does not work with stock espresso machines. [Gaggiuino](https://gaggiuino.github.io/) and [GaggiMate](https://github.com/jniebuhr/gaggimate) are open-source hardware mods for Gaggia Classic and similar machines. If your machine doesn't run either firmware yet, start there first. Since v2.0.0, GLP can manage **multiple machines** from one app instance — Gaggiuino has full support, GaggiMate is supported as well (see [Compatibility](Compatibility) for the tested firmware versions: GaggiMate v1.9.0 and current Gaggiuino releases).
 
+**Community:** questions, help, shots, beans, profiles and release announcements live on the [GLP Discord](https://discord.gg/CbPtWXKRev). Confirmed bugs and feature requests go to [GitHub issues](https://github.com/mxkissnr/gaggiuino-local-profiler/issues).
+
 ## Pages
 
 | | |
