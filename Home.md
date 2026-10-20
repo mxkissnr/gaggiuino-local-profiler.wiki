@@ -12,7 +12,7 @@ Local shot profiling dashboard for [Gaggiuino](https://gaggiuino.github.io/)- an
 
 | | |
 |---|---|
-| [Architecture](Architecture) | How app, integration, and Lovelace card work together |
+| [Architecture](Architecture) | How app, integration, and Lovelace cards work together |
 | [Features](Features) | Full feature list |
 | [Installation & Configuration](Configuration) | Setup, options, smart plug |
 | [Usage](Usage) | Shot archive, live mode, compare, fullscreen |
@@ -25,14 +25,14 @@ Local shot profiling dashboard for [Gaggiuino](https://gaggiuino.github.io/)- an
 
 ## GLP Ecosystem
 
-GLP consists of four components — install all of them for the full experience:
+GLP consists of four components — the two cards ship with the integration, so you only install the app and the integration:
 
 | Component | Description | Install |
 |---|---|---|
 | **GLP App** | Core — shot storage, coffee library, web UI, REST API | This app |
 | **GLP HA Integration** | HA sensors, events, automations, REST proxy for the cards | [HACS](https://github.com/mxkissnr/glp-integration) |
-| **GLP Lovelace Card** | Machine status and shot card for your dashboard | [HACS](https://github.com/mxkissnr/glp-lovelace-card) |
-| **GLP Order Card** | Customer-facing ordering card for your dashboard | [HACS](https://github.com/mxkissnr/glp-order-card) |
+| **GLP Shot Card** | Machine status and shot card for your dashboard | Bundled with the integration — [docs](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.md#shot-card) |
+| **GLP Order Card** | Customer-facing ordering card for your dashboard | Bundled with the integration — [docs](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.md#order-card) |
 
 → See [Architecture](Architecture) for a full diagram and explanation.
 
@@ -100,9 +100,9 @@ Version 2.22.0 adds automatic sync of descaling/backflush maintenance status fro
 
 Version 2.21.1 fixes bean stock not being deducted when a shot was retroactively assigned to a bean added after the shot was pulled, and fixes the frozen-portion badge/import-source text overflowing bean cards on narrow mobile viewports.
 
-Version 2.21.0 makes `POST /api/orders` persist a `beanId` field the [GLP Order Card](https://github.com/mxkissnr/glp-order-card) started sending for stable order-to-bean attribution — the backend was silently dropping it. It's resolved against the coffee library's actual beans (a stale or unknown id becomes `null` rather than failing the order) and now flows through to `GET /api/orders`/`/mine`. **No UI change in this release** — neither this app nor the Order Card display or edit `beanId` yet; this makes the data correct/stable for a future release to use. Also ships a large internal refactor (state, routes, SQL access, tests — no behavior change) and a CI coverage gate.
+Version 2.21.0 makes `POST /api/orders` persist a `beanId` field the [GLP Order Card](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.md#order-card) started sending for stable order-to-bean attribution — the backend was silently dropping it. It's resolved against the coffee library's actual beans (a stale or unknown id becomes `null` rather than failing the order) and now flows through to `GET /api/orders`/`/mine`. **No UI change in this release** — neither this app nor the Order Card display or edit `beanId` yet; this makes the data correct/stable for a future release to use. Also ships a large internal refactor (state, routes, SQL access, tests — no behavior change) and a CI coverage gate.
 
-Version 2.20.0 fixes two overlapping-request races on shared UI state — in the machine profile editor and the profile dial-in wizard, a rapid double-click or machine switch could resolve two in-flight requests out of order and overwrite fresh data with stale data. Both now use a monotonic request-token guard so only the still-current response gets applied. Also fixes the mobile sidebar drawer (shot list) sometimes being covered by the fixed bottom-nav bar. Adds a new backend endpoint, `POST /api/preheat/ready-by`, that lets a caller schedule an automatic preheat switch-on by a target wall-clock time — **this is a backend capability only in this release**; there's no UI to set it yet in this app, the [GLP HA Integration](https://github.com/mxkissnr/glp-integration), or the [GLP Shot Card](https://github.com/mxkissnr/glp-lovelace-card). It becomes usable once those two ship their scheduling UI in a following release.
+Version 2.20.0 fixes two overlapping-request races on shared UI state — in the machine profile editor and the profile dial-in wizard, a rapid double-click or machine switch could resolve two in-flight requests out of order and overwrite fresh data with stale data. Both now use a monotonic request-token guard so only the still-current response gets applied. Also fixes the mobile sidebar drawer (shot list) sometimes being covered by the fixed bottom-nav bar. Adds a new backend endpoint, `POST /api/preheat/ready-by`, that lets a caller schedule an automatic preheat switch-on by a target wall-clock time — **this is a backend capability only in this release**; there's no UI to set it yet in this app, the [GLP HA Integration](https://github.com/mxkissnr/glp-integration), or the [GLP Shot Card](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.md#shot-card). It becomes usable once those two ship their scheduling UI in a following release.
 
 Version 2.19.3 fixes two render races where the Coffee Library list or the Analytics machine-comparison card could stay empty for a whole session if their data finished loading just after you'd already switched to that view — both now re-render correctly once the data arrives.
 
@@ -194,8 +194,8 @@ Version 1.99.0–1.100.0 rounded out the coffee library: blend beans (multiple o
 
 - [GitHub — GLP App](https://github.com/mxkissnr/gaggiuino-local-profiler)
 - [GitHub — GLP HA Integration](https://github.com/mxkissnr/glp-integration)
-- [GitHub — GLP Lovelace Card](https://github.com/mxkissnr/glp-lovelace-card)
-- [GitHub — GLP Order Card](https://github.com/mxkissnr/glp-order-card)
+- [GLP Shot Card (docs)](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.md#shot-card)
+- [GLP Order Card (docs)](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.md#order-card)
 - [Releases & Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases)
 - [Issue Tracker](https://github.com/mxkissnr/gaggiuino-local-profiler/issues)
 - [Gaggiuino Project](https://gaggiuino.github.io/)

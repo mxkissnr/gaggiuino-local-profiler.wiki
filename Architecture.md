@@ -187,7 +187,7 @@ Endpoints, authentication and proxy paths in detail:
            │  machine_status)               │
            ▼                                │
   ┌─────────────────────────┐               │
-  │    GLP Lovelace Card    ├───────────────┘
+  │      GLP Shot Card      ├───────────────┘
   │    (custom card)        │  orders tab + bean info,
   │    reads switch_entity  │  same proxy — never calls
   │    from machine_status  │  the app directly
@@ -249,20 +249,20 @@ Fires a `gaggiuino_profiler_shot_completed` event after each shot — use it to 
 
 Since v1.30.0, the `Brewing` binary sensor is driven primarily by the app's SSE push rather than the 2 s REST poll it used before — see [Live data](#live-data-websocket-sse-and-mqtt) below.
 
-The integration also runs a REST proxy (`/api/glp/orders/*`, `/api/glp/shots/*`, `/api/glp/library/beans-info`) that the Lovelace Card always uses for its orders/bean data, and that the Order Card uses in zero-config mode (see below) instead of talking to the app directly. Each proxied sub-path is checked per HTTP method against a fixed allowlist derived from the real call sites in both cards; requests outside it are rejected with 400 before ever reaching the app (path-traversal fix, #65, shipped in v1.22.2).
+The integration also runs a REST proxy (`/api/glp/orders/*`, `/api/glp/shots/*`, `/api/glp/library/beans-info`) that the Shot Card always uses for its orders/bean data, and that the Order Card uses in zero-config mode (see below) instead of talking to the app directly. Each proxied sub-path is checked per HTTP method against a fixed allowlist derived from the real call sites in both cards; requests outside it are rejected with 400 before ever reaching the app (path-traversal fix, #65, shipped in v1.22.2).
 
 ## GLP Order Card
 
-**Repo:** [mxkissnr/glp-order-card](https://github.com/mxkissnr/glp-order-card) · Install via HACS
+**Source:** [glp-integration `cards/order/`](https://github.com/mxkissnr/glp-integration/tree/main/cards/order) · ships with the integration (no separate install)
 
-A custom Lovelace card for placing coffee orders against the queue the app manages — customers browse the menu and submit an order; baristas act on it from the Lovelace Card or the app's own UI. It talks to the app's REST API via `_fetch()`, choosing the path based on whether `glp_url` is configured:
+A custom Lovelace card for placing coffee orders against the queue the app manages — customers browse the menu and submit an order; baristas act on it from the Shot Card or the app's own UI. It talks to the app's REST API via `_fetch()`, choosing the path based on whether `glp_url` is configured:
 
 - **Zero-config** (no `glp_url` set): requests go through the HA Integration's `/api/glp/*` proxy, authenticated with the browser's existing HA session (`hass.fetchWithAuth`) — no separate GLP token needed.
 - **Direct-URL mode** (`glp_url` set): requests go straight to the app on port 8099, authenticated with the `X-GLP-Token` header (obtained from `/api/token`, or configured explicitly via `glp_token` since that endpoint only serves Supervisor-originating or already-authenticated callers).
 
-## GLP Lovelace Card
+## GLP Shot Card
 
-**Repo:** [mxkissnr/glp-lovelace-card](https://github.com/mxkissnr/glp-lovelace-card) · Install via HACS
+**Source:** [glp-integration `cards/shot/`](https://github.com/mxkissnr/glp-integration/tree/main/cards/shot) · ships with the integration (no separate install)
 
 A custom Lovelace card showing machine status, last shot summary, preheat progress and a power button. It never calls the app's REST API directly — machine status, shot data and preheat progress all come from the HA sensors the integration creates (it reads `switch_entity` from the `machine_status` sensor attribute). For its orders tab and bean info it uses the HA Integration's `/api/glp/*` proxy via `hass.fetchWithAuth`, the same as the Order Card's zero-config mode. The `glp_url` option, if set, is only used to render an "Open GLP ↗" link — it does not change how the card fetches data.
 
@@ -297,7 +297,7 @@ The app and the integration authenticate automatically — no configuration requ
 1. The app generates a random 64-character token at first start using Go's `crypto/rand` (OS-level CSPRNG — no predictable pattern) and persists it in `/data/api_token.txt`.
 2. `/api/status` is public and returns the token.
 3. The browser UI and the integration read the token from `/api/status` on startup and include it as `X-GLP-Token` on all subsequent requests.
-4. Requests via HA Ingress bypass the token check — HA already authenticated the user. The same applies to both cards when they go through the HA Integration's authenticated `/api/glp/*` proxy (the Lovelace Card always does this; the Order Card does it in zero-config mode, i.e. no `glp_url` set).
+4. Requests via HA Ingress bypass the token check — HA already authenticated the user. The same applies to both cards when they go through the HA Integration's authenticated `/api/glp/*` proxy (the Shot Card always does this; the Order Card does it in zero-config mode, i.e. no `glp_url` set).
 5. Direct-URL mode is the exception: only the Order Card can be configured this way (`glp_url` set) — it then needs a GLP token of its own (auto-fetched from `/api/token` where possible, otherwise the `glp_token` option).
 
 To rotate the token: delete `/data/api_token.txt` and restart the app.

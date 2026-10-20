@@ -12,7 +12,7 @@ Lokales Shot-Profiling-Dashboard für [Gaggiuino](https://gaggiuino.github.io/)-
 
 | | |
 |---|---|
-| [Architektur](Architecture-de) | Wie App, Integration und Lovelace-Karte zusammenspielen |
+| [Architektur](Architecture-de) | Wie App, Integration und Karten zusammenspielen |
 | [Features](Features-de) | Vollständige Feature-Übersicht |
 | [Installation & Konfiguration](Configuration-de) | Einrichtung, Optionen, Steckdosen-Steuerung |
 | [Verwendung](Usage-de) | Shot-Archiv, Live-Modus, Vergleich, Vollbild |
@@ -25,14 +25,14 @@ Lokales Shot-Profiling-Dashboard für [Gaggiuino](https://gaggiuino.github.io/)-
 
 ## GLP-Ökosystem
 
-GLP besteht aus vier Komponenten — alle installieren für das vollständige Erlebnis:
+GLP besteht aus vier Komponenten — die beiden Karten werden mit der Integration ausgeliefert, installiert werden also nur die App und die Integration:
 
 | Komponente | Beschreibung | Installation |
 |---|---|---|
 | **GLP App** | Kern — Shot-Speicher, Kaffee-Bibliothek, Web-UI, REST-API | Diese App |
 | **GLP HA-Integration** | HA-Sensoren, Events, Automationen, REST-Proxy für die Karten | [HACS](https://github.com/mxkissnr/glp-integration) |
-| **GLP Lovelace-Karte** | Maschinenstatus- und Shot-Karte fürs Dashboard | [HACS](https://github.com/mxkissnr/glp-lovelace-card) |
-| **GLP Order Card** | Kundenseitige Bestellkarte fürs Dashboard | [HACS](https://github.com/mxkissnr/glp-order-card) |
+| **GLP Shot Card** | Maschinenstatus- und Shot-Karte fürs Dashboard | In der Integration enthalten — [Doku](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.de.md#shot-card) |
+| **GLP Order Card** | Kundenseitige Bestellkarte fürs Dashboard | In der Integration enthalten — [Doku](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.de.md#order-card) |
 
 → Siehe [Architektur](Architecture-de) für das vollständige Diagramm und die Erklärung.
 
@@ -100,9 +100,9 @@ Version 2.22.0 synchronisiert den Entkalkungs-/Rückspül-Wartungsstatus automat
 
 Version 2.21.1 behebt, dass der Bohnenbestand nicht abgezogen wurde, wenn ein Shot nachträglich einer Bohne zugeordnet wurde, die erst nach dem Shot angelegt wurde, sowie ein Überlaufen des Frozen-Portion-Badges/Import-Quelltexts auf schmalen mobilen Bildschirmen.
 
-Version 2.21.0 sorgt dafür, dass `POST /api/orders` das `beanId`-Feld speichert, das die [GLP Order Card](https://github.com/mxkissnr/glp-order-card) für eine stabile Bestellung-zu-Bohne-Zuordnung sendet — das Backend hat es bisher stillschweigend verworfen. Es wird gegen die tatsächlichen Bohnen der Kaffeebibliothek aufgelöst (eine veraltete oder unbekannte ID wird zu `null`, statt die Bestellung fehlschlagen zu lassen) und fließt jetzt bis zu `GET /api/orders`/`/mine` durch. **Keine Oberflächenänderung in dieser Version** — weder diese App noch die Order Card zeigen oder bearbeiten `beanId` bisher; das sorgt für korrekte/stabile Daten, die eine künftige Version nutzen kann. Außerdem ein größeres internes Refactoring (State, Routen, SQL-Zugriff, Tests — ohne Verhaltensänderung) und ein CI-Coverage-Gate.
+Version 2.21.0 sorgt dafür, dass `POST /api/orders` das `beanId`-Feld speichert, das die [GLP Order Card](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.de.md#order-card) für eine stabile Bestellung-zu-Bohne-Zuordnung sendet — das Backend hat es bisher stillschweigend verworfen. Es wird gegen die tatsächlichen Bohnen der Kaffeebibliothek aufgelöst (eine veraltete oder unbekannte ID wird zu `null`, statt die Bestellung fehlschlagen zu lassen) und fließt jetzt bis zu `GET /api/orders`/`/mine` durch. **Keine Oberflächenänderung in dieser Version** — weder diese App noch die Order Card zeigen oder bearbeiten `beanId` bisher; das sorgt für korrekte/stabile Daten, die eine künftige Version nutzen kann. Außerdem ein größeres internes Refactoring (State, Routen, SQL-Zugriff, Tests — ohne Verhaltensänderung) und ein CI-Coverage-Gate.
 
-Version 2.20.0 behebt zwei Races bei überlappenden Requests auf gemeinsam genutztem UI-Zustand — im Maschinenprofil-Editor und im Profil-Dial-in-Assistenten konnte ein schneller Doppelklick oder Maschinenwechsel zwei laufende Anfragen in der falschen Reihenfolge auflösen und frische Daten mit veralteten überschreiben. Beide nutzen jetzt einen monoton steigenden Request-Token als Schutz, sodass nur die noch aktuelle Antwort übernommen wird. Behebt außerdem, dass das mobile Sidebar-Drawer (Shot-Liste) manchmal von der fixen unteren Navigationsleiste verdeckt wurde. Neu ist der Backend-Endpunkt `POST /api/preheat/ready-by`, mit dem sich ein automatisches Vorheiz-Einschalten zu einer Ziel-Uhrzeit planen lässt — **in dieser Version ist das nur eine Backend-Fähigkeit**; weder in dieser App noch in der [GLP HA Integration](https://github.com/mxkissnr/glp-integration) oder der [GLP Shot Card](https://github.com/mxkissnr/glp-lovelace-card) gibt es dafür bisher eine Oberfläche. Nutzbar wird es, sobald diese beiden ihre Planungs-Oberfläche in einer Folgeversion nachziehen.
+Version 2.20.0 behebt zwei Races bei überlappenden Requests auf gemeinsam genutztem UI-Zustand — im Maschinenprofil-Editor und im Profil-Dial-in-Assistenten konnte ein schneller Doppelklick oder Maschinenwechsel zwei laufende Anfragen in der falschen Reihenfolge auflösen und frische Daten mit veralteten überschreiben. Beide nutzen jetzt einen monoton steigenden Request-Token als Schutz, sodass nur die noch aktuelle Antwort übernommen wird. Behebt außerdem, dass das mobile Sidebar-Drawer (Shot-Liste) manchmal von der fixen unteren Navigationsleiste verdeckt wurde. Neu ist der Backend-Endpunkt `POST /api/preheat/ready-by`, mit dem sich ein automatisches Vorheiz-Einschalten zu einer Ziel-Uhrzeit planen lässt — **in dieser Version ist das nur eine Backend-Fähigkeit**; weder in dieser App noch in der [GLP HA Integration](https://github.com/mxkissnr/glp-integration) oder der [GLP Shot Card](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.de.md#shot-card) gibt es dafür bisher eine Oberfläche. Nutzbar wird es, sobald diese beiden ihre Planungs-Oberfläche in einer Folgeversion nachziehen.
 
 Version 2.19.3 behebt zwei Render-Races, bei denen die Kaffeebibliothek-Liste oder die Maschinen-Vergleichskarte in Analytics für die ganze Sitzung leer bleiben konnte, wenn ihre Daten kurz nach dem Wechsel in die jeweilige Ansicht fertig geladen wurden — beide rendern jetzt korrekt nach, sobald die Daten eintreffen.
 
@@ -194,8 +194,8 @@ Version 1.99.0–1.100.0 haben die Kaffee-Bibliothek abgerundet: Blend-Bohnen (m
 
 - [GitHub — GLP App](https://github.com/mxkissnr/gaggiuino-local-profiler)
 - [GitHub — GLP HA-Integration](https://github.com/mxkissnr/glp-integration)
-- [GitHub — GLP Lovelace-Karte](https://github.com/mxkissnr/glp-lovelace-card)
-- [GitHub — GLP Order Card](https://github.com/mxkissnr/glp-order-card)
+- [GLP Shot Card (Doku)](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.de.md#shot-card)
+- [GLP Order Card (Doku)](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.de.md#order-card)
 - [Releases & Changelog](https://github.com/mxkissnr/gaggiuino-local-profiler/releases)
 - [Issues & Feedback](https://github.com/mxkissnr/gaggiuino-local-profiler/issues)
 - [Gaggiuino Projekt](https://gaggiuino.github.io/)
