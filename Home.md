@@ -30,7 +30,7 @@ GLP consists of four components — the two cards ship with the integration, so 
 | Component | Description | Install |
 |---|---|---|
 | **GLP App** | Core — shot storage, coffee library, web UI, REST API | This app |
-| **GLP HA Integration** | HA sensors, events, automations, REST proxy for the cards | [HACS](https://github.com/mxkissnr/glp-integration) |
+| **GLP HA Integration** | HA sensors, events, automations, REST proxy for the cards | [Marketplace / HACS](https://github.com/mxkissnr/glp-integration) |
 | **GLP Shot Card** | Machine status and shot card for your dashboard | Bundled with the integration — [docs](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.md#shot-card) |
 | **GLP Order Card** | Customer-facing ordering card for your dashboard | Bundled with the integration — [docs](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.md#order-card) |
 
@@ -49,6 +49,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 ```
 
 ## What's new?
+
+Version 3.6.0 adds mixing beans in one shot: split a dose over up to four beans, set the grams of each, and every bag is deducted by its own share. Mixed shots name every bean in the shot list, detail, CSV export and share card, and stay out of per-bean ratings and grind suggestions. Photos can now be taken with a camera inside the app, you can set your own bean freshness windows and low-stock threshold in Settings, and the guest kiosk can use its own orders-only key with a ready-made link. Released images carry a signed build attestation and an SBOM. Shots sync again after the machine's shot history was cleared, and restoring a JSON backup keeps the shot photos.
 
 Version 3.5.1 is a fix release. A bag's roast date can be corrected after the first shot, machine settings answer at once when the machine is switched off, and the Live page, the language switch and imported maintenance labels now follow your changes without a reload. Security: the live-update stream no longer accepts the API token in the address, and the app is built with Go 1.27.3.
 

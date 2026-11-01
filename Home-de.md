@@ -30,7 +30,7 @@ GLP besteht aus vier Komponenten — die beiden Karten werden mit der Integratio
 | Komponente | Beschreibung | Installation |
 |---|---|---|
 | **GLP App** | Kern — Shot-Speicher, Kaffee-Bibliothek, Web-UI, REST-API | Diese App |
-| **GLP HA-Integration** | HA-Sensoren, Events, Automationen, REST-Proxy für die Karten | [HACS](https://github.com/mxkissnr/glp-integration) |
+| **GLP HA-Integration** | HA-Sensoren, Events, Automationen, REST-Proxy für die Karten | [Marketplace / HACS](https://github.com/mxkissnr/glp-integration) |
 | **GLP Shot Card** | Maschinenstatus- und Shot-Karte fürs Dashboard | In der Integration enthalten — [Doku](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.de.md#shot-card) |
 | **GLP Order Card** | Kundenseitige Bestellkarte fürs Dashboard | In der Integration enthalten — [Doku](https://github.com/mxkissnr/glp-integration/blob/main/DOCS.de.md#order-card) |
 
@@ -49,6 +49,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 ```
 
 ## Was ist neu?
+
+Version 3.6.0 bringt Bohnenmischungen in einem Bezug: Verteile eine Dosis auf bis zu vier Bohnen, trage die Gramm jeder Bohne ein, und jeder Beutel wird mit seinem eigenen Anteil abgebucht. Gemischte Bezüge nennen jede Bohne in Shot-Liste, Detail, CSV-Export und Teilen-Karte und bleiben außen vor bei der Bewertung pro Bohne und bei Mahlgrad-Vorschlägen. Fotos lassen sich jetzt mit einer Kamera direkt in der App aufnehmen, in den Einstellungen legst du eigene Frische-Fenster und die Schwelle für fast leere Beutel fest, und der Gast-Kiosk kann einen eigenen Nur-Bestellungen-Schlüssel mit fertigem Link nutzen. Veröffentlichte Images tragen eine signierte Build-Attestierung und eine SBOM. Shots synchronisieren wieder, nachdem der Shot-Verlauf der Maschine gelöscht wurde, und das Wiederherstellen eines JSON-Backups behält die Shot-Fotos.
 
 Version 3.5.1 ist ein Fehlerkorrektur-Release. Das Röstdatum eines Gebindes lässt sich nach dem ersten Shot korrigieren, die Maschineneinstellungen antworten sofort, wenn die Maschine ausgeschaltet ist, und die Live-Seite, der Sprachwechsel und übernommene Wartungsbezeichnungen folgen deinen Änderungen jetzt ohne Neuladen. Sicherheit: Der Live-Update-Stream akzeptiert den API-Token nicht mehr in der Adresse, und die App wird mit Go 1.27.3 gebaut.
 

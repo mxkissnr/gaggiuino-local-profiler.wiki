@@ -81,7 +81,7 @@ Alternativer Chart-Tab: Druck (Y) vs. Pumpenfluss (X). Zeigt die Extraktionssign
 | Channeling erkannt | Puck-Vorbereitung prüfen |
 
 ## Röstdatum & Frische
-Tage seit Röstung als farbiger Badge. Grün = 7–21 Tage (optimales Fenster). **Seit v2.14.0** pausiert die Tageszählung des Badges für die Zeit, die [eingefrorene Portionen](Coffee-Library-de) einer Packung eingefroren waren — siehe [Kaffee-Bibliothek](Coffee-Library-de).
+Tage seit Röstung als farbiger Badge. Grün = 7–21 Tage (optimales Fenster). **Seit v2.14.0** pausiert die Tageszählung des Badges für die Zeit, die [eingefrorene Portionen](Coffee-Library-de) einer Packung eingefroren waren — siehe [Kaffee-Bibliothek](Coffee-Library-de). **Seit v3.6.0** legst du Frische-Bereiche und die Grammzahl für „fast leer" in Einstellungen → Bohnen-Frische selbst fest. Ein Bezug lässt sich außerdem auf bis zu vier Bohnen aufteilen, jeder Beutel wird mit seinen eigenen Gramm abgebucht, und Fotos lassen sich mit einer Kamera direkt in der App aufnehmen.
 
 ## Shot-Suche
 Sidebar-Filter nach Profilname, Kaffee/Bohne oder Mühle — live beim Tippen. **Seit v2.14.0** setzt ein Klick auf den Namen einer Bohne in der [Kaffee-Bibliothek](Coffee-Library-de) zusätzlich einen anklickbar entfernbaren Bohnenfilter in der Sidebar, kombiniert mit der Textsuche.
