@@ -53,7 +53,7 @@ Ein Tipp auf eine Bohne öffnet ihr **Detail-Sheet**: oben Foto, Herkunft, Name,
 
 **Archivieren** ersetzt den unten unter *Bohne aktivieren/deaktivieren* beschriebenen Augen-Toggle: Eine archivierte Bohne wandert in den Archiv-Bereich, statt ausgeblendet zu werden, und **Wiederherstellen** stellt sie zurück ins Regal.
 
-Bohnen werden im selben Sheet angelegt und bearbeitet (**Neue Bohne** / **Bohne bearbeiten**), mit dem Foto oben und immer erreichbarem **Speichern**. Ein Foto lässt sich schon beim Anlegen der Bohne hinzufügen. **Speichern und Packung hinzufügen** speichert die Bohne und öffnet das Packungsformular. Bohnenfotos werden im 3:4-Format der Packung zugeschnitten.
+Bohnen werden im selben Sheet angelegt und bearbeitet (**Neue Bohne** / **Bohne bearbeiten**), mit dem Foto oben und immer erreichbarem **Speichern**. Ein Foto lässt sich schon beim Anlegen der Bohne hinzufügen. **Speichern und Packung hinzufügen** speichert die Bohne und öffnet das Packungsformular. Bohnenfotos werden im 3:4-Format der Packung zugeschnitten. Beim Speichern einer neuen Bohne fragt GLP gleich nach der Packung, das Röstdatum ist vorausgefüllt. Gespeicherte Fotos lassen sich jederzeit neu zuschneiden; GLP behält das Original.
 
 ### Foto als Sticker
 

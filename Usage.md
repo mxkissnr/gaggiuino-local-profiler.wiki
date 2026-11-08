@@ -18,7 +18,7 @@ When sorted by "Newest", shots older than the current calendar month collapse in
 
 ### Shot photo
 
-Each shot can have a photo attached (e.g. the cup/crema) — uploaded from the annotation panel below the chart. Picking a file opens a crop editor first: zoom (slider, scroll wheel, or pinch) and drag to pan, against a live circular guide matching the thumbnail shape, before confirming with **Apply**. The cropped photo is then shown as a thumbnail with a remove button, and as a small round thumbnail next to that shot in the sidebar list. Click the thumbnail in the annotation panel to open it fullscreen in a lightbox (close via backdrop click, the close button, or Escape).
+Each shot can have a photo attached (e.g. the cup/crema) — uploaded from the annotation panel below the chart. Picking a file opens a crop editor first: zoom (slider, scroll wheel, or pinch) and drag to pan, against a live circular guide matching the thumbnail shape, before confirming with **Apply**. The cropped photo is then shown as a thumbnail with a remove button, and as a small round thumbnail next to that shot in the sidebar list. Click the thumbnail in the annotation panel to open it fullscreen in a lightbox (close via backdrop click, the close button, or Escape). A saved photo can be cropped again at any time with **Crop photo**; GLP keeps the original.
 
 ### Share card
 
