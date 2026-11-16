@@ -53,7 +53,7 @@ Tapping a bean opens its **detail sheet**: photo, origin, name, badges and stock
 
 **Archive** replaces the eye toggle described under *Enable/disable a bean* below: an archived bean moves to the archive section instead of being hidden, and **Restore** puts it back on the shelf.
 
-Adding or editing a bean happens in the same sheet (**New bean** / **Edit bean**), with the photo on top and **Save** always in reach. A photo can be added right when you create the bean. **Save and add bag** saves the bean and opens the bag form. Bean photos are cropped to the bag's 3:4 shape. Saving a new coffee asks for its bag straight away, with the roast date filled in. Saved photos can be re-cropped at any time; GLP keeps the original.
+Adding a bean happens in the sheet **New bean**, with the photo on top and **Save** always in reach. Editing an existing bean, grinder, basket, puck screen or recipe has no Save button: each change is saved by itself, and the form shows whether it was saved or could not be saved. A photo can be added right when you create the bean. **Save and add bag** saves the bean and opens the bag form. Bean photos are cropped to the bag's 3:4 shape. Saving a new coffee asks for its bag straight away, with the roast date filled in. Saved photos can be re-cropped at any time; GLP keeps the original.
 
 ### Photo as sticker
 
