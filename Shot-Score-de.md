@@ -20,7 +20,7 @@ Automatischer 0–100 Score, oben rechts in der Profil-Ansicht, als farbige Pill
 |---|---|---|---|
 | **Extraktionsdruck** | 25 % | 7–9,5 bar (Ø der Werte ≥ 5 bar) | 100 bei Optimum, lineare Abwertung außerhalb |
 | **Temperatur** | 20 % | stabil **und** am Ziel | Stabilität (σ) kombiniert mit Genauigkeit ggü. (in Prioritätsreihenfolge) der eigenen Zielkurve des Shots, der eigenen `brewTempC`-Empfehlung der Bohne aus der Bibliothek (sofern gesetzt) oder einem Ersatzband 90–96 °C |
-| **Bezugsdauer** | 20 % | 25–35 s | 100 bei Optimum, 82 bei 20–25 s oder 35–42 s |
+| **Bezugsdauer** | 20 % | 25–35 s, oder die eigene Zielzeit des Profils, sofern gesetzt (v3.9.0, siehe [Funktionen](Features-de#zielzeit-pro-profil-v390)) | 100 bei Optimum, 82 bei 20–25 s oder 35–42 s |
 | **Dose → Yield-Ratio** | 20 % | 1:1,8 – 1:2,5, oder die eigene `brewRatio`-Empfehlung der Bohne (sofern gesetzt) | Nur wenn Dosis eingetragen |
 | **Extraction Yield (EY)** | 20 % | 18–22 % (SCA „Golden Cup") | Nur wenn TDS **und** Dosis eingetragen |
 | **Channeling** | 15 % | kein Channeling | 100 (keins) oder 20 (erkannt) |

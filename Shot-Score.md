@@ -20,7 +20,7 @@ Each shot automatically receives a score from 0–100, shown in the top right of
 |---|---|---|---|
 | **Extraction pressure** | 25 % | 7–9.5 bar (avg of values ≥ 5 bar) | 100 at optimum, linear penalty outside |
 | **Temperature** | 20 % | stable **and** on target | stability (σ) combined with accuracy vs. (in priority order) the shot's own target curve, the coffee bean's own `brewTempC` recommendation from the Library when set, or a fallback 90–96 °C band |
-| **Shot duration** | 20 % | 25–35 s | 100 at optimum, 82 at 20–25 s or 35–42 s |
+| **Shot duration** | 20 % | 25–35 s, or the profile's own target time when set (v3.9.0, see [Features](Features#target-time-per-profile-v390)) | 100 at optimum, 82 at 20–25 s or 35–42 s |
 | **Dose → yield ratio** | 20 % | 1:1.8 – 1:2.5, or the coffee bean's own `brewRatio` recommendation when set | Only when dose is entered in annotations |
 | **Extraction Yield (EY)** | 20 % | 18–22 % (SCA "Golden Cup") | Only when TDS **and** dose are entered |
 | **Channeling** | 15 % | no channeling | 100 (none) or 20 (detected) |

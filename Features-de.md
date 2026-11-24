@@ -134,6 +134,13 @@ Ein „Profile"-Tab in der Kaffee-Bibliothek listet die Brühprofile auf der Mas
 
 **Duplizieren (ab v3.2.0):** Ein „Duplizieren"-Button auf jedem Profil in der Liste öffnet den Editor mit den Werten dieses Profils vorausgefüllt — ID geleert, Name mit „(Copy)" ergänzt —, sodass das Senden ein neues Profil anlegt statt das Original zu überschreiben. Funktioniert gleich für Gaggiuino- und GaggiMate-Profile.
 
+## Zielzeit pro Profil (v3.9.0)
+Profile, die länger oder kürzer laufen sollen als ein klassischer Espresso (adaptiv, Blooming, Hebel, Turbo), können ihre eigene **Zielzeit** bekommen: im **Profile**-Tab der Bibliothek das ⋯-Menü eines Profils öffnen, **Zielzeit** wählen und ein Fenster in ganzen Sekunden (5 bis 300) eintragen. Das Fenster gehört zu diesem Profilnamen auf der aktiven Maschine: derselbe Name auf einer anderen Maschine behält seine eigene Einstellung, und der Abgleich ignoriert Groß-/Kleinschreibung und Leerzeichen am Rand. Die Profilzeile zeigt das Fenster.
+
+Mit einem Fenster messen drei Dinge die Zeit eines Shots daran statt am klassischen 25–35 s: der Zeitanteil der Bewertung (volle Punkte im Fenster, danach dieselben Stufen wie bisher, gemessen von seinen Rändern), der Mahlgrad-Tipp auf der Shot-Seite und das Zielfenster des Geführten Einwähl-Assistenten. Setzen, Ändern oder Entfernen eines Fensters bewertet auch die früheren Shots dieses Profils neu. Die Shot-Seite zeigt das Fenster neben der Dauer, zum Beispiel 45 s / 40–48 s. Ohne Fenster ändert sich nichts.
+
+Utility-Profile (Flush, Backflush) haben keine Zielzeit, und ein umbenanntes Profil startet ohne. Das Fenster liegt in GLP und ist in Backups enthalten; an die Maschine wird es nie gesendet. Die Brühzeit einer Bohne und die Zielzeit eines Rezepts bleiben informativ und ändern die Bewertung nicht.
+
 ## Profil-Dial-In-Assistent
 Geschwister-Assistent zum Geführten Einwählen, geöffnet über einen 🧪-Button auf jedem Profil in der Profile-Tab-Liste — stimmt die Phasen eines Maschinenprofils anhand echter Test-Shots ab statt des Mahlgrads. Jede Runde: Test-Shot bestätigen (nie automatisch zugeordnet), Score sehen, und einordnen wie er geschmeckt hat (ausgewogen/sauer/bitter/wässrig/Channeling). Die Einordnung ergibt genau eine konkrete Phasen-Anpassung (z. B. Preinfusion verlängern, Ramp-Druck erhöhen/senken, Fluss-Restriktion der Decline-Phase anziehen), fachlich fundiert, mit einer Schrittgröße die sich bei Richtungswechsel halbiert. Eine angenommene Runde sendet das aktualisierte Profil sofort an die Maschine — live gegen echte Hardware verifiziert.
 

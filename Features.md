@@ -138,6 +138,13 @@ A "Profiles" tab in the Coffee Library lists the brew profiles on the machine wi
 
 **Duplicate (v3.2.0+):** a "Duplicate" button on any profile in the list opens the editor pre-filled with that profile's own values — id cleared, name suffixed "(Copy)" — so sending it creates a new profile instead of overwriting the source. Works the same way for both Gaggiuino and GaggiMate profiles.
 
+## Target Time per Profile (v3.9.0)
+Profiles built to run longer or shorter than a classic espresso (adaptive, blooming, lever, turbo) can get their own **target time**: in the Coffee Library's **Profiles** tab, open a profile's ⋯ menu, choose **Target time** and enter a window in whole seconds (5 to 300). The window belongs to that profile name on the active machine: the same name on another machine keeps its own setting, and matching ignores upper/lower case and surrounding spaces. The profile row shows the window.
+
+With a window set, three things measure a shot's time against it instead of the classic 25–35 s: the time part of the shot score (full marks inside the window, then the same steps as before, measured from its edges), the grind advice on the shot page, and the target band of the Guided Dial-In wizard. Setting, changing or removing a window rescores that profile's earlier shots too. The shot page shows the window next to the duration, for example 45 s / 40–48 s. Without a window nothing changes.
+
+Utility profiles (flush, backflush) have no target time, and a renamed profile starts without one. The window is stored in GLP and included in backups; it is never sent to the machine. A bean's brew time and a recipe's target time stay informational and do not change the score.
+
 ## Profile Dial-In Wizard
 Sibling to the Guided Dial-In wizard, opened via a 🧪 button on any profile in the Profiles tab's list — tunes a machine profile's phases against real trial shots instead of grind. Each round: confirm the trial shot (never auto-matched), see its score, and pick how it tasted (balanced/sour/bitter/watery/channeling). The pick maps to exactly one concrete phase adjustment (e.g. lengthen preinfusion, raise/lower ramp pressure, tighten the decline flow restriction), grounded in extraction science, with a binary-search step size that halves on direction reversal. Accepting a round sends the updated profile straight back to the machine before the next round starts waiting — live-verified against real hardware.
 
