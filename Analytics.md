@@ -58,6 +58,8 @@ The world outline is bundled with the app (`countries-110m.json`, converted clie
 
 Countries whose outline crosses the antimeridian (Russia's Arctic islands, Fiji) used to render a stray straight line spanning the full width of the map, since the raw conversion doesn't cut those rings at the date line. Their rings are now split and closed properly before drawing, so the map is clean regardless of which countries have origin data.
 
+The home point ("Your cup") uses the home country you choose in Settings → Appearance (v3.10.0): **Automatic**, a country, or **None**. The choice is the same on every device. The country count always matches the countries shown under the current filter.
+
 ## Grinder Stats
 
 Cards grouped by grinder (from annotations), mirroring the Bean Stats layout.

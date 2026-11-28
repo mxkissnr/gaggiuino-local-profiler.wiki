@@ -107,6 +107,9 @@ Mühlennamen speichern für die schnelle Auswahl im **Mühle**-Annotationsfeld u
 - **Foto** — direkter Upload vom eigenen Gerät (es gibt keinen URL-Import für Mühlen wie bei Bohnen), mit Zoom/Pan-Zuschnitt vor dem Speichern (derselbe Zuschneide-Editor wie bei Shot-/Bohnenfotos); geprüft gegen dieselbe Content-Type-Whitelist und Größenbeschränkung wie Bohnenbilder; ein Klick auf das Thumbnail öffnet es als Vollbild-Lightbox wie bei Shot-/Bohnenfotos (seit v2.9.0)
 - **Mahlscheiben-Verschleiß** — eine Zeile „🔩 N Shots · X g seit letztem Mahlscheiben-Wechsel", getrennt vom kalender-/shot-basierten Reinigungsplan unter [Wartung](Features-de#wartungs-tracker) erfasst, da Mahlscheiben durch kumulativen Durchsatz stumpf werden, nicht durch Zeit. Ein „Mahlscheiben erneuert"-Button setzt den Zähler zurück.
 
+### Mahlgrad-Skala (v3.10.0)
+Eine Mühle kann eine **Mahlgrad-Skala** haben: gestuft, stufenlos oder **Einstellrad**. Eine Einstellrad-Skala passt zu Mühlen, die in Teilen ablesen, etwa eine Zahl mit Strichen (`8.3`, dazwischen `8.2,5`), Umdrehung.Zahl.Klick (`1.2.3`) oder eine Zahl mit Buchstabe (`12E`). Das Mühlenformular zeigt nur die Felder der gewählten Skala, eine Auswahl **Gängiges Layout** füllt sie für die üblichen Layouts, und eine Beispielzeile zeigt, wie Einstellungen geschrieben werden. Mahlgrad-Empfehlung und geführtes Einwählen zählen in der kleinsten Stufe des Rads.
+
 ## Siebe & Puck Screens
 
 Zwei weitere Bibliotheks-Tabs katalogisieren deinen Sieb- und Puck-Screen-Bestand nach demselben Liste-plus-Bearbeiten/Löschen-plus-Foto-Muster wie Mühlen:

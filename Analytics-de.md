@@ -55,6 +55,8 @@ Der Weltumriss ist mit der App gebündelt (`countries-110m.json`, clientseitig v
 
 Länder, deren Umriss den Antimeridian kreuzt (Russlands arktische Inseln, Fidschi), zeigten früher eine störende gerade Linie über die gesamte Kartenbreite, da die rohe Konvertierung diese Ringe nicht an der Datumsgrenze durchtrennt. Ihre Ringe werden jetzt vor dem Zeichnen korrekt aufgeteilt und geschlossen, sodass die Karte unabhängig davon sauber bleibt, welche Länder Herkunftsdaten haben.
 
+Der Heimatpunkt („Deine Tasse") nutzt das Heimatland, das du unter Einstellungen → Darstellung wählst (v3.10.0): **Automatisch**, ein Land oder **Keine**. Die Wahl gilt auf jedem Gerät. Die Länderzahl passt immer zu den Ländern, die unter dem aktuellen Filter gezeigt werden.
+
 ## Mühlen-Auswertung
 
 Kacheln gruppiert nach Mühle (aus den Annotationen), analog zur Bohnen-Auswertung.

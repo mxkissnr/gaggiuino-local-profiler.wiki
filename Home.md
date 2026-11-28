@@ -50,6 +50,8 @@ curl http://<gaggiuino-ip>/api/shots/latest
 
 ## What's new?
 
+Version 3.10.0 brings grinder scales for dials that read in parts, quick rating in two taps right after a shot, an anonymised shot donation file for improving the score, a home country setting for the coffee world map, and dates and times that follow your browser region. It also works with the newest Gaggiuino firmware and fixes the power button with several machines and sideways scrolling on phones.
+
 Version 3.9.0 gives every page one consistent look: buttons, chips, badges, menus and dialogs now look and work the same everywhere, and Shots, Live, Orders and the profile editors are laid out like Home Assistant pages, with the verdict or the machine state at the top. Profiles can have their own target shot time, two beans can be compared side by side, and the shared shot card matches the shot page. GaggiMate machines on firmware v1.10.0 get their maintenance counters reset when you mark backflush or descaling done, and the Live tab shows their system state. Saving a Gaggiuino profile in the editor updates it again instead of creating a copy, and the profile editors open while the machine is off.
 
 Version 3.8.0 brings a new Settings page in the style of Home Assistant, a clearer Dial-In page and achievements overview, and a library that saves your changes by itself. Beans now know their roast level and the profiles that worked for them, grinders get a default and their own grind scale, and you can tag how a shot tasted (sour, bitter, balanced or thin) so the grind advice takes it into account.

@@ -107,6 +107,9 @@ Store grinder names for quick selection in the **Grinder** annotation field and 
 - **Photo** — direct upload from your device (there's no URL import for grinders like beans have), with a zoom/pan crop step before the photo is saved (same crop editor as shot/bean photos); validated against the same content-type whitelist and size cap as bean images; click the thumbnail to open it fullscreen in the same lightbox used for shot/bean photos (since v2.9.0)
 - **Burr wear** — a "🔩 N shots · X g since last burr swap" line, tracked independently from the calendar/shot-count-based cleaning schedule in [Maintenance](Features#maintenance-tracker) since burrs dull with cumulative throughput, not time. A "Burrs replaced" button resets the counter.
 
+### Grind scale (v3.10.0)
+A grinder can have a **grind scale**: stepped, stepless or **dial**. A dial scale fits grinders that read in parts, such as number and ticks (`8.3`, in between `8.2,5`), rotation.number.click (`1.2.3`) or number plus letter (`12E`). The grinder form shows only the fields of the chosen scale, a **Common layout** picker fills them for the usual layouts, and an example line shows how settings are written. Grind advice and the guided dial-in count in the dial's smallest step.
+
 ## Baskets & Puck Screens
 
 Two further Library tabs catalogue your basket and puck-screen inventory, laid out the same list-plus-edit/delete-plus-photo way Grinders are:
