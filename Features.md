@@ -30,7 +30,10 @@ An alternative to the WebSocket connection above for getting live sensor/system 
 New shots load automatically when `sensor.gaggiuino_latest_shot_id` rises (requires the [Gaggiuino HA integration](https://github.com/mxkissnr/glp-integration)). Manual sync also available.
 
 ## Compare Mode
-Overlay two shots side by side in the chart. Click **⇄** to enter compare mode, then select Shot B from the sidebar.
+Compare two shots side by side. Click **⇄** to enter compare mode, then select Shot B from the sidebar. The two shots are named A and B, the verdict says which one scored higher, and the change for recipe, process and result is listed next to the chart.
+
+## Addresses and the Back button
+Every view and every shot has its own address, so you can bookmark it, share it or reload the page and land in the same place. Back closes an open sheet or dialog first and then returns to the previous view instead of leaving the app.
 
 ## Ghost Curve & Delta Chips
 When an earlier shot with the same profile exists on the same machine, the shot detail compares against it automatically: a score delta chip on the verdict header, signed delta chips on pressure/flow/temperature, and the previous shot's curves overlaid on the chart as a dashed ghost. This works independently of the explicit Compare Mode.

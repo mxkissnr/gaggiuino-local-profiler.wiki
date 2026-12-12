@@ -33,4 +33,4 @@ Automatischer 0–100 Score, oben rechts in der Profil-Ansicht, als farbige Pill
 
 **Bohnen-Zielwert (v2.12.0):** Hat die Bohne des Shots (über die Annotation) eine eigene `brewTempC`- und/oder `brewRatio`-Empfehlung in der [Coffee Library](Coffee-Library-de) gesetzt, wird diese als Zielwert für Temperatur-Genauigkeit und Ratio genutzt statt des generischen Ersatzbands — die eigene Zieltemperaturkurve des Shots hat weiterhin Vorrang vor beidem. Eine Bohne ohne diese Felder wird exakt wie bisher bewertet. Seit v2.13.0 zeigt ein Zielsymbol-Badge neben der Verdict-Header-Überschrift (Tooltip: „Gegen die eigene Zubereitungsempfehlung dieser Bohne bewertet"), wann das für den gerade angezeigten Shot der Fall war.
 
-**Test-Shots:** Kein Score bei fehlendem Extraktionsdruck (≥ 5 bar).
+**Test-Shots:** Kein Score bei fehlendem Extraktionsdruck (≥ 5 bar). Ein Shot unter 8 Sekunden gilt als abgebrochen: Er bekommt keinen Score und zählt nicht in den Statistiken.

@@ -35,7 +35,7 @@ Each shot automatically receives a score from 0–100, shown in the top right of
 
 **Bean-aware target (v2.12.0):** When the shot's coffee bean (via its annotation) has its own `brewTempC` and/or `brewRatio` recommendation set in the [Coffee Library](Coffee-Library), that becomes the target for the temperature-accuracy and ratio factors instead of the generic fallback band — the shot's own recorded target-temperature curve still takes priority over both. A bean with neither field set scores exactly as before. Since v2.13.0, a target-icon badge next to the verdict header's headline (tooltip: "Scored against this bean's own brew target") shows whenever this happened for the shot being viewed.
 
-**Test shots:** The score is not shown for shots without active extraction pressure (≥ 5 bar). Idle or aborted shots show no score pill.
+**Test shots:** The score is not shown for shots without active extraction pressure (≥ 5 bar). Idle or aborted shots show no score pill. A shot shorter than 8 seconds counts as aborted: it gets no score and is left out of the statistics.
 
 ## Channeling detection
 

@@ -27,7 +27,10 @@ Eine Alternative zur obigen WebSocket-Verbindung, um Live-Sensor-/Systemdaten vo
 Neue Shots werden automatisch geladen wenn `sensor.gaggiuino_latest_shot_id` steigt (erfordert die [Gaggiuino HA-Integration](https://github.com/mxkissnr/glp-integration)). Manueller Sync ebenfalls möglich.
 
 ## Vergleichsmodus
-Zwei Shots überlagert im Chart. **⇄**-Button klicken, dann Shot B aus der Sidebar wählen.
+Zwei Shots nebeneinander vergleichen. **⇄**-Button klicken, dann Shot B aus der Sidebar wählen. Die beiden Shots heißen A und B, das Urteil sagt, welcher besser abgeschnitten hat, und die Veränderung bei Rezept, Prozess und Ergebnis steht neben dem Chart.
+
+## Adressen und die Zurück-Taste
+Jede Ansicht und jeder Shot hat eine eigene Adresse, die du als Lesezeichen speichern, weitergeben oder neu laden kannst und wieder an derselben Stelle landest. Zurück schließt zuerst ein offenes Sheet oder einen Dialog und führt erst dann zur vorherigen Ansicht, statt die App zu verlassen.
 
 ## Ghost-Kurve & Delta-Chips
 Gibt es auf derselben Maschine einen früheren Shot mit demselben Profil, vergleicht die Shot-Ansicht automatisch damit: ein Score-Delta-Chip im Verdict-Header, vorzeichenbehaftete Delta-Chips für Druck/Fluss/Temperatur und die Kurven des Vorgängers als gestrichelte Ghost-Kurve im Chart. Das läuft unabhängig vom expliziten Vergleichsmodus.
