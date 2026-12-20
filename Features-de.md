@@ -185,3 +185,17 @@ GLP läuft auch ohne Home-Assistant-Supervisor — HA Container, HA Core, Unraid
 
 ## Datenpersistenz
 Shots und Annotationen überstehen App-Updates und Container-Neustarts — alle Daten liegen in `/data/` (persistenter HA-Speicher).
+
+## Funktionen mit Docker standalone
+
+Alles rund um Maschinen, Shots, Kaffee-Bibliothek, Statistiken und Backups funktioniert gleich. Ohne Home Assistant Supervisor unterscheiden sich diese Punkte:
+
+| Funktion | Docker standalone |
+|---|---|
+| Auto-Sync, Steckdosen-Steuerung, Push-Benachrichtigungen | Brauchen `GLP_HA_URL` und `GLP_HA_TOKEN` (Long-Lived Access Token aus Home Assistant) |
+| Seitenleisten-Panel | Nicht verfügbar; `http://<docker-host>:8099` per [Webseiten-Karte](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/README.md#embed-in-ha-dashboard) einbetten |
+| MQTT | Keine automatische Erkennung; Broker unter **Einstellungen → MQTT** eintragen |
+| GLP-Integration und Karten | Funktionieren; die GLP-URL beim Einrichten der Integration von Hand eintragen |
+| App-Optionen (`sync_interval` und andere) | Als Umgebungsvariablen setzen |
+
+Einrichtung: [Docker standalone](Configuration-de#docker-standalone-ohne-home-assistant-supervisor)
