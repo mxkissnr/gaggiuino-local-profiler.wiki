@@ -2,6 +2,8 @@
 
 # Installation & Configuration
 
+> Running GLP in plain Docker? See [Docker standalone](#docker-standalone-without-home-assistant-supervisor).
+
 ## Prerequisites
 
 - Gaggiuino controller reachable via HTTP from the Home Assistant host
@@ -63,3 +65,36 @@ The **Live tab** is automatically disabled when the machine is off — no pointl
 The app checks `sensor.gaggiuino_latest_shot_id` every 30 seconds in the background. When the sensor value rises, a sync is triggered automatically. This requires the [Gaggiuino HA integration](https://github.com/mxkissnr/glp-integration).
 
 Without the integration, shots can still be synced manually via the **↻ Sync** button or on the configured interval.
+
+## Docker standalone (without Home Assistant Supervisor)
+
+For HA Container, HA Core, Unraid, TrueNAS SCALE, Synology and other Docker hosts.
+
+```bash
+docker run -d --name glp --restart unless-stopped \
+  -p 8099:8099 -v ./data:/data \
+  -e TZ=Europe/Berlin \
+  ghcr.io/mxkissnr/gaggiuino-local-profiler/amd64:latest
+```
+
+On ARM, replace `amd64` with `aarch64` or `armv7`. The `/data` volume holds your shots and library, so keep it. Then open `http://<docker-host>:8099` and add your machine under **Settings → Machines**.
+
+There is also a ready-made [`docker-compose.standalone.yml`](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/gaggiuino-local-profiler/docker-compose.standalone.yml). The options from the table above are set as environment variables; see [all variables and what differs from the HA app](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/gaggiuino-local-profiler/DOCS.md#standalone-docker-installation).
+
+### Logs
+
+The commands assume the container is called `glp` (`docker ps` shows the name).
+
+1. Reproduce the problem.
+2. Save the log: `docker logs glp > glp.log 2>&1`
+
+### Debug logs
+
+1. Enable debug logging:
+   - **Docker Compose:** add `GLP_DEBUG_LOGGING=true` to a `.env` file next to the compose file, then run `docker compose -f docker-compose.standalone.yml up -d`. With your own compose file, put `- GLP_DEBUG_LOGGING=true` under `environment:`.
+   - **docker run:** run `docker rm -f glp`, then start it again with your usual command plus `-e GLP_DEBUG_LOGGING=true` and the same `/data` volume.
+2. Reproduce the problem.
+3. Save the log: `docker logs glp > glp-debug.log 2>&1`. The extra lines start with `[debug]`.
+4. Turn debug logging off again.
+
+Check a log for private details (addresses, host names) before you share it.
