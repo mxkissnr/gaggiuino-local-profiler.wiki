@@ -111,6 +111,8 @@ Optional: power the machine on/off via a HA switch entity. Live tab is automatic
 ## Preheat Timer
 After the machine switches on, a progress bar + countdown shows the configured warm-up time; a "ready to brew" badge appears when done. Smart reset ignores brief off/on cycles while still warm. When a barista notify device is set, a localized "machine ready" notification is sent once per warm-up cycle.
 
+**Machine's own warm-up time (v3.12.0+):** a Gaggiuino on firmware main-12fe499 or newer reports its own warm-up time. GLP then counts that time down and shows "ready" when it is over, as on the machine display. After a flush the Live tab shows "Reheating …", and "Temperature not stable" while the boiler is too hot after steaming.
+
 **"Ready by" scheduling (v2.20.0+):** `POST /api/preheat/ready-by` lets a caller set a target wall-clock time by which the machine should be thermally ready — the existing preheat watcher works backward from the configured warm-up time and switches the machine on automatically once the planned switch-on time is reached, then clears the target (one-shot). ⚠ Backend capability only — there is currently no UI in the app, the HA integration, or the Shot Card to set a target; it becomes usable once a companion control ships.
 
 ## Maintenance Tracker
@@ -134,7 +136,7 @@ Barista backend to take espresso orders: a configurable menu (emoji + drink, var
 A self-contained ordering page at `/ui/kiosk`, for a tablet that stays on a table instead of relying on customers' own phones — requires `enable_orders: true` and no separate login. A guest enters a name, picks a drink plus any optional variants and a note, places the order and sees a confirmation with the estimated time; the page then resets itself to the name step after 6 seconds for the next guest. A queue panel lists the active orders (waiting / being prepared) with their estimated times, refreshing every 8 seconds.
 
 ## AI Assistants (MCP)
-Optionally expose a built-in Model Context Protocol server so Claude Code, Claude Desktop and other AI assistants can read your shots, beans, maintenance and analytics. It is off by default, with separate opt-ins for write and developer tools. See [AI assistants (MCP server)](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/gaggiuino-local-profiler/DOCS.md#ai-assistants-mcp-server).
+Optionally expose a built-in Model Context Protocol server so Claude Code, Claude Desktop and other AI assistants can read your shots, beans, maintenance and analytics. It is off by default, with separate opt-ins for write and developer tools. With the write tools on, an assistant can save its analysis to a shot, shown apart from your own notes, and record the bean and dose it used (v3.12.0+). See [AI assistants (MCP server)](https://github.com/mxkissnr/gaggiuino-local-profiler/blob/main/gaggiuino-local-profiler/DOCS.md#ai-assistants-mcp-server).
 
 ## Dial-in Assistant
 Compares a target shot with recent attempts of the same coffee + grinder + profile and suggests whether to grind finer/coarser based on which grind setting historically scored best.
@@ -170,6 +172,8 @@ Paste a product URL from kaffeebraun.com, hoppenworth-ploch.de or elbgold.com �
 An always-visible **"What's New" card** at the top of the main Settings page lists the last 8 releases, newest first, each with 1–3 short highlight bullets — so new capabilities are actually discoverable from inside the app instead of only in `CHANGELOG.md`, the GitHub release notes, or this wiki. Highlight text is English-only regardless of your chosen UI language (only the card's own title/description are translated); historical release notes aren't practical to keep translated.
 
 ## Themes
+**Holiday decoration (v3.12.0+):** from December 1 to January 6 the app shows snow, a tree, a snowman, a sleigh and a little train. Switch it off per device under Settings → Appearance.
+
 Six accent color schemes (Amber, Ocean, Aurora, Ember, Forest, Crema) plus a Light / Dark / Auto theme setting, where Auto follows the browser/OS colour-scheme preference and switches live; both persisted in `localStorage`. Crema also warms the neutral gray scale and pairs with a bundled serif (Fraunces) for bean names in the Library and on the share card. A matching `glp-ha-theme.yaml` themes the wider HA interface. **Since v2.25.0**, when the [default machine](#multi-machine-v200) has a colour theme configured, that theme's colours drive the **whole app's accent colour** instead — recomputed live whenever machines load or the default machine's theme is edited, no reload needed. This is additive: the accent swatch picker keeps working exactly as before when the default machine has no theme, and its swatches stay clickable even while overridden (your pick is still recorded for later) — just shown dimmed with a short note explaining why they currently have no visible effect. Only the default machine's theme drives the app accent this way; other machines' themes stay icon-only.
 
 ## Exports

@@ -225,7 +225,7 @@ The app lives in the `gaggiuino-local-profiler/` directory of the repository:
 | `go/internal/sse`, `go/internal/mqtt`, `go/internal/mcp` | Event stream, MQTT live transport, optional MCP server |
 | `go/internal/auth`, `go/internal/netguard`, `go/internal/ratelimit` | Token and ingress trust, outbound request guard, rate limiting |
 | `go/internal/ha`, `go/internal/uiprefs`, `go/internal/webapp` | Home Assistant client, per-install UI choices, dashboard and kiosk serving |
-| `public-src/` | The TypeScript frontend (dashboard and kiosk pages): views, components, a typed API client generated from the OpenAPI description, i18n for six languages. It is bundled and embedded into the Go binary, so the app ships as one server with no separate Node.js runtime |
+| `public-src/` | The TypeScript frontend (dashboard and kiosk pages): views, components, a typed API client generated from the OpenAPI description, i18n for seven languages. It is bundled and embedded into the Go binary, so the app ships as one server with no separate Node.js runtime |
 
 ## GLP HA Integration
 

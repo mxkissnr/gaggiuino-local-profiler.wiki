@@ -225,7 +225,7 @@ Die App liegt im Verzeichnis `gaggiuino-local-profiler/` des Repositorys:
 | `go/internal/sse`, `go/internal/mqtt`, `go/internal/mcp` | Event-Stream, MQTT-Live-Transport, optionaler MCP-Server |
 | `go/internal/auth`, `go/internal/netguard`, `go/internal/ratelimit` | Token und Ingress-Vertrauen, Schutz für ausgehende Anfragen, Rate-Limit |
 | `go/internal/ha`, `go/internal/uiprefs`, `go/internal/webapp` | Home-Assistant-Client, UI-Auswahl pro Installation, Auslieferung von Dashboard und Kiosk |
-| `public-src/` | Das TypeScript-Frontend (Dashboard- und Kiosk-Seiten): Views, Komponenten, ein aus der OpenAPI-Beschreibung generierter typisierter API-Client, i18n für sechs Sprachen. Es wird gebündelt und in das Go-Binary eingebettet — die App besteht also aus einem Server ohne separate Node.js-Laufzeit |
+| `public-src/` | Das TypeScript-Frontend (Dashboard- und Kiosk-Seiten): Views, Komponenten, ein aus der OpenAPI-Beschreibung generierter typisierter API-Client, i18n für sieben Sprachen. Es wird gebündelt und in das Go-Binary eingebettet — die App besteht also aus einem Server ohne separate Node.js-Laufzeit |
 
 ## GLP HA-Integration
 
