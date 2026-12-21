@@ -231,7 +231,7 @@ The app lives in the `gaggiuino-local-profiler/` directory of the repository:
 
 **Repo:** [mxkissnr/glp-integration](https://github.com/mxkissnr/glp-integration) · Install via the Marketplace (HA 2026.11+) or HACS
 
-Polls the app every 60 s (configurable) and exposes all GLP data as native HA sensors:
+Polls the app every 60 s and exposes all GLP data as native HA sensors:
 
 | Sensor | Description |
 |---|---|
